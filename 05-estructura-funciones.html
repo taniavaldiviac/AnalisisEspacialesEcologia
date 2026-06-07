@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Unidad V — Estructura espacial: funciones de una variable – Introducción al análisis espacial en ecología</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./05-1-autocorrelacion.html" rel="next">
+<link href="./04-2-patrones-dos-variables.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-30a45b893cb6904fefe57b53696eb382.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-a5cc384894b3841e5dd4761988b89d55.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Introducción al análisis espacial en ecología</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./syllabus.html" aria-current="page"> 
+<span class="menu-text">Syllabus</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./programa.html"> 
+<span class="menu-text">Programa</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./referencias.html"> 
+<span class="menu-text">Lecturas recomendadas</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/taniavaldiviac/AnalisisEspacialesEcologia"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05-estructura-funciones.html">Unidad V — Estructura espacial: funciones</a></li><li class="breadcrumb-item"><a href="./05-estructura-funciones.html">Unidad V — Estructura espacial: funciones de una variable</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Inicio</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introducción al análisis espacial en ecología</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./syllabus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Syllabus</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./programa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Programa detallado</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Unidad I — Introducción</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-introduccion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unidad I — Introducción</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Unidad II — Marcos conceptuales</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-marcos-conceptuales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unidad II — Marcos conceptuales</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Unidad III — Estructura espacial</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-estructura-espacial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unidad III — Estructura espacial</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Unidad IV — Patrones de puntos</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-patrones-puntos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unidad IV — Patrones de puntos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-1-cluster-thomas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Práctica 4.1 — Proceso de Clúster de Thomas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-2-patrones-dos-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Práctica 4.2 — Patrones de puntos de dos variables</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Unidad V — Estructura espacial: funciones</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-estructura-funciones.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Unidad V — Estructura espacial: funciones de una variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-1-autocorrelacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Práctica 5.1 — Cálculo de Moran’s I y Geary’s c en R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-2-variograma.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Práctica 5.2 — Variogramas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-3-mantel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Práctica 5.3 — Correlograma de Mantel</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
+ <span class="menu-text">Unidad VI — Interpolación y mapas</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-interpolacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unidad VI — Interpretación de las funciones de estructura (mapas)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false">
+ <span class="menu-text">Unidad VII — Partición del espacio</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-particion-espacio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unidad VII — Ausencia de estacionariedad: partición del espacio</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false">
+ <span class="menu-text">Ejercicio final</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ejercicio-final.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ejercicio final</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false">
+ <span class="menu-text">Lecturas recomendadas</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./referencias.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lecturas recomendadas</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#funciones-de-estructura-de-una-variable" id="toc-funciones-de-estructura-de-una-variable" class="nav-link active" data-scroll-target="#funciones-de-estructura-de-una-variable">Funciones de estructura de una variable</a>
+  <ul class="collapse">
+  <li><a href="#objetivo" id="toc-objetivo" class="nav-link" data-scroll-target="#objetivo">Objetivo</a>
+  <ul class="collapse">
+  <li><a href="#ejemplo-abundancia-espacial-de-serpientes-de-cascabel-en-una-isla" id="toc-ejemplo-abundancia-espacial-de-serpientes-de-cascabel-en-una-isla" class="nav-link" data-scroll-target="#ejemplo-abundancia-espacial-de-serpientes-de-cascabel-en-una-isla"><strong>Ejemplo – Abundancia espacial de serpientes de cascabel en una isla</strong></a></li>
+  </ul></li>
+  <li><a href="#estructura-espacial-y-funciones-de-estructura" id="toc-estructura-espacial-y-funciones-de-estructura" class="nav-link" data-scroll-target="#estructura-espacial-y-funciones-de-estructura">Estructura espacial y funciones de estructura</a></li>
+  <li><a href="#por-qué-es-importante-identificarla" id="toc-por-qué-es-importante-identificarla" class="nav-link" data-scroll-target="#por-qué-es-importante-identificarla">¿Por qué es importante identificarla?</a></li>
+  <li><a href="#funciones-de-estructura-de-una-variable-1" id="toc-funciones-de-estructura-de-una-variable-1" class="nav-link" data-scroll-target="#funciones-de-estructura-de-una-variable-1">Funciones de estructura de una variable</a></li>
+  <li><a href="#indice-de-moran" id="toc-indice-de-moran" class="nav-link" data-scroll-target="#indice-de-moran">Indice de Moran</a></li>
+  <li><a href="#qué-son-las-clases-de-distancia" id="toc-qué-son-las-clases-de-distancia" class="nav-link" data-scroll-target="#qué-son-las-clases-de-distancia">¿Qué son las clases de distancia?</a></li>
+  <li><a href="#indice-de-geary" id="toc-indice-de-geary" class="nav-link" data-scroll-target="#indice-de-geary">Indice de Geary</a>
+  <ul class="collapse">
+  <li><a href="#ejemplo-índices-de-moran-y-geary-en-variables-estructuradas-y-no-estructuradas" id="toc-ejemplo-índices-de-moran-y-geary-en-variables-estructuradas-y-no-estructuradas" class="nav-link" data-scroll-target="#ejemplo-índices-de-moran-y-geary-en-variables-estructuradas-y-no-estructuradas">Ejemplo: índices de Moran y Geary en variables estructuradas y no estructuradas</a></li>
+  </ul></li>
+  <li><a href="#variogramas" id="toc-variogramas" class="nav-link" data-scroll-target="#variogramas">Variogramas</a>
+  <ul class="collapse">
+  <li><a href="#ejemplo-abundancia-de-arañas-en-un-paisaje" id="toc-ejemplo-abundancia-de-arañas-en-un-paisaje" class="nav-link" data-scroll-target="#ejemplo-abundancia-de-arañas-en-un-paisaje">Ejemplo: abundancia de arañas en un paisaje</a></li>
+  </ul></li>
+  <li><a href="#aplicación-de-kriging-para-predicción-espacial" id="toc-aplicación-de-kriging-para-predicción-espacial" class="nav-link" data-scroll-target="#aplicación-de-kriging-para-predicción-espacial">Aplicación de Kriging para predicción espacial</a></li>
+  </ul></li>
+  <li><a href="#funciones-de-estructura-de-múltiples-variables" id="toc-funciones-de-estructura-de-múltiples-variables" class="nav-link" data-scroll-target="#funciones-de-estructura-de-múltiples-variables">Funciones de estructura de múltiples variables</a>
+  <ul class="collapse">
+  <li><a href="#correlograma-de-mantel" id="toc-correlograma-de-mantel" class="nav-link" data-scroll-target="#correlograma-de-mantel">Correlograma de Mantel</a>
+  <ul class="collapse">
+  <li><a href="#ejemplo-comunidades-de-peces-en-arrecifes-rocosos-del-golfo-de-california" id="toc-ejemplo-comunidades-de-peces-en-arrecifes-rocosos-del-golfo-de-california" class="nav-link" data-scroll-target="#ejemplo-comunidades-de-peces-en-arrecifes-rocosos-del-golfo-de-california">Ejemplo: comunidades de peces en arrecifes rocosos del Golfo de California</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-body" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05-estructura-funciones.html">Unidad V — Estructura espacial: funciones</a></li><li class="breadcrumb-item"><a href="./05-estructura-funciones.html">Unidad V — Estructura espacial: funciones de una variable</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Unidad V — Estructura espacial: funciones de una variable</h1>
+<p class="subtitle lead">Identificación y descripción de la estructura espacial</p>
+</div>
+
+
+
+<div class="quarto-title-meta column-body">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="funciones-de-estructura-de-una-variable" class="level1">
+<h1>Funciones de estructura de una variable</h1>
+<p>En la unidad anterior (Unidad IV - <strong>Análisis de patrones de datos discretos o <em>Point pattern analysis</em>)</strong>, vimos cómo se distribuyen los eventos ecológicos en el espacio usando patrones de puntos. Aprendimos a diferenciar entre distribuciones aleatorias, agrupadas o dispersas y a interpretar esas formas con funciones como K y L de Ripley para una, dos y más entidades.</p>
+<p>En esta unidad nos preguntaremos <strong>cómo se relacionan espacialmente los valores de una variable</strong> entre distintos sitios. Es decir, pasamos de analizar “dónde están los puntos” a preguntarnos “cómo varían los valores medidos en esos puntos a lo largo del espacio”.</p>
+<p>Esto nos permite responder preguntas como:</p>
+<ul>
+<li>¿Los sitios cercanos tienden a tener valores similares?</li>
+<li>¿Hay una escala espacial a la que operan los procesos ecológicos?</li>
+<li>¿Qué tan predecibles son los valores en función de la distancia?</li>
+</ul>
+<section id="objetivo" class="level2">
+<h2 class="anchored" data-anchor-id="objetivo">Objetivo</h2>
+<ul>
+<li>Diferenciar entre patrones de presencia (puntos) y patrones de valor (estructura espacial).</li>
+<li>Usar funciones de estructura para evaluar dependencia espacial.</li>
+<li>Interpretar índices como Moran’s I y Geary´s C.</li>
+<li>Comprender cómo se relacionan los procesos ecológicos con la estructura espacial observada.</li>
+<li>Aplicar herramientas estadísticas para detectar, describir y modelar la estructura espacial de una o más variables ecológicas.</li>
+</ul>
+<section id="ejemplo-abundancia-espacial-de-serpientes-de-cascabel-en-una-isla" class="level3">
+<h3 class="anchored" data-anchor-id="ejemplo-abundancia-espacial-de-serpientes-de-cascabel-en-una-isla"><strong>Ejemplo – Abundancia espacial de serpientes de cascabel en una isla</strong></h3>
+<p>En la Isla Santa Catalina, habita una especie endémica de serpiente de cascabel: Crotalus catalinensis. Supongamos que realizamos un monitoreo de su <strong>abundancia</strong> utilizando transectos o cuadrantes sistemáticamente distribuidos por toda la isla. En cada parcela, registramos el número de individuos observados.</p>
+<p><strong>Pregunta ecológica:</strong></p>
+<ul>
+<li><p>¿Existe estructura espacial en la abundancia de serpientes en la isla?</p></li>
+<li><p>¿Están las parcelas cercanas más correlacionadas en número de individuos que las alejadas?</p></li>
+</ul>
+<p>Posibles mecanismos ecológicos detrás de la autocorrelación espacial:</p>
+<ul>
+<li><p><strong>Microhábitats preferidos:</strong> Las serpientes podrían preferir refugios específicos como zonas rocosas o áreas con cobertura vegetal densa. Estos microhábitats pueden estar espacialmente agregados.</p></li>
+<li><p><strong>Disponibilidad de presas:</strong> Si los roedores u otros presas también presentan una distribución espacial no aleatoria, la abundancia de serpientes puede reflejar eso.</p></li>
+<li><p><strong>Restricciones de dispersión:</strong> Aunque es una isla pequeña, las serpientes tienen movilidad limitada.</p></li>
+</ul>
+<p>Eso puede generar una conectividad espacial local, donde la abundancia se parece más entre sitios cercanos.</p>
+</section>
+</section>
+<section id="estructura-espacial-y-funciones-de-estructura" class="level2">
+<h2 class="anchored" data-anchor-id="estructura-espacial-y-funciones-de-estructura">Estructura espacial y funciones de estructura</h2>
+<p>La <strong>estructura espacial de una variable</strong> se refiere a <strong>cómo los valores de esa variable cambian en el espacio</strong>, y si <strong>existe algún patrón sistemático</strong> asociado con la ubicación geográfica.</p>
+<p>Ejemplos:</p>
+<ul>
+<li><p>Temperatura del agua</p></li>
+<li><p>Riqueza de especies</p></li>
+<li><p>Biomasa de fitoplancton</p></li>
+<li><p>Diversidad genética</p></li>
+<li><p>Abundancia de un depredador</p></li>
+</ul>
+<p>En otras palabras:</p>
+<blockquote class="blockquote">
+<p>¿Los valores medidos en sitios cercanos tienden a ser más parecidos que los valores entre sitios alejados?</p>
+</blockquote>
+<p>La <strong>estructura espacial o dependencia espacial</strong> entre valores de una variable puede surgir por procesos ecológicos (interacciones), ambientales (como gradientes de humedad, temperatura o nutrientes), o de dispersión (movimiento, transporte por viento o agua).</p>
+<p>Se manifiesta cuando los valores de una variable no están distribuidos al azar en el espacio, sino que muestran cierto grado de similitud o diferencia dependiendo de su ubicación espacial relativa. Esta dependencia espacial puede ser:</p>
+<p><strong>No hay estructura espacial</strong> (ruido puro):</p>
+<ul>
+<li><p>No hay relación entre la ubicación y los valores.</p></li>
+<li><p>Los valores son independientes del espacio.</p></li>
+<li><p>Ejemplo: errores de medición aleatorios.</p></li>
+</ul>
+<p><strong>Autocorrelación espacial positiva:</strong></p>
+<ul>
+<li><p>Sitios cercanos tienen valores similares.</p></li>
+<li><p>Es común en ecología por procesos como dispersión, gradientes ambientales o conectividad.</p></li>
+<li><p>Ejemplo: dos parcelas cercanas en la selva tienen similar humedad y composición florística.</p></li>
+</ul>
+<p><strong>Autocorrelación espacial negativa:</strong></p>
+<ul>
+<li><p>Sitios cercanos tienden a ser diferentes.</p></li>
+<li><p>Puede surgir por competencia o exclusión espacial.</p></li>
+<li><p>Ejemplo: plantas de gran tamaño inhiben el establecimiento cercano de otras.</p></li>
+</ul>
+</section>
+<section id="por-qué-es-importante-identificarla" class="level2">
+<h2 class="anchored" data-anchor-id="por-qué-es-importante-identificarla">¿Por qué es importante identificarla?</h2>
+<ul>
+<li><p><strong>Influye en las inferencias estadísticas</strong>: muchos modelos asumen independencia entre observaciones, lo cual puede ser falso si hay estructura espacial.</p></li>
+<li><p><strong>Ayuda a entender procesos ecológicos subyacentes</strong>: dispersión, limitaciones ambientales, interacciones biológicas.</p></li>
+<li><p><strong>Permite interpolar o predecir</strong>: si hay estructura, podemos hacer mapas predictivos usando kriging u otros métodos.</p></li>
+</ul>
+<p>Para cuantificar esta dependencia, se utilizan funciones de estructura, que describen cómo varía la relación entre los valores de la variable de interés conforme cambia la distancia espacial entre los puntos de muestreo. Estas funciones permiten detectar la existencia, dirección y magnitud de patrones espaciales, y son esenciales para evaluar hipótesis ecológicas sobre los procesos subyacentes.</p>
+</section>
+<section id="funciones-de-estructura-de-una-variable-1" class="level2">
+<h2 class="anchored" data-anchor-id="funciones-de-estructura-de-una-variable-1">Funciones de estructura de una variable</h2>
+<p>Entre las herramientas más comunes se encuentran los correlogramas, que grafican un índice de autocorrelación espacial como función de la distancia entre puntos. Estos índices resumen cómo se relacionan los valores de una variable conforme aumenta la separación espacial entre los sitios de muestreo.</p>
+<p>Dos de los índices más utilizados son:</p>
+<ul>
+<li><strong>Moran’s I</strong>: mide la autocorrelación espacial global. Valores positivos indican agrupamiento de valores similares (autocorrelación positiva), mientras que valores negativos indican proximidad entre valores contrastantes (autocorrelación negativa).</li>
+<li><strong>Geary’s C</strong>: más sensible a cambios locales, detecta diferencias entre valores vecinos. Valores menores a 1 indican autocorrelación positiva, y valores mayores a 1 autocorrelación negativa.</li>
+</ul>
+<p>Ambos índices se interpretan dentro del contexto de una hipótesis nula de aleatoriedad espacial, y su significancia puede evaluarse mediante permutaciones aleatorias. Esto permite determinar si los patrones observados son estadísticamente distintos de lo esperado por azar.</p>
+<p>Los <strong>correlogramas</strong> permiten visualizar estos índices en diferentes clases de distancia, ayudando a identificar escalas espaciales a las que operan los procesos ecológicos.</p>
+</section>
+<section id="indice-de-moran" class="level2">
+<h2 class="anchored" data-anchor-id="indice-de-moran">Indice de Moran</h2>
+<p>El índice de Moran se calcula a partir de la comparación entre los valores de una variable en distintos sitios, considerando la distancia (o vecindad) entre ellos. Su fórmula general es:</p>
+<p><span class="math display">\[
+I = \frac{n}{W} \cdot \frac{\sum_{i=1}^{n} \sum_{j=1}^{n} w_{ij}(x_i - \bar{x})(x_j - \bar{x})}{\sum_{i=1}^{n}(x_i - \bar{x})^2}
+\]</span></p>
+<p>Donde:</p>
+<ul>
+<li><span class="math inline">\(n\)</span>: número de sitios muestreados.</li>
+<li><span class="math inline">\(x_i\)</span>, <span class="math inline">\(x_j\)</span>: valores de la variable en los sitios <span class="math inline">\(i\)</span> y <span class="math inline">\(j\)</span>.</li>
+<li><span class="math inline">\(\bar{x}\)</span>: promedio de la variable en todos los sitios.</li>
+<li><span class="math inline">\(w_{ij}\)</span>: peso espacial que define la relación entre los sitios (por ejemplo, 1 si son vecinos, 0 si no).</li>
+<li><span class="math inline">\(W\)</span>: suma total de pesos espaciales.</li>
+</ul>
+<p>El numerador refleja la covarianza espacial entre sitios vecinos, mientras que el denominador estandariza esta covarianza por la varianza total. El resultado es un valor que varía típicamente entre -1 y 1:</p>
+<ul>
+<li><span class="math inline">\(I &gt; 0\)</span>: los sitios cercanos tienden a tener valores similares (autocorrelación positiva).</li>
+<li><span class="math inline">\(I &lt; 0\)</span>: los sitios cercanos tienden a tener valores diferentes (autocorrelación negativa).</li>
+<li><span class="math inline">\(I \approx 0\)</span>: no hay relación espacial aparente entre los valores.</li>
+</ul>
+<p>Este índice permite identificar patrones espaciales de forma global, es decir, considerando toda el área de estudio y todos los pares de vecinos definidos por la matriz de pesos.</p>
+</section>
+<section id="qué-son-las-clases-de-distancia" class="level2">
+<h2 class="anchored" data-anchor-id="qué-son-las-clases-de-distancia">¿Qué son las clases de distancia?</h2>
+<p>Las clases de distancia son intervalos que agrupan pares de sitios muestreados según la distancia espacial que los separa. Por ejemplo, una clase puede incluir todos los pares de sitios cuya separación está entre 0 y 10 metros, otra entre 10 y 20 metros, y así sucesivamente. Estas clases permiten resumir cómo varía la relación espacial (por ejemplo, la autocorrelación) conforme se incrementa la distancia.</p>
+<p>Definir adecuadamente las clases de distancia es crucial para obtener una representación clara del patrón espacial. Algunos criterios comunes para definirlas incluyen:</p>
+<ul>
+<li>Dividir el rango de distancias observado en intervalos equidistantes (por ejemplo, cada 10 metros).</li>
+<li>Utilizar cuantiles para asegurar un número similar de pares de sitios en cada clase.</li>
+<li>Basarse en conocimiento ecológico previo (por ejemplo, rangos de dispersión o escalas de hábitat).</li>
+</ul>
+<p>El número de clases también debe balancear resolución y estabilidad estadística: demasiadas clases pueden generar estimaciones inestables; muy pocas pueden ocultar patrones relevantes.</p>
+<p>Comprender cómo agrupar las distancias permite interpretar con mayor precisión las funciones de estructura y entender a qué escalas espaciales actúan los procesos ecológicos en estudio.</p>
+</section>
+<section id="indice-de-geary" class="level2">
+<h2 class="anchored" data-anchor-id="indice-de-geary">Indice de Geary</h2>
+<p>El índice de Geary evalúa la autocorrelación espacial basada en las diferencias cuadráticas entre valores de sitios vecinos. A diferencia del índice de Moran, que se basa en la covarianza global, Geary’s C es más sensible a las variaciones locales.</p>
+<p>Su fórmula es:</p>
+<p><span class="math display">\[
+C = \frac{(n - 1)}{2W} \cdot \frac{\sum_{i,j} w_{ij} (x_i - x_j)^2}{\sum_{i} (x_i - \bar{x})^2}
+\]</span></p>
+<p>Donde los símbolos representan lo mismo que en la fórmula de Moran.</p>
+<ul>
+<li><span class="math inline">\(C \approx 1\)</span>: no hay autocorrelación espacial</li>
+<li><span class="math inline">\(C &lt; 1\)</span>: autocorrelación positiva (valores similares agrupados)</li>
+<li><span class="math inline">\(C &gt; 1\)</span>: autocorrelación negativa (valores disímiles vecinos)</li>
+</ul>
+<p>Este índice es útil para detectar discontinuidades locales o patrones de alternancia fina entre sitios vecinos.</p>
+<section id="ejemplo-índices-de-moran-y-geary-en-variables-estructuradas-y-no-estructuradas" class="level3">
+<h3 class="anchored" data-anchor-id="ejemplo-índices-de-moran-y-geary-en-variables-estructuradas-y-no-estructuradas">Ejemplo: índices de Moran y Geary en variables estructuradas y no estructuradas</h3>
+<p>Ejercicio con dos variables simuladas:</p>
+<ol type="1">
+<li>Una variable con estructura espacial (valores similares entre sitios cercanos).</li>
+<li>Una variable sin estructura espacial (valores distribuidos aleatoriamente).</li>
+</ol>
+<p>Ambas variables podrían representar fenómenos ecológicos como la biomasa, la cobertura vegetal o la abundancia relativa. En cada caso:</p>
+<ul>
+<li>Calculamos el índice de Moran (Moran’s I) para evaluar la autocorrelación global.</li>
+<li>Calculamos el índice de Geary (Geary’s C) para detectar diferencias locales.</li>
+<li>Representamos la variable como un mapa para facilitar su interpretación espacial.</li>
+<li>Construimos un correlograma de Moran para visualizar cómo varía la autocorrelación con la distancia.</li>
+</ul>
+<p>Esto nos permite comparar directamente una situación con estructura espacial frente a una sin ella, e identificar cómo se manifiestan estas diferencias en los valores de los índices y sus gráficas.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cargar paquetes necesarios</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(spdep)        <span class="co"># para autocorrelación espacial</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gstat)        <span class="co"># para simulación espacial</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)           <span class="co"># para manejo de objetos espaciales</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)    <span class="co"># para manipulación de datos</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(adespatial)   <span class="co"># para correlogramas con significancia</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ncf)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>A<strong>. Variable estructurada</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Simular cuadrícula regular</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>coords <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">x =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">20</span>, <span class="at">y =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">20</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(coords)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>cuadricula <span class="ot">&lt;-</span> coords</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Definir modelo espacial con autocorrelación</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>g.dummy <span class="ot">&lt;-</span> <span class="fu">gstat</span>(</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">formula =</span> z <span class="sc">~</span> <span class="dv">1</span>,        <span class="co"># Simular variable z sin predictores</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">locations =</span> <span class="sc">~</span>x <span class="sc">+</span> y,     <span class="co"># Coordenadas espaciales</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">dummy =</span> <span class="cn">TRUE</span>,           <span class="co"># Simulación sin datos reales</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">beta =</span> <span class="dv">0</span>,               <span class="co"># Media = 0</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">model =</span> <span class="fu">vgm</span>(            <span class="co"># Modelo de variograma</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">psill =</span> <span class="dv">1</span>,            <span class="co"># Varianza estructurada</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">model =</span> <span class="st">"Exp"</span>,        <span class="co"># Variograma exponencial</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">range =</span> <span class="dv">10</span>,           <span class="co"># Alcance de autocorrelación</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">nugget =</span> <span class="fl">0.5</span>          <span class="co"># Ruido local o error</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">nmax =</span> <span class="dv">20</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Simular una realización espacial</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>simulacion <span class="ot">&lt;-</span> <span class="fu">predict</span>(</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>  g.dummy,</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>  <span class="at">newdata =</span> cuadricula,</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">nsim =</span> <span class="dv">1</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="co"># Guardar y reescalar valores simulados</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>cuadricula<span class="sc">$</span>valor_raw <span class="ot">&lt;-</span> simulacion<span class="sc">$</span>sim1</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>cuadricula<span class="sc">$</span>valor <span class="ot">&lt;-</span> (</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>  (cuadricula<span class="sc">$</span>valor_raw <span class="sc">-</span> <span class="fu">min</span>(cuadricula<span class="sc">$</span>valor_raw)) <span class="sc">/</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>  (<span class="fu">max</span>(cuadricula<span class="sc">$</span>valor_raw) <span class="sc">-</span> <span class="fu">min</span>(cuadricula<span class="sc">$</span>valor_raw))</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualizar patrón espacial simulado</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>valor_df <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(cuadricula)</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(valor_df, <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y, <span class="at">fill =</span> valor)) <span class="sc">+</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tile</span>() <span class="sc">+</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>(<span class="at">option =</span> <span class="st">"C"</span>) <span class="sc">+</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_equal</span>() <span class="sc">+</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Abundancia de sp1"</span>,</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>       <span class="at">fill =</span> <span class="st">"Valor simulado"</span>) <span class="sc">+</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Calculo e interpretación de Moran y Geary</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Convertir data frame a objeto espacial 'sf'</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>sf_cuadricula <span class="ot">&lt;-</span> <span class="fu">st_as_sf</span>(valor_df, <span class="at">coords =</span> <span class="fu">c</span>(<span class="st">"x"</span>, <span class="st">"y"</span>), <span class="at">crs =</span> <span class="dv">4326</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Extraer coordenadas como matriz para análisis de vecinos</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>coords_matrix <span class="ot">&lt;-</span> <span class="fu">st_coordinates</span>(sf_cuadricula)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Calcular vecinos más cercanos (k = 1)</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>vecinos <span class="ot">&lt;-</span> <span class="fu">knearneigh</span>(coords_matrix, <span class="at">k =</span> <span class="dv">1</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Crear lista de pesos espaciales (estilo W)</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>pesos <span class="ot">&lt;-</span> <span class="fu">nb2listw</span>(<span class="fu">knn2nb</span>(vecinos), <span class="at">style =</span> <span class="st">"W"</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Índice de Moran: autocorrelación global</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>moran_result <span class="ot">&lt;-</span> <span class="fu">moran.test</span>(valor_df<span class="sc">$</span>valor, pesos)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>moran_result</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Índice de Geary: autocorrelación local</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>geary_result <span class="ot">&lt;-</span> <span class="fu">geary.test</span>(valor_df<span class="sc">$</span>valor, pesos)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>geary_result</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Los resultados obtenidos para la variable con estructura espacial muestran una fuerte autocorrelación:</p>
+<p><strong>Índice de Moran (Moran’s I):</strong></p>
+<ul>
+<li>Valor observado: 0.588</li>
+<li>Valor esperado bajo aleatoriedad: -0.0025</li>
+<li>Desviación estándar: 16.997</li>
+<li>p-valor &lt; 2.2e-16</li>
+</ul>
+<p>Este resultado indica que existe un patrón de agrupamiento espacial altamente significativo: los sitios cercanos tienden a presentar valores similares, mucho más de lo que se esperaría por azar.</p>
+<p><strong>Índice de Geary (Geary’s C):</strong></p>
+<ul>
+<li>Valor observado: 0.414</li>
+<li>Valor esperado bajo aleatoriedad: 1.000</li>
+<li>Desviación estándar: 16.692</li>
+<li>p-valor &lt; 2.2e-16</li>
+</ul>
+<p>Un valor de Geary’s C significativamente menor que 1 confirma una fuerte autocorrelación positiva, coherente con el resultado de Moran. Además, el valor bajo de C refleja que incluso a nivel local, los valores de sitios vecinos son muy similares.</p>
+<p>Ambos índices concuerdan en que <strong>la variable simulada presenta una estructura espacial clara</strong>, con valores similares entre sitios cercanos. Estos patrones pueden surgir por procesos ecológicos como la dispersión limitada, condiciones ambientales compartidas, o dinámica poblacional dependiente del espacio.</p>
+<p><strong>Correlograma de Moran</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>correlograma <span class="ot">&lt;-</span> <span class="fu">correlog</span>(<span class="at">x =</span> coords_matrix[,<span class="dv">1</span>],</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>                         <span class="at">y =</span> coords_matrix[,<span class="dv">2</span>],</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                         <span class="at">z =</span> valor_df<span class="sc">$</span>valor,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                         <span class="at">increment =</span> <span class="dv">2</span>,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>                         <span class="at">resamp =</span> <span class="dv">99</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>df_corr <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">distancia =</span> correlograma<span class="sc">$</span>mean.of.class,</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">moran_I =</span> correlograma<span class="sc">$</span>correlation,</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">pvalor =</span> correlograma<span class="sc">$</span>p,</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">significativo =</span> <span class="fu">ifelse</span>(correlograma<span class="sc">$</span>p <span class="sc">&lt;</span> <span class="fl">0.05</span>, <span class="st">"Sí"</span>, <span class="st">"No"</span>)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>etiquetas <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"Dist: "</span>, <span class="fu">round</span>(df_corr<span class="sc">$</span>distancia, <span class="dv">1</span>),</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>                    <span class="st">"</span><span class="sc">\n</span><span class="st">I: "</span>, <span class="fu">round</span>(df_corr<span class="sc">$</span>moran_I, <span class="dv">2</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(df_corr, <span class="fu">aes</span>(<span class="at">x =</span> distancia, <span class="at">y =</span> moran_I)) <span class="sc">+</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">color =</span> significativo), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Sí"</span> <span class="ot">=</span> <span class="st">"red"</span>, <span class="st">"No"</span> <span class="ot">=</span> <span class="st">"black"</span>)) <span class="sc">+</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="fu">floor</span>(<span class="fu">min</span>(df_corr<span class="sc">$</span>distancia)), </span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>                                  <span class="fu">ceiling</span>(<span class="fu">max</span>(df_corr<span class="sc">$</span>distancia)), <span class="at">by =</span> <span class="dv">2</span>),</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>                     <span class="at">labels =</span> <span class="cf">function</span>(x) <span class="fu">paste0</span>(<span class="st">"["</span>, x, <span class="st">", "</span>, x <span class="sc">+</span> <span class="dv">2</span>, <span class="st">")"</span>)) <span class="sc">+</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Correlograma de Moran"</span>,</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Clase de distancia"</span>,</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Moran's I"</span>,</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">color =</span> <span class="st">"Significativo"</span>) <span class="sc">+</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggrepel)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(df_corr, <span class="fu">aes</span>(<span class="at">x =</span> distancia, <span class="at">y =</span> moran_I)) <span class="sc">+</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">color =</span> significativo), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text_repel</span>(<span class="at">label =</span> etiquetas, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">max.overlaps =</span> <span class="dv">20</span>) <span class="sc">+</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Sí"</span> <span class="ot">=</span> <span class="st">"red"</span>, <span class="st">"No"</span> <span class="ot">=</span> <span class="st">"black"</span>)) <span class="sc">+</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="fu">floor</span>(<span class="fu">min</span>(df_corr<span class="sc">$</span>distancia)), </span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>                                  <span class="fu">ceiling</span>(<span class="fu">max</span>(df_corr<span class="sc">$</span>distancia)), <span class="at">by =</span> <span class="dv">2</span>),</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>                     <span class="at">labels =</span> <span class="cf">function</span>(x) <span class="fu">paste0</span>(<span class="st">"["</span>, x, <span class="st">", "</span>, x <span class="sc">+</span> <span class="dv">2</span>, <span class="st">")"</span>)) <span class="sc">+</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Correlograma de Moran"</span>,</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Clase de distancia"</span>,</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Moran's I"</span>,</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>       <span class="at">color =</span> <span class="st">"Significativo"</span>) <span class="sc">+</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Interpretación</strong>:</p>
+<ul>
+<li><p>En las primeras clases (distancias más cortas), Moran’s I es positivo y significativo. Esto indica fuerte autocorrelación positiva: los sitios cercanos tienden a tener valores similares.</p></li>
+<li><p>A medida que aumenta la distancia, el valor de I disminuye, cruzando el cero y volviéndose negativo. Esto sugiere que, a mayores distancias, los sitios tienden a ser menos similares o incluso opuestos.</p></li>
+<li><p>Los valores negativos y significativos en clases más lejanas pueden interpretarse como indicios de alternancia espacial o ciclos espaciales en los valores ecológicos.</p></li>
+<li><p>El patrón indica claramente que el proceso ecológico que genera esta variable estructurada tiene un efecto fuerte a corta distancia, pero decae e incluso se invierte con la distancia.</p></li>
+</ul>
+<p><strong>Correlograma de Geary</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>matriz_dist <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">dist</span>(coords_matrix))</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>breaks <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="fu">max</span>(matriz_dist), <span class="at">by =</span> <span class="dv">2</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>geary_clases <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">Distancia =</span> <span class="fu">numeric</span>(), <span class="at">Geary_C =</span> <span class="fu">numeric</span>(), <span class="at">N =</span> <span class="fu">integer</span>())</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>(<span class="fu">length</span>(breaks) <span class="sc">-</span> <span class="dv">1</span>)) {</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  clase <span class="ot">&lt;-</span> matriz_dist <span class="sc">&gt;=</span> breaks[i] <span class="sc">&amp;</span> matriz_dist <span class="sc">&lt;</span> breaks[i <span class="sc">+</span> <span class="dv">1</span>]</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  pesos_clase <span class="ot">&lt;-</span> <span class="fu">mat2listw</span>(clase <span class="sc">*</span> <span class="dv">1</span>, <span class="at">style =</span> <span class="st">"W"</span>, <span class="at">zero.policy =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.null</span>(pesos_clase<span class="sc">$</span>neighbours)) {</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    resultado <span class="ot">&lt;-</span> <span class="fu">geary.test</span>(valor_df<span class="sc">$</span>valor, pesos_clase, <span class="at">zero.policy =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    geary_clases <span class="ot">&lt;-</span> <span class="fu">rbind</span>(geary_clases,</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>                          <span class="fu">data.frame</span>(<span class="at">Distancia =</span> <span class="fu">mean</span>(<span class="fu">c</span>(breaks[i], breaks[i <span class="sc">+</span> <span class="dv">1</span>])),</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>                                     <span class="at">Geary_C =</span> resultado<span class="sc">$</span>estimate[<span class="dv">1</span>],</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>                                     <span class="at">N =</span> <span class="fu">length</span>(<span class="fu">unlist</span>(pesos_clase<span class="sc">$</span>neighbours))))</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(geary_clases, <span class="fu">aes</span>(<span class="at">x =</span> Distancia, <span class="at">y =</span> Geary_C)) <span class="sc">+</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>, <span class="at">color =</span> <span class="st">"darkblue"</span>) <span class="sc">+</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"darkblue"</span>) <span class="sc">+</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Correlograma de Geary"</span>,</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Distancia media (clase)"</span>,</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Geary's C"</span>) <span class="sc">+</span></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Interpretación</strong>:</p>
+<ul>
+<li><p>En las primeras distancias, los valores de Geary’s C son menores a 1, lo que indica una autocorrelación espacial positiva. Es decir, los valores medidos en sitios cercanos tienden a ser similares.</p></li>
+<li><p>Al aumentar la distancia, Geary’s C se aproxima o supera el valor de 1, lo cual sugiere que la similitud entre sitios disminuye, y eventualmente los valores tienden a ser independientes o incluso disímiles.</p></li>
+<li><p>Los valores más altos de C entre 11 y 17 metros (C &gt; 1) indican una posible autocorrelación negativa local: los vecinos en estas distancias presentan diferencias acentuadas.</p></li>
+<li><p>Esta curva es coherente con el patrón observado en Moran’s I: fuerte agrupamiento a corta distancia que disminuye con el aumento en la separación espacial entre puntos.</p></li>
+</ul>
+<p>Ejemplos de procesos ecológicos con este patrón de autocorrelación positiva:</p>
+<ol type="1">
+<li><p><strong>Dispersión limitada de organismos</strong></p>
+<ul>
+<li><p><strong>Plántulas de árboles o arbustos</strong> que germinan cerca del árbol madre.</p></li>
+<li><p><strong>Colonias de corales</strong> que se expanden localmente mediante reclutamiento cercano.</p></li>
+</ul></li>
+<li><p><strong>Condiciones ambientales espacialmente estructuradas</strong></p>
+<ul>
+<li><p><strong>Gradientes de luz, humedad o nutrientes en suelo</strong> que afectan la biomasa o cobertura.</p></li>
+<li><p><strong>Variación topográfica suave</strong> en un paisaje que condiciona el microclima y la vegetación.</p></li>
+</ul></li>
+<li><p><strong>Procesos de facilitación o competencia local</strong></p>
+<ul>
+<li><p>Algunas <strong>plantas de zonas áridas</strong> facilitan la germinación de otras en su vecindad, generando agrupaciones.</p></li>
+<li><p><strong>Efectos de borde</strong> o <strong>interacción positiva entre individuos cercanos</strong> (e.g., en marismas o praderas).</p></li>
+</ul></li>
+<li><p><strong>Interacciones con el sustrato o estructura física del hábitat</strong></p>
+<ul>
+<li><strong>Cobertura algal o de invertebrados bentónicos</strong> en un arrecife o costa rocosa donde la rugosidad o la exposición al oleaje cambia gradualmente.</li>
+</ul></li>
+<li><p><strong>Efectos de perturbaciones espacialmente contagiosas</strong></p>
+<ul>
+<li><p>Como <strong>herbívoros</strong> (peces o insectos) que consumen en parches, dejando patrones agregados de consumo.</p></li>
+<li><p><strong>Mortandades por enfermedades o estrés ambiental localizado</strong>.</p></li>
+</ul></li>
+</ol>
+<p><strong>B. Variable no estructurada</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sp)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Crear una cuadrícula regular</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>coords <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">x =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">20</span>, <span class="at">y =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">20</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(coords)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>cuadricula <span class="ot">&lt;-</span> coords</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">coordinates</span>(cuadricula) <span class="ot">&lt;-</span> <span class="er">~</span>x <span class="sc">+</span> y</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Simular una variable aleatoria (sin estructura espacial)</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">456</span>)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>cuadricula<span class="sc">$</span>aleatoria <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualizar la variable aleatoria</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>aleatoria_df <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(cuadricula)</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(aleatoria_df, <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y, <span class="at">fill =</span> aleatoria)) <span class="sc">+</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tile</span>() <span class="sc">+</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>(<span class="at">option =</span> <span class="st">"D"</span>) <span class="sc">+</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_equal</span>() <span class="sc">+</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Variable sin estructura espacial "</span>,</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>       <span class="at">fill =</span> <span class="st">"Valor aleatorio"</span>) <span class="sc">+</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Convertir a sf y definir pesos espaciales</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>sf_cuadricula <span class="ot">&lt;-</span> <span class="fu">st_as_sf</span>(aleatoria_df, <span class="at">coords =</span> <span class="fu">c</span>(<span class="st">"x"</span>, <span class="st">"y"</span>), <span class="at">crs =</span> <span class="dv">4326</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>coords_matrix <span class="ot">&lt;-</span> <span class="fu">st_coordinates</span>(sf_cuadricula)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>vecinos <span class="ot">&lt;-</span> <span class="fu">knearneigh</span>(coords_matrix, <span class="at">k =</span> <span class="dv">4</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>lista_vecinos <span class="ot">&lt;-</span> <span class="fu">knn2nb</span>(vecinos)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>pesos <span class="ot">&lt;-</span> <span class="fu">nb2listw</span>(lista_vecinos, <span class="at">style =</span> <span class="st">"W"</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Calcular índice de Moran</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>moran_aleatoria <span class="ot">&lt;-</span> <span class="fu">moran.test</span>(cuadricula<span class="sc">$</span>aleatoria, pesos)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(moran_aleatoria)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Índice de Geary</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>geary_aleatoria <span class="ot">&lt;-</span> <span class="fu">geary.test</span>(cuadricula<span class="sc">$</span>aleatoria, pesos)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(geary_aleatoria)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Índice de Moran (Moran’s I):</strong></p>
+<ul>
+<li><p>Valor observado: −0.027</p></li>
+<li><p>Valor esperado bajo aleatoriedad: −0.0025</p></li>
+<li><p>Desviación estándar (Z): −0.713</p></li>
+<li><p>p-valor: 0.762</p></li>
+</ul>
+<p>Este resultado indica que no hay evidencia de autocorrelación espacial: los valores observados en sitios cercanos no son significativamente más parecidos ni más distintos entre sí que lo que se esperaría bajo un patrón completamente aleatorio. El valor cercano a cero y el p-valor alto confirman la hipótesis nula de aleatoriedad espacial.</p>
+<p><strong>Índice de Geary (Geary’s C):</strong></p>
+<ul>
+<li><p>Valor observado: 1.022</p></li>
+<li><p>Valor esperado bajo aleatoriedad: 1.000</p></li>
+<li><p>Desviación estándar: −0.630</p></li>
+<li><p>p-valor: 0.736</p></li>
+</ul>
+<p>El valor de Geary’s C es muy cercano a 1, lo cual también indica que no se detecta autocorrelación espacial significativa. Al igual que con Moran, el valor p alto apoya la hipótesis nula de independencia espacial.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calcular correlograma de Moran</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>correlograma_aleatoria <span class="ot">&lt;-</span> <span class="fu">correlog</span>(<span class="at">x =</span> coords_matrix[,<span class="dv">1</span>],</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>                                   <span class="at">y =</span> coords_matrix[,<span class="dv">2</span>],</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>                                   <span class="at">z =</span> cuadricula<span class="sc">$</span>aleatoria,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>                                   <span class="at">increment =</span> <span class="dv">2</span>,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>                                   <span class="at">resamp =</span> <span class="dv">99</span>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>corr_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">distancia =</span> correlograma_aleatoria<span class="sc">$</span>mean.of.class,</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>                      <span class="at">moran_I =</span> correlograma_aleatoria<span class="sc">$</span>correlation,</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>                      <span class="at">pvalor =</span> correlograma_aleatoria<span class="sc">$</span>p)</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>corr_df<span class="sc">$</span>significativo <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(corr_df<span class="sc">$</span>pvalor <span class="sc">&lt;</span> <span class="fl">0.05</span>, <span class="st">"Sí"</span>, <span class="st">"No"</span>)</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Graficar correlograma de Moran</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(corr_df, <span class="fu">aes</span>(<span class="at">x =</span> distancia, <span class="at">y =</span> moran_I)) <span class="sc">+</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"gray"</span>) <span class="sc">+</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">color =</span> significativo), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Sí"</span> <span class="ot">=</span> <span class="st">"red"</span>, <span class="st">"No"</span> <span class="ot">=</span> <span class="st">"black"</span>)) <span class="sc">+</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Correlograma de Moran para variable aleatoria"</span>,</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Distancia media (clase)"</span>,</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Moran's I"</span>,</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>       <span class="at">color =</span> <span class="st">"Significativo (p &lt; 0.05)"</span>) <span class="sc">+</span></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Índice de Geary</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>geary_aleatoria <span class="ot">&lt;-</span> <span class="fu">geary.test</span>(cuadricula<span class="sc">$</span>aleatoria, pesos)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(geary_aleatoria)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Correlograma de Geary</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>matriz_dist <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">dist</span>(coords_matrix))</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>breaks <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="fu">max</span>(matriz_dist), <span class="at">by =</span> <span class="dv">2</span>)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>geary_clases <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">Distancia =</span> <span class="fu">numeric</span>(), <span class="at">Geary_C =</span> <span class="fu">numeric</span>(), <span class="at">N =</span> <span class="fu">integer</span>())</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>(<span class="fu">length</span>(breaks) <span class="sc">-</span> <span class="dv">1</span>)) {</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>  clase <span class="ot">&lt;-</span> matriz_dist <span class="sc">&gt;=</span> breaks[i] <span class="sc">&amp;</span> matriz_dist <span class="sc">&lt;</span> breaks[i <span class="sc">+</span> <span class="dv">1</span>]</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>  pesos_clase <span class="ot">&lt;-</span> <span class="fu">mat2listw</span>(clase <span class="sc">*</span> <span class="dv">1</span>, <span class="at">style =</span> <span class="st">"W"</span>, <span class="at">zero.policy =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.null</span>(pesos_clase<span class="sc">$</span>neighbours)) {</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    resultado <span class="ot">&lt;-</span> <span class="fu">geary.test</span>(cuadricula<span class="sc">$</span>aleatoria, pesos_clase, <span class="at">zero.policy =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>    geary_clases <span class="ot">&lt;-</span> <span class="fu">rbind</span>(geary_clases,</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>                          <span class="fu">data.frame</span>(<span class="at">Distancia =</span> <span class="fu">mean</span>(<span class="fu">c</span>(breaks[i], breaks[i <span class="sc">+</span> <span class="dv">1</span>])),</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>                                     <span class="at">Geary_C =</span> resultado<span class="sc">$</span>estimate[<span class="dv">1</span>],</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>                                     <span class="at">N =</span> <span class="fu">length</span>(<span class="fu">unlist</span>(pesos_clase<span class="sc">$</span>neighbours))))</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Gráfico</span></span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(geary_clases, <span class="fu">aes</span>(<span class="at">x =</span> Distancia, <span class="at">y =</span> Geary_C)) <span class="sc">+</span></span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"gray"</span>) <span class="sc">+</span></span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>, <span class="at">color =</span> <span class="st">"darkblue"</span>) <span class="sc">+</span></span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"darkblue"</span>) <span class="sc">+</span></span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Correlograma de Geary (por clases de distancia)"</span>,</span>
+<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Distancia media (clase)"</span>,</span>
+<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Geary's C"</span>) <span class="sc">+</span></span>
+<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Los <strong>correlogramas</strong> permiten visualizar cómo se comporta la autocorrelación espacial a distintas escalas (clases de distancia) para una variable ecológica.</p>
+<ul>
+<li><p>En cambio, el <strong>correlograma estructurado</strong> muestra una autocorrelación espacial positiva y significativa en las primeras clases de distancia. Esto indica que los valores similares están agrupados espacialmente en escalas locales, lo cual puede representar patrones reales en datos ecológicos como gradientes ambientales, procesos de dispersión limitada o conectividad ecológica.</p></li>
+<li><p>En el <strong>correlograma aleatorio</strong>, el índice de Moran fluctúa alrededor de cero, y ningún valor alcanza significancia estadística. Esto confirma que los valores de esta variable no están espacialmente estructurados, como se esperaría de una simulación aleatoria.</p></li>
+</ul>
+<p>Este tipo de análisis es especialmente útil en contextos de ecología de comunidades, por ejemplo, para estudiar cómo la distancia entre parches de habitat, la batimetría, topografía o las corrientes influyen en la distribución de especies. Si las primeras clases de distancia son significativas, podría inferirse conectividad biológica entre sitios cercanos. Si la autocorrelación se mantiene a mayores distancias, podría sugerir conectividad regional, dispersión eficiente o una homogeneidad ambiental mayor.</p>
+<p>Los correlogramas no solo permiten detectar si existe estructura espacial, sino también a qué escala opera, ofreciendo una herramienta para la planificación de muestreos, la conservación y la gestión de recursos naturales.</p>
+</section>
+</section>
+<section id="variogramas" class="level2">
+<h2 class="anchored" data-anchor-id="variogramas">Variogramas</h2>
+<p>Los <strong>variogramas</strong> son herramientas fundamentales en geoestadística que permiten describir y modelar la dependencia espacial de una variable continua. A diferencia de los correlogramas, que evalúan la autocorrelación, los variogramas cuantifican la <strong>disimilitud</strong> entre observaciones a diferentes clases de distancias.</p>
+<p>El <strong>semivariograma</strong> es la forma más común del variograma, y se define como la mitad de la varianza esperada de la diferencia entre los valores de la variable en dos puntos separados por una distancia h:</p>
+<p><span class="math inline">\(\gamma(h) = \frac{1}{2} \operatorname{Var}\left[Z(x) - Z(x+h)\right]\)</span></p>
+<p>γ(h): es el valor del <strong>semivariograma</strong> para una distancia h</p>
+<p>Z(x): valor de la variable en el sitio x</p>
+<p>Z(x+h): valor en otro sitio separado una distancia h del anterior.</p>
+<p>Lo que medimos es la <strong>diferencia cuadrada promedio entre pares de puntos</strong> separados por esa distancia.</p>
+<p>Al graficar γ(h) contra h obtenemos el <strong>semivariograma</strong>, que suele presentar tres parámetros clave:</p>
+<ul>
+<li><strong>Nugget (nugget effect)</strong>: representa la variabilidad a escala muy fina (no captada por el muestreo) o el error de medición.</li>
+<li><strong>Sill</strong>: es el valor al que el semivariograma se estabiliza, reflejando la varianza total de la variable.</li>
+<li><strong>Range</strong>: es la distancia a partir de la cual las observaciones dejan de estar correlacionadas.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/clipboard-225982428.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="446"></p>
+</figure>
+</div>
+<p>En contextos ecológicos, los variogramas permiten estudiar cómo cambia la heterogeneidad de un atributo ecológico en el espacio y son ampliamente usados para caracterizar patrones de distribución de especies, propiedades del suelo, concentración de nutrientes, entre otros.</p>
+<p>En la siguiente sección desarrollaremos un ejemplo aplicado al análisis de una variable continua en un paisaje marino simulado.</p>
+<section id="ejemplo-abundancia-de-arañas-en-un-paisaje" class="level3">
+<h3 class="anchored" data-anchor-id="ejemplo-abundancia-de-arañas-en-un-paisaje">Ejemplo: abundancia de arañas en un paisaje</h3>
+<p>En este ejemplo generaremos una variable espacial continua simulando la abundancia de arañas en una matriz de paisaje terrestre. A través de un semivariograma exploraremos si existe estructura espacial en su distribución y cómo se manifiesta.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Paso 1: Generar coordenadas espaciales</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulamos 150 puntos aleatorios dentro de un área de 100x100 unidades</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>n_points <span class="ot">&lt;-</span> <span class="dv">150</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>coords <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="fu">runif</span>(n_points, <span class="dv">0</span>, <span class="dv">100</span>), <span class="fu">runif</span>(n_points, <span class="dv">0</span>, <span class="dv">100</span>))</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>datos <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">z =</span> <span class="fu">rep</span>(<span class="cn">NA</span>, n_points))  <span class="co"># Creamos un marco de datos vacío para asignar los valores simulados</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Paso 2: Crear objeto espacial con coordenadas y datos</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>spdf <span class="ot">&lt;-</span> <span class="fu">SpatialPointsDataFrame</span>(<span class="at">coords =</span> coords, <span class="at">data =</span> datos)  <span class="co"># Objeto espacial tipo "puntos"</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Paso 3: Definir el modelo de variograma teórico</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Este modelo define cómo la similitud entre sitios disminuye con la distancia</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">vgm</span>(</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">psill =</span> <span class="dv">1</span>,        <span class="co"># Varianza estructurada (partial sill)</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">model =</span> <span class="st">"Exp"</span>,    <span class="co"># Modelo exponencial: la similitud decae rápidamente con la distancia</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">range =</span> <span class="dv">30</span>,       <span class="co"># Distancia a partir de la cual los valores dejan de estar correlacionados</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">nugget =</span> <span class="fl">0.2</span>      <span class="co"># Componente de ruido o variabilidad a pequeña escala</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Paso 4: Simular un campo gaussiano espacial</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Generamos una variable 'z' con estructura espacial definida por el modelo</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>sim_model <span class="ot">&lt;-</span> <span class="fu">gstat</span>(</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">formula =</span> z <span class="sc">~</span> <span class="dv">1</span>,                   <span class="co"># Simulamos una variable constante con media 0</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">locations =</span> <span class="sc">~</span> coords[,<span class="dv">1</span>] <span class="sc">+</span> coords[,<span class="dv">2</span>],</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">dummy =</span> <span class="cn">TRUE</span>,                     <span class="co"># No usamos datos reales, sino una simulación</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">beta =</span> <span class="dv">0</span>,                         <span class="co"># Media de la variable simulada</span></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">model =</span> model,                    <span class="co"># Modelo de variograma definido previamente</span></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">nmax =</span> <span class="dv">20</span>                         <span class="co"># Número máximo de vecinos usados para cada punto</span></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Ejecutamos la simulación</span></span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>z_sim <span class="ot">&lt;-</span> <span class="fu">predict</span>(sim_model, <span class="at">newdata =</span> spdf, <span class="at">nsim =</span> <span class="dv">1</span>)  <span class="co"># Simulamos una realización de la variable espacial</span></span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>spdf<span class="sc">$</span>z <span class="ot">&lt;-</span> z_sim<span class="sc">$</span>sim1  <span class="co"># Asignamos los valores simulados al objeto espacial</span></span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Paso 5: Visualizar el patrón espacial simulado</span></span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>data_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> coords[,<span class="dv">1</span>], <span class="at">y =</span> coords[,<span class="dv">2</span>], <span class="at">z =</span> z_sim<span class="sc">$</span>sim1)</span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(data_df, <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y, <span class="at">color =</span> z)) <span class="sc">+</span></span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_viridis_c</span>(<span class="at">option =</span> <span class="st">"C"</span>) <span class="sc">+</span></span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">11</span>) <span class="sc">+</span></span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Distribución espacial simulada de abundancia de arañas"</span>,</span>
+<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"X (m)"</span>, <span class="at">y =</span> <span class="st">"Y (m)"</span>, <span class="at">color =</span> <span class="st">"Abundancia"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Paso 6: Calcular el semivariograma empírico</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co"># --------------------------------------------</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Estimamos la semivarianza promedio entre pares de puntos a distintas clases de distancia</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>vg_emp <span class="ot">&lt;-</span> <span class="fu">variogram</span>(z <span class="sc">~</span> <span class="dv">1</span>, <span class="at">data =</span> spdf)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Convertimos el resultado a data frame para graficarlo con ggplot2</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>vg_emp_df <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(vg_emp)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Definimos valores teóricos del modelo para agregarlos como referencias visuales</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>nugget_val <span class="ot">&lt;-</span> <span class="fl">0.2</span>     <span class="co"># Variabilidad a escala muy fina o error</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>sill_val <span class="ot">&lt;-</span> <span class="fl">1.2</span>       <span class="co"># Sill = nugget + psill (0.2 + 1)</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>range_val <span class="ot">&lt;-</span> <span class="dv">30</span>       <span class="co"># Distancia donde la curva se estabiliza (autocorrelación desaparece)</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Graficamos el semivariograma empírico con anotaciones</span></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(vg_emp_df, <span class="fu">aes</span>(<span class="at">x =</span> dist, <span class="at">y =</span> gamma)) <span class="sc">+</span></span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Puntos y línea del semivariograma empírico</span></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.5</span>, <span class="at">color =</span> <span class="st">"#2b83ba"</span>) <span class="sc">+</span></span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"#2b83ba"</span>) <span class="sc">+</span></span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Línea horizontal para el sill</span></span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> sill_val, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"darkgreen"</span>) <span class="sc">+</span></span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fu">max</span>(vg_emp_df<span class="sc">$</span>dist)<span class="sc">*</span><span class="fl">0.9</span>, <span class="at">y =</span> sill_val <span class="sc">+</span> <span class="fl">0.05</span>,</span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>           <span class="at">label =</span> <span class="st">"Sill"</span>, <span class="at">color =</span> <span class="st">"darkgreen"</span>, <span class="at">hjust =</span> <span class="dv">1</span>, <span class="at">size =</span> <span class="fl">4.5</span>) <span class="sc">+</span></span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Línea horizontal para el nugget</span></span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> nugget_val, <span class="at">linetype =</span> <span class="st">"dotted"</span>, <span class="at">color =</span> <span class="st">"orange"</span>) <span class="sc">+</span></span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fu">max</span>(vg_emp_df<span class="sc">$</span>dist)<span class="sc">*</span><span class="fl">0.9</span>, <span class="at">y =</span> nugget_val <span class="sc">+</span> <span class="fl">0.05</span>,</span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>           <span class="at">label =</span> <span class="st">"Nugget"</span>, <span class="at">color =</span> <span class="st">"orange"</span>, <span class="at">hjust =</span> <span class="dv">1</span>, <span class="at">size =</span> <span class="fl">4.5</span>) <span class="sc">+</span></span>
+<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Línea vertical para el range</span></span>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> range_val, <span class="at">linetype =</span> <span class="st">"dotdash"</span>, <span class="at">color =</span> <span class="st">"firebrick"</span>) <span class="sc">+</span></span>
+<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> range_val <span class="sc">+</span> <span class="dv">2</span>, <span class="at">y =</span> <span class="fu">max</span>(vg_emp_df<span class="sc">$</span>gamma)<span class="sc">*</span><span class="fl">0.9</span>,</span>
+<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a>           <span class="at">label =</span> <span class="st">"Range"</span>, <span class="at">color =</span> <span class="st">"firebrick"</span>, <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="fl">4.5</span>) <span class="sc">+</span></span>
+<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Personalización del gráfico</span></span>
+<span id="cb14-36"><a href="#cb14-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
+<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Semivariograma - Abundancia de arañas"</span>,</span>
+<span id="cb14-38"><a href="#cb14-38" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Distancia (m)"</span>,</span>
+<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Semivarianza"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/Screenshot 2025-07-02 at 9.52.02.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="491"></p>
+</figure>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ajustar modelo teórico al semivariograma empírico</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>ajuste <span class="ot">&lt;-</span> <span class="fu">fit.variogram</span>(vg_emp, <span class="at">model =</span> model)  <span class="co"># 'model' es el definido anteriormente</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Agregar curva del modelo teórico al gráfico</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(vg_emp_df, <span class="fu">aes</span>(<span class="at">x =</span> dist, <span class="at">y =</span> gamma)) <span class="sc">+</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.5</span>, <span class="at">color =</span> <span class="st">"#2b83ba"</span>) <span class="sc">+</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"#2b83ba"</span>) <span class="sc">+</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> <span class="fu">as.data.frame</span>(<span class="fu">variogramLine</span>(ajuste, <span class="at">maxdist =</span> <span class="fu">max</span>(vg_emp_df<span class="sc">$</span>dist))),</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>            <span class="fu">aes</span>(<span class="at">x =</span> dist, <span class="at">y =</span> gamma), <span class="at">color =</span> <span class="st">"black"</span>, <span class="at">linetype =</span> <span class="st">"solid"</span>, <span class="at">linewidth =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># ... (añadir líneas de nugget, sill y range como en tu gráfico actual)</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Semivariograma con modelo ajustado"</span>,</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Distancia (m)"</span>, <span class="at">y =</span> <span class="st">"Semivarianza"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Este ejercicio nos permite observar cómo la estructura espacial simulada de una población de arañas se refleja en el semivariograma empírico, mostrando un incremento de la semivarianza con la distancia hasta alcanzar un valor de estabilización (sill), lo cual indica la presencia de autocorrelación espacial a escalas menores al rango del modelo.</p>
+</section>
+</section>
+<section id="aplicación-de-kriging-para-predicción-espacial" class="level2">
+<h2 class="anchored" data-anchor-id="aplicación-de-kriging-para-predicción-espacial">Aplicación de Kriging para predicción espacial</h2>
+<p>Una vez caracterizada la estructura espacial con un semivariograma, es posible usar <strong>kriging</strong>, una técnica de interpolación geoestadística que permite predecir valores en ubicaciones no muestreadas, aprovechando la información espacial del variograma ajustado.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Paso 7: Ajustar un modelo al semivariograma empírico</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>vg_model_fit <span class="ot">&lt;-</span> <span class="fu">fit.variogram</span>(vg_emp, <span class="at">model =</span> <span class="fu">vgm</span>(<span class="at">psill =</span> <span class="dv">1</span>, <span class="at">model =</span> <span class="st">"Exp"</span>, <span class="at">nugget =</span> <span class="fl">0.2</span>))</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Paso 8: Crear una cuadricula de predicción</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>x.range <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">100</span>, <span class="at">by =</span> <span class="dv">2</span>)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>y.range <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">100</span>, <span class="at">by =</span> <span class="dv">2</span>)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>grid <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">x =</span> x.range, <span class="at">y =</span> y.range)</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="fu">coordinates</span>(grid) <span class="ot">&lt;-</span> <span class="er">~</span>x <span class="sc">+</span> y</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="fu">gridded</span>(grid) <span class="ot">&lt;-</span> <span class="cn">TRUE</span>  <span class="co"># Convertimos a objeto grilla</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Paso 9: Aplicar kriging para predecir en la grilla</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>kriging_result <span class="ot">&lt;-</span> <span class="fu">krige</span>(z <span class="sc">~</span> <span class="dv">1</span>, spdf, <span class="at">newdata =</span> grid, <span class="at">model =</span> vg_model_fit)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>krig_df <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(kriging_result)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Paso 10: Visualizar el mapa de predicción generado por kriging</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(krig_df, <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y, <span class="at">fill =</span> var1.pred)) <span class="sc">+</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_raster</span>() <span class="sc">+</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>(<span class="at">option =</span> <span class="st">"C"</span>) <span class="sc">+</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_fixed</span>() <span class="sc">+</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Mapa de predicción por kriging - Abundancia de arañas"</span>,</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"X (m)"</span>, <span class="at">y =</span> <span class="st">"Y (m)"</span>, <span class="at">fill =</span> <span class="st">"Predicción"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Esta extensión permite ilustrar cómo el kriging, al incorporar la autocorrelación espacial estimada en el semivariograma, genera mapas de predicción suaves y estadísticamente óptimos. Esta herramienta es ampliamente utilizada para generar mapas de abundancia, riqueza o propiedades del hábitat en ecología del paisaje y conservación.</p>
+</section>
+</section>
+<section id="funciones-de-estructura-de-múltiples-variables" class="level1">
+<h1>Funciones de estructura de múltiples variables</h1>
+<section id="correlograma-de-mantel" class="level2">
+<h2 class="anchored" data-anchor-id="correlograma-de-mantel">Correlograma de Mantel</h2>
+<p>El <strong>correlograma de Mantel</strong> permite evaluar si la similitud ecológica entre sitios (por ejemplo, composición de especies) disminuye conforme aumenta la distancia geográfica entre ellos, lo cual es útil para estudiar patrones de conectividad, dispersión y estructura espacial de comunidades.</p>
+<p>A continuación, simulamos un ejemplo representando similitudes entre sitios de muestreo de peces en arrecifes rocosos:</p>
+<section id="ejemplo-comunidades-de-peces-en-arrecifes-rocosos-del-golfo-de-california" class="level3">
+<h3 class="anchored" data-anchor-id="ejemplo-comunidades-de-peces-en-arrecifes-rocosos-del-golfo-de-california">Ejemplo: comunidades de peces en arrecifes rocosos del Golfo de California</h3>
+<p>Este ejemplo tiene como objetivo ilustrar el análisis espacial en ecología mediante el uso del correlograma de Mantel,una herramienta útil para detectar autocorrelación espacial en datos biológicos. En este caso, se simulan datos de un ecosistema marino del Golfo de California, donde se espera que la similitud en la composición de comunidades de peces asociadas a arrecifes rocosos disminuya conforme aumenta la distancia geográfica entre sitios.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cargar paquetes necesarios</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(vegan)     <span class="co"># Para calcular distancias ecológicas y el test de Mantel</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ecodist)   <span class="co"># Alternativa para correlaciones espaciales (aunque no se usa directamente aquí)</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)   <span class="co"># Para graficar</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tibble)    <span class="co"># Para manejar data frames más fácilmente</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Simular coordenadas geográficas para 40 sitios de muestreo</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>n_sites <span class="ot">&lt;-</span> <span class="dv">40</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>coords <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="fu">runif</span>(n_sites, <span class="dv">0</span>, <span class="dv">100</span>), <span class="fu">runif</span>(n_sites, <span class="dv">0</span>, <span class="dv">100</span>))</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Los sitios se distribuyen aleatoriamente en un espacio de 100x100 unidades</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Simular un gradiente ecológico espacial</span></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>x_gradient <span class="ot">&lt;-</span> <span class="fu">scale</span>(coords[,<span class="dv">1</span>])  <span class="co"># Estandariza las coordenadas X</span></span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>y_gradient <span class="ot">&lt;-</span> <span class="fu">scale</span>(coords[,<span class="dv">2</span>])  <span class="co"># Estandariza las coordenadas Y</span></span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>effect_gradient <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> x_gradient <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> y_gradient</span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Creamos un gradiente combinado que influye en la composición de las especies</span></span>
+<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Simular matriz de abundancia de especies (20 especies en 40 sitios)</span></span>
+<span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Se aplica un modelo de abundancia afectado por el gradiente + ruido aleatorio</span></span>
+<span id="cb18-22"><a href="#cb18-22" aria-hidden="true" tabindex="-1"></a>com_matrix <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">20</span>, <span class="cf">function</span>(i) {</span>
+<span id="cb18-23"><a href="#cb18-23" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> <span class="fu">plogis</span>(effect_gradient <span class="sc">+</span> <span class="fu">rnorm</span>(n_sites, <span class="dv">0</span>, <span class="fl">1.2</span>))  <span class="co"># Probabilidad con efecto espacial</span></span>
+<span id="cb18-24"><a href="#cb18-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rpois</span>(n_sites, <span class="at">lambda =</span> <span class="dv">10</span> <span class="sc">*</span> p)  <span class="co"># Simulamos abundancia con distribución Poisson</span></span>
+<span id="cb18-25"><a href="#cb18-25" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb18-26"><a href="#cb18-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-27"><a href="#cb18-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Calcular matriz de distancia ecológica (Bray-Curtis) y distancia geográfica (euclidiana)</span></span>
+<span id="cb18-28"><a href="#cb18-28" aria-hidden="true" tabindex="-1"></a>eco_dist <span class="ot">&lt;-</span> <span class="fu">vegdist</span>(com_matrix, <span class="at">method =</span> <span class="st">"bray"</span>)  <span class="co"># Dissimilaridad en composición</span></span>
+<span id="cb18-29"><a href="#cb18-29" aria-hidden="true" tabindex="-1"></a>geo_dist <span class="ot">&lt;-</span> <span class="fu">dist</span>(coords)  <span class="co"># Distancia geográfica entre sitios</span></span>
+<span id="cb18-30"><a href="#cb18-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-31"><a href="#cb18-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Crear clases de distancia geográfica (categorizadas por cuantiles)</span></span>
+<span id="cb18-32"><a href="#cb18-32" aria-hidden="true" tabindex="-1"></a>geo_breaks <span class="ot">&lt;-</span> <span class="fu">quantile</span>(geo_dist, <span class="at">probs =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">length.out =</span> <span class="dv">7</span>))</span>
+<span id="cb18-33"><a href="#cb18-33" aria-hidden="true" tabindex="-1"></a>classes <span class="ot">&lt;-</span> <span class="fu">cut</span>(<span class="fu">as.numeric</span>(geo_dist), <span class="at">breaks =</span> geo_breaks, <span class="at">include.lowest =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb18-34"><a href="#cb18-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Esto divide las distancias en 6 clases (cuantiles) para analizar la autocorrelación por clase</span></span>
+<span id="cb18-35"><a href="#cb18-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-36"><a href="#cb18-36" aria-hidden="true" tabindex="-1"></a><span class="co"># Armar un data frame que relacione las distancias ecológicas, geográficas y su clase</span></span>
+<span id="cb18-37"><a href="#cb18-37" aria-hidden="true" tabindex="-1"></a>mantel_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb18-38"><a href="#cb18-38" aria-hidden="true" tabindex="-1"></a>  <span class="at">eco =</span> <span class="fu">as.vector</span>(eco_dist),  <span class="co"># Dissimilaridad ecológica (Bray-Curtis)</span></span>
+<span id="cb18-39"><a href="#cb18-39" aria-hidden="true" tabindex="-1"></a>  <span class="at">geo =</span> <span class="fu">as.vector</span>(geo_dist),  <span class="co"># Distancia geográfica</span></span>
+<span id="cb18-40"><a href="#cb18-40" aria-hidden="true" tabindex="-1"></a>  <span class="at">clase =</span> classes             <span class="co"># Clase de distancia a la que pertenece cada par</span></span>
+<span id="cb18-41"><a href="#cb18-41" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb18-42"><a href="#cb18-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-43"><a href="#cb18-43" aria-hidden="true" tabindex="-1"></a><span class="co"># Definir función para calcular el test de Mantel en cada clase de distancia</span></span>
+<span id="cb18-44"><a href="#cb18-44" aria-hidden="true" tabindex="-1"></a>calcular_mantel <span class="ot">&lt;-</span> <span class="cf">function</span>(cl) {</span>
+<span id="cb18-45"><a href="#cb18-45" aria-hidden="true" tabindex="-1"></a>  sub <span class="ot">&lt;-</span> mantel_df[mantel_df<span class="sc">$</span>clase <span class="sc">==</span> cl, ]  <span class="co"># Filtrar por clase</span></span>
+<span id="cb18-46"><a href="#cb18-46" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">nrow</span>(sub) <span class="sc">&gt;</span> <span class="dv">20</span>) {  <span class="co"># Asegurarse de que haya suficientes pares para calcular</span></span>
+<span id="cb18-47"><a href="#cb18-47" aria-hidden="true" tabindex="-1"></a>    n <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">nrow</span>(sub) <span class="sc">*</span> <span class="dv">2</span>) <span class="sc">|&gt;</span> <span class="fu">floor</span>()  <span class="co"># Calcular número de sitios a partir de pares</span></span>
+<span id="cb18-48"><a href="#cb18-48" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (n <span class="sc">&lt;</span> <span class="dv">2</span>) <span class="fu">return</span>(<span class="cn">NULL</span>)</span>
+<span id="cb18-49"><a href="#cb18-49" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb18-50"><a href="#cb18-50" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Crear matrices de distancia cuadradas</span></span>
+<span id="cb18-51"><a href="#cb18-51" aria-hidden="true" tabindex="-1"></a>    eco_mat <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>, n, n)</span>
+<span id="cb18-52"><a href="#cb18-52" aria-hidden="true" tabindex="-1"></a>    geo_mat <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>, n, n)</span>
+<span id="cb18-53"><a href="#cb18-53" aria-hidden="true" tabindex="-1"></a>    eco_mat[<span class="fu">lower.tri</span>(eco_mat)] <span class="ot">&lt;-</span> sub<span class="sc">$</span>eco[<span class="dv">1</span><span class="sc">:</span><span class="fu">choose</span>(n, <span class="dv">2</span>)]</span>
+<span id="cb18-54"><a href="#cb18-54" aria-hidden="true" tabindex="-1"></a>    geo_mat[<span class="fu">lower.tri</span>(geo_mat)] <span class="ot">&lt;-</span> sub<span class="sc">$</span>geo[<span class="dv">1</span><span class="sc">:</span><span class="fu">choose</span>(n, <span class="dv">2</span>)]</span>
+<span id="cb18-55"><a href="#cb18-55" aria-hidden="true" tabindex="-1"></a>    eco_dist <span class="ot">&lt;-</span> <span class="fu">as.dist</span>(eco_mat)</span>
+<span id="cb18-56"><a href="#cb18-56" aria-hidden="true" tabindex="-1"></a>    geo_dist <span class="ot">&lt;-</span> <span class="fu">as.dist</span>(geo_mat)</span>
+<span id="cb18-57"><a href="#cb18-57" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb18-58"><a href="#cb18-58" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Calcular test de Mantel para esta clase</span></span>
+<span id="cb18-59"><a href="#cb18-59" aria-hidden="true" tabindex="-1"></a>    res <span class="ot">&lt;-</span> vegan<span class="sc">::</span><span class="fu">mantel</span>(eco_dist, geo_dist, <span class="at">permutations =</span> <span class="dv">999</span>)</span>
+<span id="cb18-60"><a href="#cb18-60" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb18-61"><a href="#cb18-61" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Devolver resultados para esta clase</span></span>
+<span id="cb18-62"><a href="#cb18-62" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(<span class="fu">data.frame</span>(</span>
+<span id="cb18-63"><a href="#cb18-63" aria-hidden="true" tabindex="-1"></a>      <span class="at">clase =</span> <span class="fu">as.character</span>(cl),</span>
+<span id="cb18-64"><a href="#cb18-64" aria-hidden="true" tabindex="-1"></a>      <span class="at">Dist_prom =</span> <span class="fu">mean</span>(sub<span class="sc">$</span>geo),</span>
+<span id="cb18-65"><a href="#cb18-65" aria-hidden="true" tabindex="-1"></a>      <span class="at">n_pairs =</span> <span class="fu">nrow</span>(sub),</span>
+<span id="cb18-66"><a href="#cb18-66" aria-hidden="true" tabindex="-1"></a>      <span class="at">r =</span> res<span class="sc">$</span>statistic,</span>
+<span id="cb18-67"><a href="#cb18-67" aria-hidden="true" tabindex="-1"></a>      <span class="at">p =</span> res<span class="sc">$</span>signif</span>
+<span id="cb18-68"><a href="#cb18-68" aria-hidden="true" tabindex="-1"></a>    ))</span>
+<span id="cb18-69"><a href="#cb18-69" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
+<span id="cb18-70"><a href="#cb18-70" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(<span class="cn">NULL</span>)</span>
+<span id="cb18-71"><a href="#cb18-71" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb18-72"><a href="#cb18-72" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb18-73"><a href="#cb18-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-74"><a href="#cb18-74" aria-hidden="true" tabindex="-1"></a><span class="co"># Aplicar la función calcular_mantel() a cada clase de distancia</span></span>
+<span id="cb18-75"><a href="#cb18-75" aria-hidden="true" tabindex="-1"></a>clases_unicas <span class="ot">&lt;-</span> <span class="fu">levels</span>(classes)</span>
+<span id="cb18-76"><a href="#cb18-76" aria-hidden="true" tabindex="-1"></a>mantel_results_list <span class="ot">&lt;-</span> <span class="fu">Map</span>(calcular_mantel, clases_unicas)  <span class="co"># Lista de resultados</span></span>
+<span id="cb18-77"><a href="#cb18-77" aria-hidden="true" tabindex="-1"></a>mantel_results_list <span class="ot">&lt;-</span> <span class="fu">Filter</span>(<span class="fu">Negate</span>(is.null), mantel_results_list)  <span class="co"># Eliminar clases con pocos datos</span></span>
+<span id="cb18-78"><a href="#cb18-78" aria-hidden="true" tabindex="-1"></a>mantel_results <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, mantel_results_list)  <span class="co"># Unir resultados en un solo data frame</span></span>
+<span id="cb18-79"><a href="#cb18-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-80"><a href="#cb18-80" aria-hidden="true" tabindex="-1"></a><span class="co"># Marcar qué resultados son estadísticamente significativos (p &lt; 0.05)</span></span>
+<span id="cb18-81"><a href="#cb18-81" aria-hidden="true" tabindex="-1"></a>mantel_results<span class="sc">$</span>signif <span class="ot">&lt;-</span> mantel_results<span class="sc">$</span>p <span class="sc">&lt;</span> <span class="fl">0.05</span></span>
+<span id="cb18-82"><a href="#cb18-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-83"><a href="#cb18-83" aria-hidden="true" tabindex="-1"></a><span class="co"># Graficar el correlograma de Mantel</span></span>
+<span id="cb18-84"><a href="#cb18-84" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(mantel_results, <span class="fu">aes</span>(<span class="at">x =</span> Dist_prom, <span class="at">y =</span> r)) <span class="sc">+</span></span>
+<span id="cb18-85"><a href="#cb18-85" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">color =</span> signif), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span>  <span class="co"># Colorea puntos según significancia</span></span>
+<span id="cb18-86"><a href="#cb18-86" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"gray50"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span>  <span class="co"># Línea de referencia</span></span>
+<span id="cb18-87"><a href="#cb18-87" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"gray60"</span>, <span class="st">"red"</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"ns"</span>, <span class="st">"p &lt; 0.05"</span>)) <span class="sc">+</span>  <span class="co"># Colores para p-valores</span></span>
+<span id="cb18-88"><a href="#cb18-88" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dotted"</span>) <span class="sc">+</span>  <span class="co"># Línea base de referencia (r = 0)</span></span>
+<span id="cb18-89"><a href="#cb18-89" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
+<span id="cb18-90"><a href="#cb18-90" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb18-91"><a href="#cb18-91" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Correlograma de Mantel - Peces arrecifales"</span>,</span>
+<span id="cb18-92"><a href="#cb18-92" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Distancia geográfica promedio"</span>,</span>
+<span id="cb18-93"><a href="#cb18-93" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Correlación de Mantel (r)"</span>,</span>
+<span id="cb18-94"><a href="#cb18-94" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Significancia"</span></span>
+<span id="cb18-95"><a href="#cb18-95" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+
+
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation column-body">
+  <div class="nav-page nav-page-previous">
+      <a href="./04-2-patrones-dos-variables.html" class="pagination-link" aria-label="Práctica 4.2 — Patrones de puntos de dos variables">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Práctica 4.2 — Patrones de puntos de dos variables</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./05-1-autocorrelacion.html" class="pagination-link" aria-label="Práctica 5.1 — Cálculo de Moran's I y Geary's c en R">
+        <span class="nav-page-text">Práctica 5.1 — Cálculo de Moran’s I y Geary’s c en R</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© Dr.&nbsp;Pedro Peña Garcillán (curso) · Dra. Tania Valdivia Carrillo (ejercicios y página) — Todos los derechos reservados</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
