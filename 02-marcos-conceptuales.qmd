@@ -1,0 +1,58 @@
+---
+title: "Unidad II — Marcos conceptuales"
+subtitle: "El espacio en algunos marcos conceptuales de la ecología"
+format:
+  html:
+    toc: true
+---
+
+::: callout-note
+Esta unidad está en construcción. Por el momento contiene únicamente el guion teórico del temario.
+:::
+
+## Objetivo de la unidad
+
+Revisar los principales marcos conceptuales en los que el espacio juega un papel central, y comprender cómo cada uno aborda la relación entre patrón y proceso a distintas escalas.
+
+## 2.1. Patrones y procesos en el espacio
+
+### 2.1.1. Dinámica de parches
+
+- Un **parche** es una unidad espacial relativamente homogénea, diferente de su entorno, en la que se producen procesos ecológicos.
+- La dinámica de parches estudia cómo se crean, persisten y desaparecen los parches, y cómo esos cambios afectan a las poblaciones y comunidades.
+- Conceptos clave: tamaño, forma, conectividad, edad y matriz del parche.
+
+**Lectura clásica:** Watt (1947).
+
+### 2.1.2. Ecología del paisaje
+
+- Surge como una rama explícitamente espacial de la ecología que enfatiza la **heterogeneidad y configuración espacial** a escalas regionales.
+- Estudia la relación entre el **patrón del paisaje** (composición y configuración de los parches) y los **procesos ecológicos** (flujo de organismos, materia y energía).
+- Herramientas: índices de paisaje, análisis de conectividad, modelos espaciales.
+
+**Lectura clave:** Turner (1989).
+
+## 2.2. Patrones y procesos a través de escalas espaciales
+
+### 2.2.1. Teoría de biogeografía de islas
+
+- MacArthur y Wilson (1963, 1967) propusieron que la **riqueza de especies en una isla** es un equilibrio dinámico entre tasas de inmigración y extinción.
+- Variables clave: **tamaño** de la isla y **distancia** al continente.
+- Aplicaciones modernas: fragmentación de hábitat, áreas protegidas, parches de hábitat como "islas" en una matriz hostil.
+
+### 2.2.2. Metapoblaciones y metacomunidades
+
+- **Metapoblación:** conjunto de poblaciones locales conectadas por dispersión; persistencia regional depende del balance entre extinciones locales y recolonizaciones.
+- **Metacomunidad:** conjunto de comunidades locales vinculadas por dispersión de múltiples especies; integra procesos de selección, dispersión, deriva y especiación.
+- Estos marcos hacen explícita la **dimensión espacial** de la dinámica poblacional y comunitaria.
+
+**Lectura clave:** Gotelli (2001), capítulos 4 y 7.
+
+## Lecturas obligatorias de la unidad
+
+Ver la sección [Lecturas recomendadas — II. El espacio en algunos marcos conceptuales](referencias.qmd#ii-el-espacio-en-algunos-marcos-conceptuales-de-la-ecología).
+
+## Actividades sugeridas
+
+1. Identificar qué marco conceptual (dinámica de parches, ecología del paisaje, biogeografía de islas, metapoblaciones, metacomunidades) se ajusta mejor a su sistema de estudio.
+2. Discutir cómo cambia la pregunta ecológica al pasar de una escala local a una regional.

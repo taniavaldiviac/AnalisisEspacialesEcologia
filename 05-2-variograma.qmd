@@ -1,0 +1,199 @@
+---
+title: "Práctica 5.2 — Variogramas"
+subtitle: "Unidad V — Estructura espacial"
+editor: visual
+---
+
+## Variogramas
+
+Los **variogramas** son herramientas fundamentales en geoestadística que permiten describir y modelar la dependencia espacial de una variable continua. A diferencia de los correlogramas, que evalúan la autocorrelación, los variogramas cuantifican la **disimilitud** entre observaciones a diferentes clases de distancias.
+
+El **semivariograma** es la forma más común del variograma, y se define como la mitad de la varianza esperada de la diferencia entre los valores de la variable en dos puntos separados por una distancia h:
+
+$\gamma(h) = \frac{1}{2} \operatorname{Var}\left[Z(x) - Z(x+h)\right]$
+
+γ(h): es el valor del **semivariograma** para una distancia h
+
+Z(x): valor de la variable en el sitio x
+
+Z(x+h): valor en otro sitio separado una distancia h del anterior.
+
+Lo que medimos es la **diferencia cuadrada promedio entre pares de puntos** separados por esa distancia.
+
+Al graficar γ(h) contra h obtenemos el **semivariograma**, que suele presentar tres parámetros clave:
+
+-   **Nugget (nugget effect)**: representa la variabilidad a escala muy fina (no captada por el muestreo) o el error de medición.
+-   **Sill**: es el valor al que el semivariograma se estabiliza, reflejando la varianza total de la variable.
+-   **Range**: es la distancia a partir de la cual las observaciones dejan de estar correlacionadas.
+
+![](images/clipboard-225982428.png){fig-align="center" width="446"}
+
+En contextos ecológicos, los variogramas permiten estudiar cómo cambia la heterogeneidad de un atributo ecológico en el espacio y son ampliamente usados para caracterizar patrones de distribución de especies, propiedades del suelo, concentración de nutrientes, entre otros.
+
+En la siguiente sección desarrollaremos un ejemplo aplicado al análisis de una variable continua en un paisaje marino simulado.
+
+### Ejemplo: abundancia de arañas en un paisaje
+
+En este ejemplo generaremos una variable espacial continua simulando la abundancia de arañas en una matriz de paisaje terrestre. A través de un semivariograma exploraremos si existe estructura espacial en su distribución y cómo se manifiesta.
+
+```{r warning=FALSE, include=FALSE}
+# Cargar librerías necesarias para simulación y visualización
+library(gstat)     # Para simulación y análisis espacial
+library(sp)        # Para manejar datos espaciales
+library(ggplot2)   # Para gráficos
+library(viridis)   # Para escala de color perceptualmente uniforme
+```
+
+```{r warning=FALSE}
+# Paso 1: Generar coordenadas espaciales
+# Simulamos 150 puntos aleatorios dentro de un área de 100x100 unidades
+set.seed(123)
+n_points <- 150
+coords <- cbind(runif(n_points, 0, 100), runif(n_points, 0, 100))
+datos <- data.frame(z = rep(NA, n_points))  # Creamos un marco de datos vacío para asignar los valores simulados
+
+# Paso 2: Crear objeto espacial con coordenadas y datos
+spdf <- SpatialPointsDataFrame(coords = coords, data = datos)  # Objeto espacial tipo "puntos"
+```
+
+```{r}
+# Paso 3: Definir el modelo de variograma teórico
+# Este modelo define cómo la similitud entre sitios disminuye con la distancia
+model <- vgm(
+  psill = 1,        # Varianza estructurada (partial sill)
+  model = "Exp",    # Modelo exponencial: la similitud decae rápidamente con la distancia
+  range = 30,       # Distancia a partir de la cual los valores dejan de estar correlacionados
+  nugget = 0.2      # Componente de ruido o variabilidad a pequeña escala
+)
+
+# Paso 4: Simular un campo gaussiano espacial
+# Generamos una variable 'z' con estructura espacial definida por el modelo
+sim_model <- gstat(
+  formula = z ~ 1,                   # Simulamos una variable constante con media 0
+  locations = ~ coords[,1] + coords[,2],
+  dummy = TRUE,                     # No usamos datos reales, sino una simulación
+  beta = 0,                         # Media de la variable simulada
+  model = model,                    # Modelo de variograma definido previamente
+  nmax = 20                         # Número máximo de vecinos usados para cada punto
+)
+
+# Ejecutamos la simulación
+z_sim <- predict(sim_model, newdata = spdf, nsim = 1)  # Simulamos una realización de la variable espacial
+spdf$z <- z_sim$sim1  # Asignamos los valores simulados al objeto espacial
+
+# Paso 5: Visualizar el patrón espacial simulado
+data_df <- data.frame(x = coords[,1], y = coords[,2], z = z_sim$sim1)
+
+ggplot(data_df, aes(x = x, y = y, color = z)) +
+  geom_point(size = 2.5) +
+  scale_color_viridis_c(option = "C") +
+  theme_minimal(base_size = 11) +
+  labs(title = "Distribución espacial simulada de abundancia de arañas",
+       x = "X (m)", y = "Y (m)", color = "Abundancia")
+
+
+```
+
+```{r}
+
+
+```
+
+```{r}
+# Paso 6: Calcular el semivariograma empírico
+# --------------------------------------------
+# Estimamos la semivarianza promedio entre pares de puntos a distintas clases de distancia
+vg_emp <- variogram(z ~ 1, data = spdf)
+
+# Convertimos el resultado a data frame para graficarlo con ggplot2
+vg_emp_df <- as.data.frame(vg_emp)
+
+# Definimos valores teóricos del modelo para agregarlos como referencias visuales
+nugget_val <- 0.2     # Variabilidad a escala muy fina o error
+sill_val <- 1.2       # Sill = nugget + psill (0.2 + 1)
+range_val <- 30       # Distancia donde la curva se estabiliza (autocorrelación desaparece)
+
+# Graficamos el semivariograma empírico con anotaciones
+ggplot(vg_emp_df, aes(x = dist, y = gamma)) +
+  # Puntos y línea del semivariograma empírico
+  geom_point(size = 2.5, color = "#2b83ba") +
+  geom_line(color = "#2b83ba") +
+
+  # Línea horizontal para el sill
+  geom_hline(yintercept = sill_val, linetype = "dashed", color = "darkgreen") +
+  annotate("text", x = max(vg_emp_df$dist)*0.9, y = sill_val + 0.05,
+           label = "Sill", color = "darkgreen", hjust = 1, size = 4.5) +
+
+  # Línea horizontal para el nugget
+  geom_hline(yintercept = nugget_val, linetype = "dotted", color = "orange") +
+  annotate("text", x = max(vg_emp_df$dist)*0.9, y = nugget_val + 0.05,
+           label = "Nugget", color = "orange", hjust = 1, size = 4.5) +
+
+  # Línea vertical para el range
+  geom_vline(xintercept = range_val, linetype = "dotdash", color = "firebrick") +
+  annotate("text", x = range_val + 2, y = max(vg_emp_df$gamma)*0.9,
+           label = "Range", color = "firebrick", hjust = 0, size = 4.5) +
+
+  # Personalización del gráfico
+  theme_minimal(base_size = 12) +
+  labs(title = "Semivariograma - Abundancia de arañas",
+       x = "Distancia (m)",
+       y = "Semivarianza")
+```
+
+![](images/Screenshot 2025-07-02 at 9.52.02.png){fig-align="center" width="491"}
+
+```{r}
+# Ajustar modelo teórico al semivariograma empírico
+ajuste <- fit.variogram(vg_emp, model = model)  # 'model' es el definido anteriormente
+
+# Agregar curva del modelo teórico al gráfico
+ggplot(vg_emp_df, aes(x = dist, y = gamma)) +
+  geom_point(size = 2.5, color = "#2b83ba") +
+  geom_line(color = "#2b83ba") +
+  geom_line(data = as.data.frame(variogramLine(ajuste, maxdist = max(vg_emp_df$dist))),
+            aes(x = dist, y = gamma), color = "black", linetype = "solid", linewidth = 1.1) +
+  # ... (añadir líneas de nugget, sill y range como en tu gráfico actual)
+  labs(title = "Semivariograma con modelo ajustado",
+       x = "Distancia (m)", y = "Semivarianza")
+
+```
+
+Este ejercicio nos permite observar cómo la estructura espacial simulada de una población de arañas se refleja en el semivariograma empírico, mostrando un incremento de la semivarianza con la distancia hasta alcanzar un valor de estabilización (sill), lo cual indica la presencia de autocorrelación espacial a escalas menores al rango del modelo.
+
+## Extensión: Aplicación de Kriging para predicción espacial
+
+Una vez caracterizada la estructura espacial con un semivariograma, es posible usar **kriging**, una técnica de interpolación geoestadística que permite predecir valores en ubicaciones no muestreadas, aprovechando la información espacial del variograma ajustado.
+
+```{r warning=FALSE}
+# Paso 7: Ajustar un modelo al semivariograma empírico
+vg_model_fit <- fit.variogram(vg_emp, model = vgm(psill = 1, model = "Exp", nugget = 0.2))
+
+# Paso 8: Crear una cuadricula de predicción
+x.range <- seq(0, 100, by = 2)
+y.range <- seq(0, 100, by = 2)
+grid <- expand.grid(x = x.range, y = y.range)
+coordinates(grid) <- ~x + y
+gridded(grid) <- TRUE  # Convertimos a objeto grilla
+
+```
+
+```{r}
+# Paso 9: Aplicar kriging para predecir en la grilla
+kriging_result <- krige(z ~ 1, spdf, newdata = grid, model = vg_model_fit)
+krig_df <- as.data.frame(kriging_result)
+
+# Paso 10: Visualizar el mapa de predicción generado por kriging
+ggplot(krig_df, aes(x = x, y = y, fill = var1.pred)) +
+  geom_raster() +
+  scale_fill_viridis_c(option = "C") +
+  coord_fixed() +
+  theme_minimal(base_size = 12) +
+  labs(title = "Mapa de predicción por kriging - Abundancia de arañas",
+       x = "X (m)", y = "Y (m)", fill = "Predicción")
+
+```
+
+Esta extensión permite ilustrar cómo el kriging, al incorporar la autocorrelación espacial estimada en el semivariograma, genera mapas de predicción suaves y estadísticamente óptimos. Esta herramienta es ampliamente utilizada para generar mapas de abundancia, riqueza o propiedades del hábitat en ecología del paisaje y conservación.
+
+## 

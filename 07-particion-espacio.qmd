@@ -1,0 +1,88 @@
+---
+title: "Unidad VII — Ausencia de estacionariedad: partición del espacio"
+subtitle: "Parches y fronteras ecológicas"
+format:
+  html:
+    toc: true
+---
+
+::: callout-note
+Esta unidad está en construcción. Por el momento contiene únicamente el guion teórico del temario.
+:::
+
+## Objetivo de la unidad
+
+Reconocer las situaciones en las que el espacio **no es estacionario** y aprender métodos para **particionarlo** en regiones internamente homogéneas (parches) o para detectar transiciones abruptas entre regiones (fronteras).
+
+## Motivación
+
+Muchos métodos vistos en las unidades anteriores (variogramas, kriging, correlogramas globales) suponen estacionariedad. Cuando esa suposición se rompe — porque hay gradientes, discontinuidades o estructuras anidadas — necesitamos métodos que:
+
+1. **Dividan el espacio** en subregiones más homogéneas (**parches**), o
+2. **Detecten dónde** ocurren los cambios bruscos (**fronteras**).
+
+## 7.1. Parches
+
+### 7.1.1. Propiedades de los parches
+
+- **Composición interna:** valores típicos de las variables dentro del parche.
+- **Tamaño y forma.**
+- **Conectividad y aislamiento.**
+- **Persistencia temporal.**
+- **Contraste con la matriz** (qué tan distinto es el parche de su entorno).
+
+### 7.1.2. Métodos de clasificación y agrupamiento de parches
+
+- **Clasificación no supervisada** (clustering):
+  - **Particionales:** *k-means*, PAM.
+  - **Jerárquicos:** Ward, *single linkage*, *complete linkage*.
+- **Clasificación con restricción espacial** (los clusters deben ser **contiguos** en el espacio):
+  - SKATER, REDCAP, métodos basados en grafos.
+  - Análisis de agrupamiento espacialmente restringido (`constr.hclust` del paquete `adespatial`).
+- **Detección de parches en datos raster:** análisis de componentes conectados, segmentación.
+
+## 7.2. Fronteras
+
+### 7.2.1. Propiedades de las fronteras ecológicas
+
+- Una **frontera ecológica** es una zona de **cambio relativamente abrupto** en una o más variables.
+- Atributos:
+  - **Localización.**
+  - **Magnitud del cambio** (contraste).
+  - **Anchura** (gradiente abrupto vs. ecotono ancho).
+  - **Forma y continuidad** (lineal, sinuosa, fragmentada).
+  - **Persistencia temporal.**
+
+**Lecturas clave:** Strayer et al. (2003); Fagan et al. (2003).
+
+### 7.2.2. Detección de fronteras
+
+#### Métodos univariados
+
+- **Ventanas móviles (split-moving window):** se calculan diferencias entre dos mitades de una ventana que se desplaza por el espacio; máximos locales en la diferencia indican fronteras candidatas.
+- **Wombling:** estima el gradiente local (magnitud y dirección del cambio máximo). Adecuado para datos en cuadrícula o triangulaciones.
+
+#### Métodos multivariados
+
+- **Wombling multivariado:** combina gradientes de varias variables.
+- **Análisis de ecotono:** identificación de zonas de transición en composición de comunidades a lo largo de transectos.
+- **Métodos de discontinuidad** basados en disimilaridad ecológica entre sitios vecinos.
+
+**Lectura clave:** Hennenberg et al. (2005).
+
+## Software en R
+
+- `adespatial` — clusters con restricción espacial, análisis multivariado espacial.
+- `spdep` — autocorrelación local (LISA), detección de discontinuidades.
+- `igraph` — grafos espaciales, conectividad de parches.
+- `landscapemetrics` — métricas de paisaje y parches en datos raster.
+
+## Lecturas obligatorias de la unidad
+
+Ver la sección [Lecturas recomendadas — VII. Ausencia de estacionariedad](referencias.qmd#vii-ausencia-de-estacionariedad-partición-del-espacio).
+
+## Actividades sugeridas
+
+1. Identificar en su sistema de estudio posibles **parches** y **fronteras**: ¿qué variables los definirían?
+2. Discutir si una frontera identificada es **abrupta** (límite) o **gradual** (ecotono).
+3. Reflexionar sobre cómo la escala de observación afecta la detección y delimitación de parches y fronteras.

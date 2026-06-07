@@ -1,0 +1,193 @@
+---
+title: "Práctica 4.2 — Patrones de puntos de dos variables"
+subtitle: "Unidad IV — Patrones de puntos"
+editor: visual
+---
+
+# Patrones de puntos de dos variables
+
+En esta sección exploramos la relación espacial entre dos tipos de entidades ecológicas.
+El objetivo es detectar si existe dependencia espacial entre ambos tipos de puntos: si tienden a coexistir cercanamente (atracción) o a evitarse (repulsión).
+
+## **Ejemplo: relación entre árboles adultos y plántulas de *Bursera* spp.**
+
+Se ha observado que las plántulas de *Bursera* spp.
+pueden establecerse cerca de árboles adultos de la misma u otras especies.
+Este patrón puede estar mediado por sombra, nutrientes del mantillo, o dispersión por fauna asociada a los adultos.
+Analizar patrones de puntos de dos variables nos ayuda a evaluar la facilitación intraespecífica o interespecífica.
+
+### Simulación de dos tipos de puntos
+
+```{r}
+library(spatstat.geom)
+library(spatstat.explore)
+library(ggplot2)
+```
+
+```{r}
+# Simulamos adultos como proceso Poisson homogéneo
+adultos <- rpoispp(lambda = 0.005, win = owin(c(0, 100), c(0, 100)))
+
+# Simulamos plántulas de manera agrupada (clúster de Thomas)
+plantulas <- rThomas(kappa = 0.01, scale = 1, mu = 1, win = adultos$window)
+
+# Creamos data frames para graficar
+df_adultos <- data.frame(x = adultos$x, y = adultos$y, tipo = "adulto")
+df_plantulas <- data.frame(x = plantulas$x, y = plantulas$y, tipo = "plantula")
+df_todos <- rbind(df_adultos, df_plantulas)
+
+# Crear patrón multitypo con factor
+tipo_factor <- factor(df_todos$tipo, levels = c("adulto", "plantula"))
+puntos_bi <- ppp(x = df_todos$x, y = df_todos$y, window = adultos$window, marks = tipo_factor)
+
+# Gráfico
+ggplot(df_todos, aes(x = x, y = y, color = tipo)) +
+  geom_point(size = 1.5, alpha = 0.85) +
+  scale_color_manual(values = c("adulto" = "black", "plantula" = "magenta")) +
+  labs(title = "Distribución espacial de adultos y plántulas de Bursera spp.",
+       x = "x (m)", y = "y (m)", color = "Tipo")
+```
+
+### Función K cruzada (Kcross)
+
+La función K cruzada permite estimar la cantidad promedio de puntos de tipo *j* (plántulas) que se encuentran dentro de una distancia *r* de un punto de tipo *i* (adulto), comparada con lo esperado bajo un modelo de aleatoriedad espacial completa.
+
+Una desviación positiva respecto al modelo teórico indica una mayor densidad de plántulas cerca de adultos que la esperada por azar, lo que sugiere un patrón de atracción.
+Una desviación negativa indica repulsión o inhibición entre los tipos.
+
+```{r}
+k_cross <- Kcross(puntos_bi, i = "adulto", j = "plantula")
+k_df <- data.frame(r = k_cross$r, K = k_cross$iso, Kteo = k_cross$theo)
+
+# Mostramos los primeros valores de distancia y sus estimaciones
+head(k_df)  # Distancias r (m) y valores de K observados y teóricos
+# Cada fila de esta tabla muestra:
+# - 'r': la distancia evaluada (por ejemplo, 0.02 m, 0.04 m, etc.)
+# - 'K': el número acumulado de puntos tipo j (plántulas) dentro de esa distancia alrededor de puntos tipo i (adultos)
+# - 'Kteo': el valor esperado bajo un modelo de aleatoriedad espacial completa (CSR)
+
+ggplot(k_df, aes(x = r)) +
+  geom_line(aes(y = K), color = "#ff7f00", size = 1.2) +
+  geom_line(aes(y = Kteo), linetype = "dashed", color = "gray40") +
+  labs(title = "Función K cruzada: adultos vs. plántulas",
+       x = "Distancia r (m)", y = "K(r)") 
+```
+
+### Función L transformada cruzada
+
+La función L es una transformación varianza-reductora de la K de Ripley que ayuda a visualizar desviaciones del patrón de aleatoriedad espacial.
+Se calcula como:
+
+**L(r) = sqrt(K(r)/π)**, y la transformación que graficamos es **L(r) - r**.
+
+- **L(r) - r \> 0** indica **atracción** entre tipos de puntos (en este caso, plántulas alrededor de adultos).
+- **L(r) - r \< 0** indica **repulsión**.
+- **L(r) - r ≈ 0** sugiere independencia espacial entre tipos.
+
+Esta transformación facilita detectar visualmente los patrones espaciales en diferentes escalas.
+
+```{r}
+l_cross <- Lcross(puntos_bi, i = "adulto", j = "plantula")
+l_df <- data.frame(r = l_cross$r, Lr = l_cross$iso - l_cross$r)
+
+# Mostramos los primeros valores de distancia y desviación L(r) - r
+head(l_df)
+# En esta tabla:
+# - 'r' representa la distancia evaluada (radio del círculo)
+# - 'Lr' es la desviación de la transformación L(r) - r
+# Valores positivos sugieren atracción, negativos sugieren repulsión
+
+ggplot(l_df, aes(x = r, y = Lr)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "gray30") +
+  geom_line(color = "#e31a1c", size = 1.2) +
+  labs(title = "L(r) - r cruzada: atracción o repulsión",
+       x = "Distancia r (m)", y = "L(r) - r") 
+```
+
+La combinación de las funciones K y L cruzadas nos permite identificar si existe una relación espacial sistemática entre los tipos de puntos:
+
+- Si **L(r) - r \> 0**, hay indicios de **atracción espacial** entre plántulas y adultos, posiblemente debido a procesos de facilitación.
+- Si **L(r) - r \< 0**, se sugiere **repulsión**, tal vez por competencia o limitaciones en el establecimiento.
+- Si la curva oscila en torno a cero, podríamos asumir **independencia** entre tipos de puntos.
+
+Este análisis tiene aplicaciones prácticas en ecología para entender mecanismos de establecimiento, dispersión, facilitación y competencia, y puede apoyar decisiones de conservación y restauración de comunidades vegetales.
+
+# Patrones de puntos múltiples variables
+
+Cuando hay más de dos tipos de puntos (especies, clases etarias o condiciones ambientales), podemos analizar sus patrones espaciales para entender si alguno de ellos muestra dependencia o independencia con respecto a los demás.
+Estos patrones permiten evaluar interacciones comunitarias más complejas.
+
+## Ejemplo: distribución conjunta de tres especies vegetales
+
+Supongamos que en una ladera de la Reserva de la Biosfera Tehuacán-Cuicatlán se registran las ubicaciones de tres especies vegetales dominantes: una leguminosa arbustiva (*Acacia*), una cactácea columnar (*Pachycereus*), y una herbácea perenne (*Tagetes*).
+Queremos explorar si sus distribuciones espaciales muestran algún patrón de co-ocurrencia, atracción o repulsión.
+
+```{r}
+# Simulación de múltiples tipos de puntos
+set.seed(123)
+
+acacia <- rpoispp(lambda = 0.005, win = owin(c(0, 100), c(0, 100)))
+pachycereus <- rThomas(kappa = 0.01, scale = 2.5, mu = 1, win = owin(c(0, 100), c(0, 100)))
+tagetes <- rpoispp(lambda = 0.01, win = owin(c(0, 100), c(0, 100)))
+
+# Crear data frame con tipo marcado
+df_acacia <- data.frame(x = acacia$x, y = acacia$y, especie = "Acacia")
+df_pachy <- data.frame(x = pachycereus$x, y = pachycereus$y, especie = "Pachycereus")
+df_tagetes <- data.frame(x = tagetes$x, y = tagetes$y, especie = "Tagetes")
+
+puntos_multi <- rbind(df_acacia, df_pachy, df_tagetes)
+
+# Convertimos a patrón multitypo
+marcas <- factor(puntos_multi$especie)
+puntos_ppp <- ppp(x = puntos_multi$x, y = puntos_multi$y, marks = marcas, window = owin(c(0, 100), c(0, 100)))
+
+# Gráfico
+library(ggplot2)
+ggplot(puntos_multi, aes(x = x, y = y, color = especie)) +
+  geom_point(size = 1.5, alpha = 0.8) +
+  scale_color_manual(values = c("Acacia" = "#1b9e77", "Pachycereus" = "#d95f02", "Tagetes" = "#7570b3")) +
+  labs(title = "Distribución espacial de tres especies vegetales",
+       x = "x (m)", y = "y (m)", color = "Especie")
+```
+
+### Función K cruzada para múltiples variables
+
+Podemos evaluar las interacciones entre cada par de especies mediante `Kcross()`:
+
+```{r}
+# Ejemplo entre Acacia y Tagetes
+k_acacia_tagetes <- Kcross(puntos_ppp, i = "Acacia", j = "Tagetes")
+k_df <- data.frame(r = k_acacia_tagetes$r, K = k_acacia_tagetes$iso, Kteo = k_acacia_tagetes$theo)
+
+# Gráfica
+ggplot(k_df, aes(x = r)) +
+  geom_line(aes(y = K), color = "#e7298a", size = 1.1) +
+  geom_line(aes(y = Kteo), linetype = "dashed", color = "gray40") +
+  labs(title = "Función K cruzada: Acacia vs. Tagetes",
+       x = "Distancia r (m)", y = "K(r)")
+```
+
+### L transformada cruzada
+
+```{r}
+l_cross <- Lcross(puntos_ppp, i = "Acacia", j = "Tagetes")
+l_df <- data.frame(r = l_cross$r, Lr = l_cross$iso - l_cross$r)
+
+# Visualización
+ggplot(l_df, aes(x = r, y = Lr)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "gray40") +
+  geom_line(color = "#1f78b4", size = 1.2) +
+  labs(title = "Función L transformada: Acacia vs. Tagetes",
+       subtitle = "L(r) - r (positiva = atracción, negativa = repulsión)",
+       x = "Distancia r (m)", y = "L(r) - r")
+```
+
+La función K cruzada entre múltiples tipos de puntos permite evaluar interacciones específicas par a par.
+En estudios de ecología de comunidades, puede indicar si:
+
+- Algunas especies facilitan la presencia de otras (**atracción**) mediante microhábitats compartidos o nodriza.
+- Compiten por el espacio o recursos, resultando en **repulsión**.
+- Son espacialmente **independientes**, sin influencia directa observable.
+
+Este análisis permite avanzar del estudio de interacciones binarias a patrones más complejos que reflejan procesos comunitarios multiespecíficos.
+Puedes repetir el análisis para otras combinaciones, como *Acacia vs. Pachycereus* o *Pachycereus vs. Tagetes*, y construir una matriz de interacciones espaciales para toda la comunidad.

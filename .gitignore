@@ -1,0 +1,13 @@
+/.quarto/
+**/*.quarto_ipynb
+.Rproj.user/
+.Rhistory
+.Rapp.history
+.DS_Store
+
+# Sitio generado (lo construye el workflow al publicar)
+/docs/
+
+# Outputs grandes
+*.pkg
+*_files/

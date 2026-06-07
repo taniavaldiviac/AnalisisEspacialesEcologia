@@ -1,0 +1,871 @@
+---
+title: "Unidad V — Estructura espacial: funciones de una variable"
+subtitle: "Identificación y descripción de la estructura espacial"
+editor: visual
+---
+
+# Funciones de estructura de una variable
+
+En la unidad anterior (Unidad IV - **Análisis de patrones de datos discretos o *Point pattern analysis*)**, vimos cómo se distribuyen los eventos ecológicos en el espacio usando patrones de puntos. Aprendimos a diferenciar entre distribuciones aleatorias, agrupadas o dispersas y a interpretar esas formas con funciones como K y L de Ripley para una, dos y más entidades.
+
+En esta unidad nos preguntaremos **cómo se relacionan espacialmente los valores de una variable** entre distintos sitios. Es decir, pasamos de analizar “dónde están los puntos” a preguntarnos “cómo varían los valores medidos en esos puntos a lo largo del espacio”.
+
+Esto nos permite responder preguntas como:
+
+-   ¿Los sitios cercanos tienden a tener valores similares?
+-   ¿Hay una escala espacial a la que operan los procesos ecológicos?
+-   ¿Qué tan predecibles son los valores en función de la distancia?
+
+## Objetivo
+
+-   Diferenciar entre patrones de presencia (puntos) y patrones de valor (estructura espacial).
+-   Usar funciones de estructura para evaluar dependencia espacial.
+-   Interpretar índices como Moran’s I y Geary´s C.
+-   Comprender cómo se relacionan los procesos ecológicos con la estructura espacial observada.
+-   Aplicar herramientas estadísticas para detectar, describir y modelar la estructura espacial de una o más variables ecológicas.
+
+### **Ejemplo – Abundancia espacial de serpientes de cascabel en una isla**
+
+En la Isla Santa Catalina, habita una especie endémica de serpiente de cascabel: Crotalus catalinensis. Supongamos que realizamos un monitoreo de su **abundancia** utilizando transectos o cuadrantes sistemáticamente distribuidos por toda la isla. En cada parcela, registramos el número de individuos observados.
+
+**Pregunta ecológica:**
+
+-   ¿Existe estructura espacial en la abundancia de serpientes en la isla?
+
+-   ¿Están las parcelas cercanas más correlacionadas en número de individuos que las alejadas?
+
+Posibles mecanismos ecológicos detrás de la autocorrelación espacial:
+
+-   **Microhábitats preferidos:** Las serpientes podrían preferir refugios específicos como zonas rocosas o áreas con cobertura vegetal densa. Estos microhábitats pueden estar espacialmente agregados.
+
+-   **Disponibilidad de presas:** Si los roedores u otros presas también presentan una distribución espacial no aleatoria, la abundancia de serpientes puede reflejar eso.
+
+-   **Restricciones de dispersión:** Aunque es una isla pequeña, las serpientes tienen movilidad limitada.
+
+Eso puede generar una conectividad espacial local, donde la abundancia se parece más entre sitios cercanos.
+
+## Estructura espacial y funciones de estructura
+
+La **estructura espacial de una variable** se refiere a **cómo los valores de esa variable cambian en el espacio**, y si **existe algún patrón sistemático** asociado con la ubicación geográfica.
+
+Ejemplos:
+
+-   Temperatura del agua
+
+-   Riqueza de especies
+
+-   Biomasa de fitoplancton
+
+-   Diversidad genética
+
+-   Abundancia de un depredador
+
+En otras palabras:
+
+> ¿Los valores medidos en sitios cercanos tienden a ser más parecidos que los valores entre sitios alejados?
+
+La **estructura espacial o dependencia espacial** entre valores de una variable puede surgir por procesos ecológicos (interacciones), ambientales (como gradientes de humedad, temperatura o nutrientes), o de dispersión (movimiento, transporte por viento o agua).
+
+Se manifiesta cuando los valores de una variable no están distribuidos al azar en el espacio, sino que muestran cierto grado de similitud o diferencia dependiendo de su ubicación espacial relativa. Esta dependencia espacial puede ser:
+
+**No hay estructura espacial** (ruido puro):
+
+-   No hay relación entre la ubicación y los valores.
+
+-   Los valores son independientes del espacio.
+
+-   Ejemplo: errores de medición aleatorios.
+
+**Autocorrelación espacial positiva:**
+
+-   Sitios cercanos tienen valores similares.
+
+-   Es común en ecología por procesos como dispersión, gradientes ambientales o conectividad.
+
+-   Ejemplo: dos parcelas cercanas en la selva tienen similar humedad y composición florística.
+
+**Autocorrelación espacial negativa:**
+
+-   Sitios cercanos tienden a ser diferentes.
+
+-   Puede surgir por competencia o exclusión espacial.
+
+-   Ejemplo: plantas de gran tamaño inhiben el establecimiento cercano de otras.
+
+## ¿Por qué es importante identificarla?
+
+-   **Influye en las inferencias estadísticas**: muchos modelos asumen independencia entre observaciones, lo cual puede ser falso si hay estructura espacial.
+
+-   **Ayuda a entender procesos ecológicos subyacentes**: dispersión, limitaciones ambientales, interacciones biológicas.
+
+-   **Permite interpolar o predecir**: si hay estructura, podemos hacer mapas predictivos usando kriging u otros métodos.
+
+Para cuantificar esta dependencia, se utilizan funciones de estructura, que describen cómo varía la relación entre los valores de la variable de interés conforme cambia la distancia espacial entre los puntos de muestreo. Estas funciones permiten detectar la existencia, dirección y magnitud de patrones espaciales, y son esenciales para evaluar hipótesis ecológicas sobre los procesos subyacentes.
+
+## Funciones de estructura de una variable
+
+Entre las herramientas más comunes se encuentran los correlogramas, que grafican un índice de autocorrelación espacial como función de la distancia entre puntos. Estos índices resumen cómo se relacionan los valores de una variable conforme aumenta la separación espacial entre los sitios de muestreo.
+
+Dos de los índices más utilizados son:
+
+-   **Moran's I**: mide la autocorrelación espacial global. Valores positivos indican agrupamiento de valores similares (autocorrelación positiva), mientras que valores negativos indican proximidad entre valores contrastantes (autocorrelación negativa).
+-   **Geary's C**: más sensible a cambios locales, detecta diferencias entre valores vecinos. Valores menores a 1 indican autocorrelación positiva, y valores mayores a 1 autocorrelación negativa.
+
+Ambos índices se interpretan dentro del contexto de una hipótesis nula de aleatoriedad espacial, y su significancia puede evaluarse mediante permutaciones aleatorias. Esto permite determinar si los patrones observados son estadísticamente distintos de lo esperado por azar.
+
+Los **correlogramas** permiten visualizar estos índices en diferentes clases de distancia, ayudando a identificar escalas espaciales a las que operan los procesos ecológicos.
+
+## Indice de Moran
+
+El índice de Moran se calcula a partir de la comparación entre los valores de una variable en distintos sitios, considerando la distancia (o vecindad) entre ellos. Su fórmula general es:
+
+$$
+I = \frac{n}{W} \cdot \frac{\sum_{i=1}^{n} \sum_{j=1}^{n} w_{ij}(x_i - \bar{x})(x_j - \bar{x})}{\sum_{i=1}^{n}(x_i - \bar{x})^2}
+$$
+
+Donde:
+
+-   $n$: número de sitios muestreados.
+-   $x_i$, $x_j$: valores de la variable en los sitios $i$ y $j$.
+-   $\bar{x}$: promedio de la variable en todos los sitios.
+-   $w_{ij}$: peso espacial que define la relación entre los sitios (por ejemplo, 1 si son vecinos, 0 si no).
+-   $W$: suma total de pesos espaciales.
+
+El numerador refleja la covarianza espacial entre sitios vecinos, mientras que el denominador estandariza esta covarianza por la varianza total. El resultado es un valor que varía típicamente entre -1 y 1:
+
+-   $I > 0$: los sitios cercanos tienden a tener valores similares (autocorrelación positiva).
+-   $I < 0$: los sitios cercanos tienden a tener valores diferentes (autocorrelación negativa).
+-   $I \approx 0$: no hay relación espacial aparente entre los valores.
+
+Este índice permite identificar patrones espaciales de forma global, es decir, considerando toda el área de estudio y todos los pares de vecinos definidos por la matriz de pesos.
+
+## ¿Qué son las clases de distancia?
+
+Las clases de distancia son intervalos que agrupan pares de sitios muestreados según la distancia espacial que los separa. Por ejemplo, una clase puede incluir todos los pares de sitios cuya separación está entre 0 y 10 metros, otra entre 10 y 20 metros, y así sucesivamente. Estas clases permiten resumir cómo varía la relación espacial (por ejemplo, la autocorrelación) conforme se incrementa la distancia.
+
+Definir adecuadamente las clases de distancia es crucial para obtener una representación clara del patrón espacial. Algunos criterios comunes para definirlas incluyen:
+
+-   Dividir el rango de distancias observado en intervalos equidistantes (por ejemplo, cada 10 metros).
+-   Utilizar cuantiles para asegurar un número similar de pares de sitios en cada clase.
+-   Basarse en conocimiento ecológico previo (por ejemplo, rangos de dispersión o escalas de hábitat).
+
+El número de clases también debe balancear resolución y estabilidad estadística: demasiadas clases pueden generar estimaciones inestables; muy pocas pueden ocultar patrones relevantes.
+
+Comprender cómo agrupar las distancias permite interpretar con mayor precisión las funciones de estructura y entender a qué escalas espaciales actúan los procesos ecológicos en estudio.
+
+## Indice de Geary
+
+El índice de Geary evalúa la autocorrelación espacial basada en las diferencias cuadráticas entre valores de sitios vecinos. A diferencia del índice de Moran, que se basa en la covarianza global, Geary's C es más sensible a las variaciones locales.
+
+Su fórmula es:
+
+$$
+C = \frac{(n - 1)}{2W} \cdot \frac{\sum_{i,j} w_{ij} (x_i - x_j)^2}{\sum_{i} (x_i - \bar{x})^2}
+$$
+
+Donde los símbolos representan lo mismo que en la fórmula de Moran.
+
+-   $C \approx 1$: no hay autocorrelación espacial
+-   $C < 1$: autocorrelación positiva (valores similares agrupados)
+-   $C > 1$: autocorrelación negativa (valores disímiles vecinos)
+
+Este índice es útil para detectar discontinuidades locales o patrones de alternancia fina entre sitios vecinos.
+
+### Ejemplo: índices de Moran y Geary en variables estructuradas y no estructuradas
+
+Ejercicio con dos variables simuladas:
+
+1.  Una variable con estructura espacial (valores similares entre sitios cercanos).
+2.  Una variable sin estructura espacial (valores distribuidos aleatoriamente).
+
+Ambas variables podrían representar fenómenos ecológicos como la biomasa, la cobertura vegetal o la abundancia relativa. En cada caso:
+
+-   Calculamos el índice de Moran (Moran’s I) para evaluar la autocorrelación global.
+-   Calculamos el índice de Geary (Geary’s C) para detectar diferencias locales.
+-   Representamos la variable como un mapa para facilitar su interpretación espacial.
+-   Construimos un correlograma de Moran para visualizar cómo varía la autocorrelación con la distancia.
+
+Esto nos permite comparar directamente una situación con estructura espacial frente a una sin ella, e identificar cómo se manifiestan estas diferencias en los valores de los índices y sus gráficas.
+
+```{r warning=FALSE, message=FALSE}
+# Cargar paquetes necesarios
+library(spdep)        # para autocorrelación espacial
+library(gstat)        # para simulación espacial
+library(sf)           # para manejo de objetos espaciales
+library(tidyverse)    # para manipulación de datos
+library(adespatial)   # para correlogramas con significancia
+library(ncf)
+```
+
+A**. Variable estructurada**
+
+```{r warning=FALSE}
+# Simular cuadrícula regular
+set.seed(123)
+coords <- expand.grid(x = 1:20, y = 1:20)
+n <- nrow(coords)
+cuadricula <- coords
+
+# Definir modelo espacial con autocorrelación
+g.dummy <- gstat(
+  formula = z ~ 1,        # Simular variable z sin predictores
+  locations = ~x + y,     # Coordenadas espaciales
+  dummy = TRUE,           # Simulación sin datos reales
+  beta = 0,               # Media = 0
+  model = vgm(            # Modelo de variograma
+    psill = 1,            # Varianza estructurada
+    model = "Exp",        # Variograma exponencial
+    range = 10,           # Alcance de autocorrelación
+    nugget = 0.5          # Ruido local o error
+  ),
+  nmax = 20
+)
+
+# Simular una realización espacial
+simulacion <- predict(
+  g.dummy,
+  newdata = cuadricula,
+  nsim = 1
+)
+
+# Guardar y reescalar valores simulados
+cuadricula$valor_raw <- simulacion$sim1
+cuadricula$valor <- (
+  (cuadricula$valor_raw - min(cuadricula$valor_raw)) /
+  (max(cuadricula$valor_raw) - min(cuadricula$valor_raw))
+) * 100
+
+# Visualizar patrón espacial simulado
+valor_df <- as.data.frame(cuadricula)
+ggplot(valor_df, aes(x = x, y = y, fill = valor)) +
+  geom_tile() +
+  scale_fill_viridis_c(option = "C") +
+  coord_equal() +
+  labs(title = "Abundancia de sp1",
+       fill = "Valor simulado") +
+  theme_minimal(base_size = 12)
+
+```
+
+**Calculo e interpretación de Moran y Geary**
+
+```{r}
+# Convertir data frame a objeto espacial 'sf'
+sf_cuadricula <- st_as_sf(valor_df, coords = c("x", "y"), crs = 4326)
+
+# Extraer coordenadas como matriz para análisis de vecinos
+coords_matrix <- st_coordinates(sf_cuadricula)
+
+# Calcular vecinos más cercanos (k = 1)
+vecinos <- knearneigh(coords_matrix, k = 1)
+
+# Crear lista de pesos espaciales (estilo W)
+pesos <- nb2listw(knn2nb(vecinos), style = "W")
+
+# Índice de Moran: autocorrelación global
+moran_result <- moran.test(valor_df$valor, pesos)
+moran_result
+
+# Índice de Geary: autocorrelación local
+geary_result <- geary.test(valor_df$valor, pesos)
+geary_result
+
+
+```
+
+Los resultados obtenidos para la variable con estructura espacial muestran una fuerte autocorrelación:
+
+**Índice de Moran (Moran’s I):**
+
+-   Valor observado: 0.588
+-   Valor esperado bajo aleatoriedad: -0.0025
+-   Desviación estándar: 16.997
+-   p-valor \< 2.2e-16
+
+Este resultado indica que existe un patrón de agrupamiento espacial altamente significativo: los sitios cercanos tienden a presentar valores similares, mucho más de lo que se esperaría por azar.
+
+**Índice de Geary (Geary’s C):**
+
+-   Valor observado: 0.414
+-   Valor esperado bajo aleatoriedad: 1.000
+-   Desviación estándar: 16.692
+-   p-valor \< 2.2e-16
+
+Un valor de Geary’s C significativamente menor que 1 confirma una fuerte autocorrelación positiva, coherente con el resultado de Moran. Además, el valor bajo de C refleja que incluso a nivel local, los valores de sitios vecinos son muy similares.
+
+Ambos índices concuerdan en que **la variable simulada presenta una estructura espacial clara**, con valores similares entre sitios cercanos. Estos patrones pueden surgir por procesos ecológicos como la dispersión limitada, condiciones ambientales compartidas, o dinámica poblacional dependiente del espacio.
+
+**Correlograma de Moran**
+
+```{r warning=FALSE}
+correlograma <- correlog(x = coords_matrix[,1],
+                         y = coords_matrix[,2],
+                         z = valor_df$valor,
+                         increment = 2,
+                         resamp = 99)
+
+df_corr <- data.frame(
+  distancia = correlograma$mean.of.class,
+  moran_I = correlograma$correlation,
+  pvalor = correlograma$p,
+  significativo = ifelse(correlograma$p < 0.05, "Sí", "No")
+)
+
+etiquetas <- paste0("Dist: ", round(df_corr$distancia, 1),
+                    "\nI: ", round(df_corr$moran_I, 2))
+```
+
+```{r}
+library(ggplot2)
+
+ggplot(df_corr, aes(x = distancia, y = moran_I)) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_point(aes(color = significativo), size = 3) +
+  geom_line() +
+  scale_color_manual(values = c("Sí" = "red", "No" = "black")) +
+  scale_x_continuous(breaks = seq(floor(min(df_corr$distancia)), 
+                                  ceiling(max(df_corr$distancia)), by = 2),
+                     labels = function(x) paste0("[", x, ", ", x + 2, ")")) +
+  labs(title = "Correlograma de Moran",
+       x = "Clase de distancia",
+       y = "Moran's I",
+       color = "Significativo") +
+  theme_minimal()
+```
+
+```{r}
+library(ggrepel)
+
+ggplot(df_corr, aes(x = distancia, y = moran_I)) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_point(aes(color = significativo), size = 3) +
+  geom_line() +
+  geom_text_repel(label = etiquetas, size = 3, max.overlaps = 20) +
+  scale_color_manual(values = c("Sí" = "red", "No" = "black")) +
+  scale_x_continuous(breaks = seq(floor(min(df_corr$distancia)), 
+                                  ceiling(max(df_corr$distancia)), by = 2),
+                     labels = function(x) paste0("[", x, ", ", x + 2, ")")) +
+  labs(title = "Correlograma de Moran",
+       x = "Clase de distancia",
+       y = "Moran's I",
+       color = "Significativo") +
+  theme_minimal()
+```
+
+**Interpretación**:
+
+-   En las primeras clases (distancias más cortas), Moran’s I es positivo y significativo. Esto indica fuerte autocorrelación positiva: los sitios cercanos tienden a tener valores similares.
+
+-   A medida que aumenta la distancia, el valor de I disminuye, cruzando el cero y volviéndose negativo. Esto sugiere que, a mayores distancias, los sitios tienden a ser menos similares o incluso opuestos.
+
+-   Los valores negativos y significativos en clases más lejanas pueden interpretarse como indicios de alternancia espacial o ciclos espaciales en los valores ecológicos.
+
+-   El patrón indica claramente que el proceso ecológico que genera esta variable estructurada tiene un efecto fuerte a corta distancia, pero decae e incluso se invierte con la distancia.
+
+**Correlograma de Geary**
+
+```{r warning=FALSE}
+matriz_dist <- as.matrix(dist(coords_matrix))
+breaks <- seq(0, max(matriz_dist), by = 2)
+geary_clases <- data.frame(Distancia = numeric(), Geary_C = numeric(), N = integer())
+
+for (i in 1:(length(breaks) - 1)) {
+  clase <- matriz_dist >= breaks[i] & matriz_dist < breaks[i + 1]
+  pesos_clase <- mat2listw(clase * 1, style = "W", zero.policy = TRUE)
+  if (!is.null(pesos_clase$neighbours)) {
+    resultado <- geary.test(valor_df$valor, pesos_clase, zero.policy = TRUE)
+    geary_clases <- rbind(geary_clases,
+                          data.frame(Distancia = mean(c(breaks[i], breaks[i + 1])),
+                                     Geary_C = resultado$estimate[1],
+                                     N = length(unlist(pesos_clase$neighbours))))
+  }
+}
+
+ggplot(geary_clases, aes(x = Distancia, y = Geary_C)) +
+  geom_hline(yintercept = 1, linetype = "dashed") +
+  geom_point(size = 3, color = "darkblue") +
+  geom_line(color = "darkblue") +
+  labs(title = "Correlograma de Geary",
+       x = "Distancia media (clase)",
+       y = "Geary's C") +
+  theme_minimal()
+```
+
+**Interpretación**:
+
+-   En las primeras distancias, los valores de Geary’s C son menores a 1, lo que indica una autocorrelación espacial positiva. Es decir, los valores medidos en sitios cercanos tienden a ser similares.
+
+-   Al aumentar la distancia, Geary’s C se aproxima o supera el valor de 1, lo cual sugiere que la similitud entre sitios disminuye, y eventualmente los valores tienden a ser independientes o incluso disímiles.
+
+-   Los valores más altos de C entre 11 y 17 metros (C \> 1) indican una posible autocorrelación negativa local: los vecinos en estas distancias presentan diferencias acentuadas.
+
+-   Esta curva es coherente con el patrón observado en Moran’s I: fuerte agrupamiento a corta distancia que disminuye con el aumento en la separación espacial entre puntos.
+
+Ejemplos de procesos ecológicos con este patrón de autocorrelación positiva:
+
+1.  **Dispersión limitada de organismos**
+
+    -   **Plántulas de árboles o arbustos** que germinan cerca del árbol madre.
+
+    -   **Colonias de corales** que se expanden localmente mediante reclutamiento cercano.
+
+2.  **Condiciones ambientales espacialmente estructuradas**
+
+    -   **Gradientes de luz, humedad o nutrientes en suelo** que afectan la biomasa o cobertura.
+
+    -   **Variación topográfica suave** en un paisaje que condiciona el microclima y la vegetación.
+
+3.  **Procesos de facilitación o competencia local**
+
+    -   Algunas **plantas de zonas áridas** facilitan la germinación de otras en su vecindad, generando agrupaciones.
+
+    -   **Efectos de borde** o **interacción positiva entre individuos cercanos** (e.g., en marismas o praderas).
+
+4.  **Interacciones con el sustrato o estructura física del hábitat**
+
+    -   **Cobertura algal o de invertebrados bentónicos** en un arrecife o costa rocosa donde la rugosidad o la exposición al oleaje cambia gradualmente.
+
+5.  **Efectos de perturbaciones espacialmente contagiosas**
+
+    -   Como **herbívoros** (peces o insectos) que consumen en parches, dejando patrones agregados de consumo.
+
+    -   **Mortandades por enfermedades o estrés ambiental localizado**.
+
+**B. Variable no estructurada**
+
+```{r , warning=FALSE}
+library(sp)
+# Crear una cuadrícula regular
+coords <- expand.grid(x = 1:20, y = 1:20)
+n <- nrow(coords)
+cuadricula <- coords
+coordinates(cuadricula) <- ~x + y
+
+# Simular una variable aleatoria (sin estructura espacial)
+set.seed(456)
+cuadricula$aleatoria <- rnorm(n)
+
+# Visualizar la variable aleatoria
+aleatoria_df <- as.data.frame(cuadricula)
+ggplot(aleatoria_df, aes(x = x, y = y, fill = aleatoria)) +
+  geom_tile() +
+  scale_fill_viridis_c(option = "D") +
+  coord_equal() +
+  labs(title = "Variable sin estructura espacial ",
+       fill = "Valor aleatorio") +
+  theme_minimal(base_size = 12)
+```
+
+```{r}
+# Convertir a sf y definir pesos espaciales
+sf_cuadricula <- st_as_sf(aleatoria_df, coords = c("x", "y"), crs = 4326)
+coords_matrix <- st_coordinates(sf_cuadricula)
+vecinos <- knearneigh(coords_matrix, k = 4)
+lista_vecinos <- knn2nb(vecinos)
+pesos <- nb2listw(lista_vecinos, style = "W")
+
+# Calcular índice de Moran
+moran_aleatoria <- moran.test(cuadricula$aleatoria, pesos)
+print(moran_aleatoria)
+
+# Índice de Geary
+geary_aleatoria <- geary.test(cuadricula$aleatoria, pesos)
+print(geary_aleatoria)
+```
+
+**Índice de Moran (Moran’s I):**
+
+-   Valor observado: −0.027
+
+-   Valor esperado bajo aleatoriedad: −0.0025
+
+-   Desviación estándar (Z): −0.713
+
+-   p-valor: 0.762
+
+Este resultado indica que no hay evidencia de autocorrelación espacial: los valores observados en sitios cercanos no son significativamente más parecidos ni más distintos entre sí que lo que se esperaría bajo un patrón completamente aleatorio. El valor cercano a cero y el p-valor alto confirman la hipótesis nula de aleatoriedad espacial.
+
+**Índice de Geary (Geary’s C):**
+
+-   Valor observado: 1.022
+
+-   Valor esperado bajo aleatoriedad: 1.000
+
+-   Desviación estándar: −0.630
+
+-   p-valor: 0.736
+
+El valor de Geary’s C es muy cercano a 1, lo cual también indica que no se detecta autocorrelación espacial significativa. Al igual que con Moran, el valor p alto apoya la hipótesis nula de independencia espacial.
+
+```{r}
+# Calcular correlograma de Moran
+correlograma_aleatoria <- correlog(x = coords_matrix[,1],
+                                   y = coords_matrix[,2],
+                                   z = cuadricula$aleatoria,
+                                   increment = 2,
+                                   resamp = 99)
+
+corr_df <- data.frame(distancia = correlograma_aleatoria$mean.of.class,
+                      moran_I = correlograma_aleatoria$correlation,
+                      pvalor = correlograma_aleatoria$p)
+corr_df$significativo <- ifelse(corr_df$pvalor < 0.05, "Sí", "No")
+
+# Graficar correlograma de Moran
+ggplot(corr_df, aes(x = distancia, y = moran_I)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "gray") +
+  geom_point(aes(color = significativo), size = 3) +
+  geom_line() +
+  scale_color_manual(values = c("Sí" = "red", "No" = "black")) +
+  labs(title = "Correlograma de Moran para variable aleatoria",
+       x = "Distancia media (clase)",
+       y = "Moran's I",
+       color = "Significativo (p < 0.05)") +
+  theme_minimal()
+
+```
+
+```{r warning=FALSE}
+# Índice de Geary
+geary_aleatoria <- geary.test(cuadricula$aleatoria, pesos)
+print(geary_aleatoria)
+
+# Correlograma de Geary
+matriz_dist <- as.matrix(dist(coords_matrix))
+breaks <- seq(0, max(matriz_dist), by = 2)
+geary_clases <- data.frame(Distancia = numeric(), Geary_C = numeric(), N = integer())
+
+for (i in 1:(length(breaks) - 1)) {
+  clase <- matriz_dist >= breaks[i] & matriz_dist < breaks[i + 1]
+  pesos_clase <- mat2listw(clase * 1, style = "W", zero.policy = TRUE)
+  if (!is.null(pesos_clase$neighbours)) {
+    resultado <- geary.test(cuadricula$aleatoria, pesos_clase, zero.policy = TRUE)
+    geary_clases <- rbind(geary_clases,
+                          data.frame(Distancia = mean(c(breaks[i], breaks[i + 1])),
+                                     Geary_C = resultado$estimate[1],
+                                     N = length(unlist(pesos_clase$neighbours))))
+  }
+}
+
+# Gráfico
+ggplot(geary_clases, aes(x = Distancia, y = Geary_C)) +
+  geom_hline(yintercept = 1, linetype = "dashed", color = "gray") +
+  geom_point(size = 3, color = "darkblue") +
+  geom_line(color = "darkblue") +
+  labs(title = "Correlograma de Geary (por clases de distancia)",
+       x = "Distancia media (clase)",
+       y = "Geary's C") +
+  theme_minimal()
+```
+
+Los **correlogramas** permiten visualizar cómo se comporta la autocorrelación espacial a distintas escalas (clases de distancia) para una variable ecológica.
+
+-   En cambio, el **correlograma estructurado** muestra una autocorrelación espacial positiva y significativa en las primeras clases de distancia. Esto indica que los valores similares están agrupados espacialmente en escalas locales, lo cual puede representar patrones reales en datos ecológicos como gradientes ambientales, procesos de dispersión limitada o conectividad ecológica.
+
+-   En el **correlograma aleatorio**, el índice de Moran fluctúa alrededor de cero, y ningún valor alcanza significancia estadística. Esto confirma que los valores de esta variable no están espacialmente estructurados, como se esperaría de una simulación aleatoria.
+
+Este tipo de análisis es especialmente útil en contextos de ecología de comunidades, por ejemplo, para estudiar cómo la distancia entre parches de habitat, la batimetría, topografía o las corrientes influyen en la distribución de especies. Si las primeras clases de distancia son significativas, podría inferirse conectividad biológica entre sitios cercanos. Si la autocorrelación se mantiene a mayores distancias, podría sugerir conectividad regional, dispersión eficiente o una homogeneidad ambiental mayor.
+
+Los correlogramas no solo permiten detectar si existe estructura espacial, sino también a qué escala opera, ofreciendo una herramienta para la planificación de muestreos, la conservación y la gestión de recursos naturales.
+
+## Variogramas
+
+Los **variogramas** son herramientas fundamentales en geoestadística que permiten describir y modelar la dependencia espacial de una variable continua. A diferencia de los correlogramas, que evalúan la autocorrelación, los variogramas cuantifican la **disimilitud** entre observaciones a diferentes clases de distancias.
+
+El **semivariograma** es la forma más común del variograma, y se define como la mitad de la varianza esperada de la diferencia entre los valores de la variable en dos puntos separados por una distancia h:
+
+$\gamma(h) = \frac{1}{2} \operatorname{Var}\left[Z(x) - Z(x+h)\right]$
+
+γ(h): es el valor del **semivariograma** para una distancia h
+
+Z(x): valor de la variable en el sitio x
+
+Z(x+h): valor en otro sitio separado una distancia h del anterior.
+
+Lo que medimos es la **diferencia cuadrada promedio entre pares de puntos** separados por esa distancia.
+
+Al graficar γ(h) contra h obtenemos el **semivariograma**, que suele presentar tres parámetros clave:
+
+-   **Nugget (nugget effect)**: representa la variabilidad a escala muy fina (no captada por el muestreo) o el error de medición.
+-   **Sill**: es el valor al que el semivariograma se estabiliza, reflejando la varianza total de la variable.
+-   **Range**: es la distancia a partir de la cual las observaciones dejan de estar correlacionadas.
+
+![](images/clipboard-225982428.png){fig-align="center" width="446"}
+
+En contextos ecológicos, los variogramas permiten estudiar cómo cambia la heterogeneidad de un atributo ecológico en el espacio y son ampliamente usados para caracterizar patrones de distribución de especies, propiedades del suelo, concentración de nutrientes, entre otros.
+
+En la siguiente sección desarrollaremos un ejemplo aplicado al análisis de una variable continua en un paisaje marino simulado.
+
+### Ejemplo: abundancia de arañas en un paisaje
+
+En este ejemplo generaremos una variable espacial continua simulando la abundancia de arañas en una matriz de paisaje terrestre. A través de un semivariograma exploraremos si existe estructura espacial en su distribución y cómo se manifiesta.
+
+```{r warning=FALSE, include=FALSE}
+# Cargar librerías necesarias para simulación y visualización
+library(gstat)     # Para simulación y análisis espacial
+library(sp)        # Para manejar datos espaciales
+library(ggplot2)   # Para gráficos
+library(viridis)   # Para escala de color perceptualmente uniforme
+```
+
+```{r warning=FALSE}
+# Paso 1: Generar coordenadas espaciales
+# Simulamos 150 puntos aleatorios dentro de un área de 100x100 unidades
+set.seed(123)
+n_points <- 150
+coords <- cbind(runif(n_points, 0, 100), runif(n_points, 0, 100))
+datos <- data.frame(z = rep(NA, n_points))  # Creamos un marco de datos vacío para asignar los valores simulados
+
+# Paso 2: Crear objeto espacial con coordenadas y datos
+spdf <- SpatialPointsDataFrame(coords = coords, data = datos)  # Objeto espacial tipo "puntos"
+```
+
+```{r}
+# Paso 3: Definir el modelo de variograma teórico
+# Este modelo define cómo la similitud entre sitios disminuye con la distancia
+model <- vgm(
+  psill = 1,        # Varianza estructurada (partial sill)
+  model = "Exp",    # Modelo exponencial: la similitud decae rápidamente con la distancia
+  range = 30,       # Distancia a partir de la cual los valores dejan de estar correlacionados
+  nugget = 0.2      # Componente de ruido o variabilidad a pequeña escala
+)
+
+# Paso 4: Simular un campo gaussiano espacial
+# Generamos una variable 'z' con estructura espacial definida por el modelo
+sim_model <- gstat(
+  formula = z ~ 1,                   # Simulamos una variable constante con media 0
+  locations = ~ coords[,1] + coords[,2],
+  dummy = TRUE,                     # No usamos datos reales, sino una simulación
+  beta = 0,                         # Media de la variable simulada
+  model = model,                    # Modelo de variograma definido previamente
+  nmax = 20                         # Número máximo de vecinos usados para cada punto
+)
+
+# Ejecutamos la simulación
+z_sim <- predict(sim_model, newdata = spdf, nsim = 1)  # Simulamos una realización de la variable espacial
+spdf$z <- z_sim$sim1  # Asignamos los valores simulados al objeto espacial
+
+# Paso 5: Visualizar el patrón espacial simulado
+data_df <- data.frame(x = coords[,1], y = coords[,2], z = z_sim$sim1)
+
+ggplot(data_df, aes(x = x, y = y, color = z)) +
+  geom_point(size = 2.5) +
+  scale_color_viridis_c(option = "C") +
+  theme_minimal(base_size = 11) +
+  labs(title = "Distribución espacial simulada de abundancia de arañas",
+       x = "X (m)", y = "Y (m)", color = "Abundancia")
+
+
+```
+
+```{r}
+
+
+```
+
+```{r}
+# Paso 6: Calcular el semivariograma empírico
+# --------------------------------------------
+# Estimamos la semivarianza promedio entre pares de puntos a distintas clases de distancia
+vg_emp <- variogram(z ~ 1, data = spdf)
+
+# Convertimos el resultado a data frame para graficarlo con ggplot2
+vg_emp_df <- as.data.frame(vg_emp)
+
+# Definimos valores teóricos del modelo para agregarlos como referencias visuales
+nugget_val <- 0.2     # Variabilidad a escala muy fina o error
+sill_val <- 1.2       # Sill = nugget + psill (0.2 + 1)
+range_val <- 30       # Distancia donde la curva se estabiliza (autocorrelación desaparece)
+
+# Graficamos el semivariograma empírico con anotaciones
+ggplot(vg_emp_df, aes(x = dist, y = gamma)) +
+  # Puntos y línea del semivariograma empírico
+  geom_point(size = 2.5, color = "#2b83ba") +
+  geom_line(color = "#2b83ba") +
+
+  # Línea horizontal para el sill
+  geom_hline(yintercept = sill_val, linetype = "dashed", color = "darkgreen") +
+  annotate("text", x = max(vg_emp_df$dist)*0.9, y = sill_val + 0.05,
+           label = "Sill", color = "darkgreen", hjust = 1, size = 4.5) +
+
+  # Línea horizontal para el nugget
+  geom_hline(yintercept = nugget_val, linetype = "dotted", color = "orange") +
+  annotate("text", x = max(vg_emp_df$dist)*0.9, y = nugget_val + 0.05,
+           label = "Nugget", color = "orange", hjust = 1, size = 4.5) +
+
+  # Línea vertical para el range
+  geom_vline(xintercept = range_val, linetype = "dotdash", color = "firebrick") +
+  annotate("text", x = range_val + 2, y = max(vg_emp_df$gamma)*0.9,
+           label = "Range", color = "firebrick", hjust = 0, size = 4.5) +
+
+  # Personalización del gráfico
+  theme_minimal(base_size = 12) +
+  labs(title = "Semivariograma - Abundancia de arañas",
+       x = "Distancia (m)",
+       y = "Semivarianza")
+```
+
+![](images/Screenshot%202025-07-02%20at%209.52.02.png){fig-align="center" width="491"}
+
+```{r}
+# Ajustar modelo teórico al semivariograma empírico
+ajuste <- fit.variogram(vg_emp, model = model)  # 'model' es el definido anteriormente
+
+# Agregar curva del modelo teórico al gráfico
+ggplot(vg_emp_df, aes(x = dist, y = gamma)) +
+  geom_point(size = 2.5, color = "#2b83ba") +
+  geom_line(color = "#2b83ba") +
+  geom_line(data = as.data.frame(variogramLine(ajuste, maxdist = max(vg_emp_df$dist))),
+            aes(x = dist, y = gamma), color = "black", linetype = "solid", linewidth = 1.1) +
+  # ... (añadir líneas de nugget, sill y range como en tu gráfico actual)
+  labs(title = "Semivariograma con modelo ajustado",
+       x = "Distancia (m)", y = "Semivarianza")
+
+```
+
+Este ejercicio nos permite observar cómo la estructura espacial simulada de una población de arañas se refleja en el semivariograma empírico, mostrando un incremento de la semivarianza con la distancia hasta alcanzar un valor de estabilización (sill), lo cual indica la presencia de autocorrelación espacial a escalas menores al rango del modelo.
+
+## Aplicación de Kriging para predicción espacial
+
+Una vez caracterizada la estructura espacial con un semivariograma, es posible usar **kriging**, una técnica de interpolación geoestadística que permite predecir valores en ubicaciones no muestreadas, aprovechando la información espacial del variograma ajustado.
+
+```{r warning=FALSE}
+# Paso 7: Ajustar un modelo al semivariograma empírico
+vg_model_fit <- fit.variogram(vg_emp, model = vgm(psill = 1, model = "Exp", nugget = 0.2))
+
+# Paso 8: Crear una cuadricula de predicción
+x.range <- seq(0, 100, by = 2)
+y.range <- seq(0, 100, by = 2)
+grid <- expand.grid(x = x.range, y = y.range)
+coordinates(grid) <- ~x + y
+gridded(grid) <- TRUE  # Convertimos a objeto grilla
+
+```
+
+```{r}
+# Paso 9: Aplicar kriging para predecir en la grilla
+kriging_result <- krige(z ~ 1, spdf, newdata = grid, model = vg_model_fit)
+krig_df <- as.data.frame(kriging_result)
+
+# Paso 10: Visualizar el mapa de predicción generado por kriging
+ggplot(krig_df, aes(x = x, y = y, fill = var1.pred)) +
+  geom_raster() +
+  scale_fill_viridis_c(option = "C") +
+  coord_fixed() +
+  theme_minimal(base_size = 12) +
+  labs(title = "Mapa de predicción por kriging - Abundancia de arañas",
+       x = "X (m)", y = "Y (m)", fill = "Predicción")
+
+```
+
+Esta extensión permite ilustrar cómo el kriging, al incorporar la autocorrelación espacial estimada en el semivariograma, genera mapas de predicción suaves y estadísticamente óptimos. Esta herramienta es ampliamente utilizada para generar mapas de abundancia, riqueza o propiedades del hábitat en ecología del paisaje y conservación.
+
+# Funciones de estructura de múltiples variables
+
+## Correlograma de Mantel
+
+El **correlograma de Mantel** permite evaluar si la similitud ecológica entre sitios (por ejemplo, composición de especies) disminuye conforme aumenta la distancia geográfica entre ellos, lo cual es útil para estudiar patrones de conectividad, dispersión y estructura espacial de comunidades.
+
+A continuación, simulamos un ejemplo representando similitudes entre sitios de muestreo de peces en arrecifes rocosos:
+
+### Ejemplo: comunidades de peces en arrecifes rocosos del Golfo de California
+
+Este ejemplo tiene como objetivo ilustrar el análisis espacial en ecología mediante el uso del correlograma de Mantel,una herramienta útil para detectar autocorrelación espacial en datos biológicos. En este caso, se simulan datos de un ecosistema marino del Golfo de California, donde se espera que la similitud en la composición de comunidades de peces asociadas a arrecifes rocosos disminuya conforme aumenta la distancia geográfica entre sitios.
+
+```{r warning=FALSE}
+# Cargar paquetes necesarios
+library(vegan)     # Para calcular distancias ecológicas y el test de Mantel
+library(ecodist)   # Alternativa para correlaciones espaciales (aunque no se usa directamente aquí)
+library(ggplot2)   # Para graficar
+library(tibble)    # Para manejar data frames más fácilmente
+
+# Simular coordenadas geográficas para 40 sitios de muestreo
+set.seed(42)
+n_sites <- 40
+coords <- cbind(runif(n_sites, 0, 100), runif(n_sites, 0, 100))
+# Los sitios se distribuyen aleatoriamente en un espacio de 100x100 unidades
+
+# Simular un gradiente ecológico espacial
+set.seed(123)
+x_gradient <- scale(coords[,1])  # Estandariza las coordenadas X
+y_gradient <- scale(coords[,2])  # Estandariza las coordenadas Y
+effect_gradient <- 0.5 * x_gradient + 0.5 * y_gradient
+# Creamos un gradiente combinado que influye en la composición de las especies
+
+# Simular matriz de abundancia de especies (20 especies en 40 sitios)
+# Se aplica un modelo de abundancia afectado por el gradiente + ruido aleatorio
+com_matrix <- sapply(1:20, function(i) {
+  p <- plogis(effect_gradient + rnorm(n_sites, 0, 1.2))  # Probabilidad con efecto espacial
+  rpois(n_sites, lambda = 10 * p)  # Simulamos abundancia con distribución Poisson
+})
+
+# Calcular matriz de distancia ecológica (Bray-Curtis) y distancia geográfica (euclidiana)
+eco_dist <- vegdist(com_matrix, method = "bray")  # Dissimilaridad en composición
+geo_dist <- dist(coords)  # Distancia geográfica entre sitios
+
+# Crear clases de distancia geográfica (categorizadas por cuantiles)
+geo_breaks <- quantile(geo_dist, probs = seq(0, 1, length.out = 7))
+classes <- cut(as.numeric(geo_dist), breaks = geo_breaks, include.lowest = TRUE)
+# Esto divide las distancias en 6 clases (cuantiles) para analizar la autocorrelación por clase
+
+# Armar un data frame que relacione las distancias ecológicas, geográficas y su clase
+mantel_df <- data.frame(
+  eco = as.vector(eco_dist),  # Dissimilaridad ecológica (Bray-Curtis)
+  geo = as.vector(geo_dist),  # Distancia geográfica
+  clase = classes             # Clase de distancia a la que pertenece cada par
+)
+
+# Definir función para calcular el test de Mantel en cada clase de distancia
+calcular_mantel <- function(cl) {
+  sub <- mantel_df[mantel_df$clase == cl, ]  # Filtrar por clase
+  if (nrow(sub) > 20) {  # Asegurarse de que haya suficientes pares para calcular
+    n <- sqrt(nrow(sub) * 2) |> floor()  # Calcular número de sitios a partir de pares
+    if (n < 2) return(NULL)
+    
+    # Crear matrices de distancia cuadradas
+    eco_mat <- matrix(0, n, n)
+    geo_mat <- matrix(0, n, n)
+    eco_mat[lower.tri(eco_mat)] <- sub$eco[1:choose(n, 2)]
+    geo_mat[lower.tri(geo_mat)] <- sub$geo[1:choose(n, 2)]
+    eco_dist <- as.dist(eco_mat)
+    geo_dist <- as.dist(geo_mat)
+    
+    # Calcular test de Mantel para esta clase
+    res <- vegan::mantel(eco_dist, geo_dist, permutations = 999)
+    
+    # Devolver resultados para esta clase
+    return(data.frame(
+      clase = as.character(cl),
+      Dist_prom = mean(sub$geo),
+      n_pairs = nrow(sub),
+      r = res$statistic,
+      p = res$signif
+    ))
+  } else {
+    return(NULL)
+  }
+}
+
+# Aplicar la función calcular_mantel() a cada clase de distancia
+clases_unicas <- levels(classes)
+mantel_results_list <- Map(calcular_mantel, clases_unicas)  # Lista de resultados
+mantel_results_list <- Filter(Negate(is.null), mantel_results_list)  # Eliminar clases con pocos datos
+mantel_results <- do.call(rbind, mantel_results_list)  # Unir resultados en un solo data frame
+
+# Marcar qué resultados son estadísticamente significativos (p < 0.05)
+mantel_results$signif <- mantel_results$p < 0.05
+
+# Graficar el correlograma de Mantel
+ggplot(mantel_results, aes(x = Dist_prom, y = r)) +
+  geom_point(aes(color = signif), size = 3) +  # Colorea puntos según significancia
+  geom_line(color = "gray50", linetype = "dashed", linewidth = 0.8) +  # Línea de referencia
+  scale_color_manual(values = c("gray60", "red"), labels = c("ns", "p < 0.05")) +  # Colores para p-valores
+  geom_hline(yintercept = 0, linetype = "dotted") +  # Línea base de referencia (r = 0)
+  theme_minimal(base_size = 12) +
+  labs(
+    title = "Correlograma de Mantel - Peces arrecifales",
+    x = "Distancia geográfica promedio",
+    y = "Correlación de Mantel (r)",
+    color = "Significancia"
+  )
+
+```

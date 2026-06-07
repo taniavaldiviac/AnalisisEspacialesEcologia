@@ -1,0 +1,63 @@
+---
+title: "Unidad I — Introducción"
+subtitle: "La importancia del espacio en ecología"
+format:
+  html:
+    toc: true
+---
+
+::: callout-note
+Esta unidad está en construcción. Por el momento contiene únicamente el guion teórico del temario; los ejercicios prácticos y materiales complementarios se irán agregando.
+:::
+
+## Objetivo de la unidad
+
+Comprender por qué el espacio es una dimensión fundamental en ecología y familiarizarse con los conceptos básicos que sustentan el análisis espacial: patrón, proceso, heterogeneidad y escala.
+
+## 1.1. La importancia del espacio / la geografía en ecología
+
+- La ecología es, en gran medida, una ciencia espacial: los organismos viven en lugares, interactúan en lugares y los procesos ecológicos ocurren en el espacio.
+- El espacio no es un "telón de fondo" pasivo, sino una **dimensión funcional** que estructura las interacciones bióticas y abióticas.
+- La mayoría de los datos ecológicos provienen de **muestreos del espacio**, por lo que están condicionados por su distribución espacial.
+
+**Lecturas clave:** Wiens (1989); Levin (1992).
+
+## 1.2. Patrones y procesos en ecología
+
+- **Patrón:** arreglo observable de entidades o valores en el espacio (p. ej. distribución agregada de árboles).
+- **Proceso:** mecanismo ecológico que genera o modifica el patrón (dispersión, competencia, perturbación).
+- Un mismo patrón puede ser generado por **distintos procesos** (equifinalidad); inferir procesos desde patrones requiere hipótesis explícitas y diseño cuidadoso.
+
+**Lectura clave:** McIntire y Fajardo (2009).
+
+## 1.3. Heterogeneidad ecológica: causas y tipos
+
+- La heterogeneidad describe la **variación espacial** de propiedades del sistema (composición, estructura, función).
+- Causas: gradientes ambientales, perturbaciones, dispersión limitada, interacciones bióticas, historia evolutiva.
+- Tipos:
+  - **Heterogeneidad sistemática** (gradiente)
+  - **Heterogeneidad agregada** (parches)
+  - **Heterogeneidad aleatoria**
+- Distinguir el tipo y la causa de la heterogeneidad es indispensable para elegir el método de análisis.
+
+**Lecturas clave:** Li y Reynolds (1995); Kolasa y Pickett (1991).
+
+## 1.4. Concepto(s) de escala y su significado en ecología
+
+- **Grano (grain):** unidad mínima de observación.
+- **Extensión (extent):** área total muestreada.
+- **Escala de proceso:** rango espacial en el que opera un mecanismo ecológico.
+- **Escala de observación:** depende del diseño de muestreo y puede no coincidir con la escala del proceso → riesgos de inferencias erróneas.
+- El **problema de la escala** (Levin 1992) es uno de los desafíos centrales de la ecología espacial.
+
+**Lecturas clave:** Wu y Li (2006); Dungan et al. (2002); García (2008); Jackson y Fahrig (2015).
+
+## Lecturas obligatorias de la unidad
+
+Ver la sección [Lecturas recomendadas — I. Introducción](referencias.qmd#i-introducción).
+
+## Actividades sugeridas
+
+1. Identificar en su propio sistema de estudio: ¿qué patrones espaciales son evidentes? ¿qué procesos podrían generarlos?
+2. Discutir en clase: ¿cuál es la escala de proceso vs. la escala de observación más común en su área?
+3. Reflexionar sobre cómo la elección de grano y extensión condiciona los resultados de cualquier estudio ecológico.

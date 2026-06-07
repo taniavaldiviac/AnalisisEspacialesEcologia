@@ -1,0 +1,116 @@
+---
+title: "Práctica 5.3 — Correlograma de Mantel"
+subtitle: "Unidad V — Estructura espacial: múltiples variables"
+editor: visual
+---
+
+# Funciones de estructura de múltiples variables
+
+## Correlograma de Mantel
+
+El **correlograma de Mantel** permite evaluar si la similitud ecológica entre sitios (por ejemplo, composición de especies) disminuye conforme aumenta la distancia geográfica entre ellos, lo cual es útil para estudiar patrones de conectividad, dispersión y estructura espacial de comunidades.
+
+A continuación, simulamos un ejemplo representando similitudes entre sitios de muestreo de peces en arrecifes rocosos:
+
+### Ejemplo: comunidades de peces en arrecifes rocosos del Golfo de California
+
+Este ejemplo tiene como objetivo ilustrar el análisis espacial en ecología mediante el uso del correlograma de Mantel,una herramienta útil para detectar autocorrelación espacial en datos biológicos. En este caso, se simulan datos de un ecosistema marino del Golfo de California, donde se espera que la similitud en la composición de comunidades de peces asociadas a arrecifes rocosos disminuya conforme aumenta la distancia geográfica entre sitios.
+
+```{r warning=FALSE}
+# Cargar paquetes necesarios
+library(vegan)     # Para calcular distancias ecológicas y el test de Mantel
+library(ecodist)   # Alternativa para correlaciones espaciales (aunque no se usa directamente aquí)
+library(ggplot2)   # Para graficar
+library(tibble)    # Para manejar data frames más fácilmente
+
+# Simular coordenadas geográficas para 40 sitios de muestreo
+set.seed(42)
+n_sites <- 40
+coords <- cbind(runif(n_sites, 0, 100), runif(n_sites, 0, 100))
+# Los sitios se distribuyen aleatoriamente en un espacio de 100x100 unidades
+
+# Simular un gradiente ecológico espacial
+set.seed(123)
+x_gradient <- scale(coords[,1])  # Estandariza las coordenadas X
+y_gradient <- scale(coords[,2])  # Estandariza las coordenadas Y
+effect_gradient <- 0.5 * x_gradient + 0.5 * y_gradient
+# Creamos un gradiente combinado que influye en la composición de las especies
+
+# Simular matriz de abundancia de especies (20 especies en 40 sitios)
+# Se aplica un modelo de abundancia afectado por el gradiente + ruido aleatorio
+com_matrix <- sapply(1:20, function(i) {
+  p <- plogis(effect_gradient + rnorm(n_sites, 0, 1.2))  # Probabilidad con efecto espacial
+  rpois(n_sites, lambda = 10 * p)  # Simulamos abundancia con distribución Poisson
+})
+
+# Calcular matriz de distancia ecológica (Bray-Curtis) y distancia geográfica (euclidiana)
+eco_dist <- vegdist(com_matrix, method = "bray")  # Dissimilaridad en composición
+geo_dist <- dist(coords)  # Distancia geográfica entre sitios
+
+# Crear clases de distancia geográfica (categorizadas por cuantiles)
+geo_breaks <- quantile(geo_dist, probs = seq(0, 1, length.out = 7))
+classes <- cut(as.numeric(geo_dist), breaks = geo_breaks, include.lowest = TRUE)
+# Esto divide las distancias en 6 clases (cuantiles) para analizar la autocorrelación por clase
+
+# Armar un data frame que relacione las distancias ecológicas, geográficas y su clase
+mantel_df <- data.frame(
+  eco = as.vector(eco_dist),  # Dissimilaridad ecológica (Bray-Curtis)
+  geo = as.vector(geo_dist),  # Distancia geográfica
+  clase = classes             # Clase de distancia a la que pertenece cada par
+)
+
+# Definir función para calcular el test de Mantel en cada clase de distancia
+calcular_mantel <- function(cl) {
+  sub <- mantel_df[mantel_df$clase == cl, ]  # Filtrar por clase
+  if (nrow(sub) > 20) {  # Asegurarse de que haya suficientes pares para calcular
+    n <- sqrt(nrow(sub) * 2) |> floor()  # Calcular número de sitios a partir de pares
+    if (n < 2) return(NULL)
+    
+    # Crear matrices de distancia cuadradas
+    eco_mat <- matrix(0, n, n)
+    geo_mat <- matrix(0, n, n)
+    eco_mat[lower.tri(eco_mat)] <- sub$eco[1:choose(n, 2)]
+    geo_mat[lower.tri(geo_mat)] <- sub$geo[1:choose(n, 2)]
+    eco_dist <- as.dist(eco_mat)
+    geo_dist <- as.dist(geo_mat)
+    
+    # Calcular test de Mantel para esta clase
+    res <- vegan::mantel(eco_dist, geo_dist, permutations = 999)
+    
+    # Devolver resultados para esta clase
+    return(data.frame(
+      clase = as.character(cl),
+      Dist_prom = mean(sub$geo),
+      n_pairs = nrow(sub),
+      r = res$statistic,
+      p = res$signif
+    ))
+  } else {
+    return(NULL)
+  }
+}
+
+# Aplicar la función calcular_mantel() a cada clase de distancia
+clases_unicas <- levels(classes)
+mantel_results_list <- Map(calcular_mantel, clases_unicas)  # Lista de resultados
+mantel_results_list <- Filter(Negate(is.null), mantel_results_list)  # Eliminar clases con pocos datos
+mantel_results <- do.call(rbind, mantel_results_list)  # Unir resultados en un solo data frame
+
+# Marcar qué resultados son estadísticamente significativos (p < 0.05)
+mantel_results$signif <- mantel_results$p < 0.05
+
+# Graficar el correlograma de Mantel
+ggplot(mantel_results, aes(x = Dist_prom, y = r)) +
+  geom_point(aes(color = signif), size = 3) +  # Colorea puntos según significancia
+  geom_line(color = "gray50", linetype = "dashed", linewidth = 0.8) +  # Línea de referencia
+  scale_color_manual(values = c("gray60", "red"), labels = c("ns", "p < 0.05")) +  # Colores para p-valores
+  geom_hline(yintercept = 0, linetype = "dotted") +  # Línea base de referencia (r = 0)
+  theme_minimal(base_size = 12) +
+  labs(
+    title = "Correlograma de Mantel - Peces arrecifales",
+    x = "Distancia geográfica promedio",
+    y = "Correlación de Mantel (r)",
+    color = "Significancia"
+  )
+
+```

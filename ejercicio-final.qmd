@@ -1,0 +1,199 @@
+---
+title: "Ejercicio final"
+subtitle: "Estructura espacial de cactáceas en el Desierto Sonorense"
+editor: visual
+---
+
+# Ejercicio final: Estructura espacial de cactáceas en el desierto Sonorense
+
+## Contexto
+
+Colaborarás en un proyecto de conservación en el Desierto Sonorense, una región árida caracterizada por lluvias estacionales intensas. En esta zona se han documentado eventos puntuales de reclutamiento de cactáceas columnares, detonados por lluvias extremas que favorecen la germinación y establecimiento de nuevas plántulas. Sin embargo, aún se desconoce cómo se distribuyen espacialmente los individuos adultos y juveniles, y qué papel juegan factores ambientales como la humedad del suelo, así como las interacciones bióticas locales, en el éxito de establecimiento.
+
+Trabajarás con una parcela de estudio de 100 x 100 metros donde se simularán los siguientes datos:
+
+-   **Posición de adultos** de una cactácea columnar, siguiendo un patrón aleatorio (simulado mediante un proceso de Poisson homogéneo), representando una distribución sin influencia espacial aparente.
+
+-   **Posición de plántulas** reclutadas tras un evento de lluvia extrema, simuladas con un patrón agregado (proceso de Thomas), reflejando la posibilidad de reclutamiento localizado en microhábitats favorables.
+
+-   **Humedad del suelo**, medida en una cuadrícula de 100 puntos con coordenadas geográficas, simulada como una variable espacial continua con autocorrelación.
+
+-   **Composición de plantas vasculares pequeñas** (herbáceas y arbustivas) en los mismos puntos, generada como una comunidad estructurada por gradientes ambientales.
+
+Tu objetivo será reconstruir la historia reciente de reclutamiento de la especie dominante, evaluando si existen patrones espaciales relacionados con:
+
+-   La **dispersión** de semillas y la proximidad a los adultos.
+
+-   La **variación espacial del ambiente** (especialmente la humedad del suelo).
+
+-   Los efectos locales de la **comunidad vegetal** sobre el establecimiento de plántulas.
+
+## Instrucciones para la simulación
+
+Para asegurar que los resultados de cada persona sean diferentes pero comparables, cada estudiante deberá definir su propia semilla aleatoria al inicio del análisis con el siguiente código:
+
+``` r
+set.seed(001) #Teresa
+set.seed(002) #Carolina
+set.seed(003) #Abraham
+set.seed(004) #David
+```
+
+-   Para la simulación de **adultos** (proceso de Poisson homogéneo):
+
+``` r
+lambda <- 0.005
+```
+
+-   Para la simulación de **plántulas** (proceso de Thomas):
+
+``` r
+kappa <- 0.0015
+scale <- 5
+mu <- 8
+```
+
+Estos parámetros controlan la densidad y el patrón espacial esperado de los individuos. No deben ser alterados para mantener consistencia entre análisis.
+
+Cada estudiante generará su propio conjunto de datos, pero las conclusiones generales deberán ser comparables entre todos.
+
+Para resolver lo anterior realizarás un análisis espacial siguiendo cinco etapas:
+
+1.  **Simulación y visualización de los datos espaciales:**
+    -   Generarás los patrones de puntos para adultos y plántulas.
+    -   Visualizarás su distribución dentro de la parcela de estudio.
+
+```{r}
+library(spatstat)
+library(ggplot2)
+library(dplyr)
+
+# Establecer semilla para reproducibilidad
+set.seed(123)
+
+# Simulamos la distribución de adultos con un proceso de Poisson homogéneo
+adultos <- rpoispp(lambda = 0.005, win = owin(c(0, 100), c(0, 100)))
+
+# Simulamos la distribución de plántulas con un proceso de Thomas
+plantulas <- rThomas(kappa = 0.0015, scale = 5, mu = 8, win = owin(c(0, 100), c(0, 100)))
+```
+
+```{r}
+adultos$n
+
+#lamda = 0.005 individuos por metro cuadrado
+#area de la ventana 100 x 100 = 10,000 m2
+
+#valor esperado de individuos 
+
+#E[N]= lambda x area = 0.005 x 10000 = 50 adultos
+
+```
+
+```{r}
+plantulas$n
+
+#El proceso de Thomas genera puntos con agrupamiento, y el número total de puntos esperados se calcula así:
+
+#kappa = intensidad de centros de agrupación (clusters) por unidad de área
+#mu = número esperado de puntos por cluster
+#Área = 100 × 100 = 10,000 m2
+# E[N]= kappa x area x mu = 0.0015 x 10000 x 8 = 120 plantuas
+```
+
+```{r}
+df_adultos <- data.frame(x = adultos$x, y = adultos$y, tipo = "Adulto")
+df_plantulas <- data.frame(x = plantulas$x, y = plantulas$y, tipo = "Plántula")
+
+df_puntos <- bind_rows(df_adultos, df_plantulas)
+```
+
+```{r}
+ggplot(df_puntos, aes(x = x, y = y, color = tipo)) +
+  geom_point(alpha = 0.9) +
+  scale_color_manual(values = c("darkgreen", "orange")) +
+  labs(title = "Distribución espacial: adultos y plántulas", x = "X (m)", y = "Y (m)") +
+  theme_linedraw() +
+  coord_equal()
+```
+
+1.  **Análisis de patrones de puntos:**
+    -   Evaluarás si los adultos y las plántulas están agregados, aleatorios o dispersos mediante las funciones **K** y **L**.
+    -   Analizarás la interacción espacial entre adultos y plántulas utilizando la función **K cruzada**.
+
+```{r}
+# Función K de Ripley para adultos
+(k_adultos <- Kest(adultos, correction = "Ripley"))
+```
+
+```{r}
+k_adultos$r
+```
+
+```{r}
+df_k_adultos <- data.frame(
+  r = k_adultos$r,
+  K_obs = if (!is.null(k_adultos$trans)) k_adultos$trans else k_adultos$iso,
+  K_teo = k_adultos$theo
+)
+
+# Graficamos K(r) para adultos
+ggplot(df_k_adultos, aes(x = r)) +
+  geom_line(aes(y = K_obs), color = "darkgreen", size = 1.2) +
+  geom_line(aes(y = K_teo), color = "gray40", linetype = "dashed") +
+  labs(title = "Función K de Ripley - Adultos",
+       x = "Distancia r (m)", y = "K(r)") +
+  theme_minimal()
+```
+
+```{r}
+# Cargar spatstat si no lo has hecho
+library(spatstat)
+
+# Calcular 99 simulaciones de K bajo el modelo nulo de CSR (Complete Spatial Randomness)
+env_k_adultos <- envelope(adultos, fun = Kest, nsim = 99, correction = "Ripley", savefuns = TRUE) #spatstat.explore
+
+df_env_k <- data.frame(
+  r = env_k_adultos$r,
+  K_obs = env_k_adultos$obs,
+  K_lo = env_k_adultos$lo,
+  K_hi = env_k_adultos$hi,
+  K_theo = env_k_adultos$theo
+)
+
+ggplot(df_env_k, aes(x = r)) +
+  geom_ribbon(aes(ymin = K_lo, ymax = K_hi), fill = "gray80", alpha = 0.6) +
+  geom_line(aes(y = K_obs), color = "darkgreen", size = 1.2) +
+  geom_line(aes(y = K_theo), color = "black", linetype = "dashed") +
+  labs(title = "Función K de Ripley - Adultos",
+       x = "Distancia (m)", y = "K(r)") +
+  theme_minimal()
+```
+
+1.  **Caracterización del microambiente (humedad del suelo):**
+    -   Simularás la humedad del suelo como una variable espacial continua.
+    -   Visualizarás su patrón y calcularás el **índice de Moran** para detectar autocorrelación espacial.
+2.  **Interpolación ambiental con kriging:**
+    -   Ajustarás un **modelo de semivariograma** a los datos de humedad.
+    -   Interpolarás la humedad en toda la parcela mediante **kriging**, para estimar valores no observados.
+3.  **Estructura espacial de la comunidad vegetal:**
+    -   Simularás una matriz de abundancia de especies vasculares pequeñas en los mismos puntos de muestreo.
+    -   Calcularás un **correlograma de Mantel** para detectar autocorrelación espacial multivariada en la comunidad vegetal.
+
+## Preguntas
+
+1.  ¿Qué tipo de patrón espacial presentarán los individuos adultos de la cactácea?
+2.  ¿Qué patrón espacial seguirán las plántulas tras el evento de lluvia?
+3.  ¿Habrá evidencia de agrupamiento de plántulas en torno a los adultos?
+4.  ¿Existirá estructura espacial en la humedad del suelo simulada?
+5.  ¿Cuál será el rango de influencia espacial de la humedad según el semivariograma?
+6.  ¿Coincidirán espacialmente las zonas con mayor humedad y las áreas de mayor reclutamiento de plántulas?
+7.  ¿Qué información revelará el kriging sobre la variación ambiental a escalas finas?
+8.  Agrega una conclusión final
+
+## **Preguntas extra**
+
+1.  ¿Existirá autocorrelación espacial en la composición de especies vasculares pequeñas?
+2.  ¿A qué escala aparecerá dicha autocorrelación según el correlograma de Mantel?
+3.  ¿Qué hipótesis podrás proponer sobre los mecanismos que regulan el reclutamiento de la cactácea dominante?
+4.  ¿Cómo podrían interactuar la dispersión, el ambiente y las interacciones bióticas durante los eventos climáticos extremos?

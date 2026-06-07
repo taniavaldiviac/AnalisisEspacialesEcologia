@@ -1,0 +1,82 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - "*.qmd"
+
+website:
+  repo-url: https://github.com/taniavaldiviac/AnalisisEspacialesEcologia
+  title: "Introducción al análisis espacial en ecología"
+  page-footer:
+    left: "© Dr. Pedro Peña Garcillán (curso) · Dra. Tania Valdivia Carrillo (ejercicios y página) — Todos los derechos reservados"
+    border: true
+  navbar:
+    background: primary
+    foreground: light
+    right:
+      - href: syllabus.qmd
+        text: Syllabus
+      - href: programa.qmd
+        text: Programa
+      - href: referencias.qmd
+        text: Lecturas recomendadas
+      - icon: github
+        href: https://github.com/taniavaldiviac/AnalisisEspacialesEcologia
+  sidebar:
+    style: floating
+    collapse-level: 1
+    contents:
+      - section: "Inicio"
+        contents:
+          - index.qmd
+          - syllabus.qmd
+          - programa.qmd
+      - section: "Unidad I — Introducción"
+        contents:
+          - 01-introduccion.qmd
+      - section: "Unidad II — Marcos conceptuales"
+        contents:
+          - 02-marcos-conceptuales.qmd
+      - section: "Unidad III — Estructura espacial"
+        contents:
+          - 03-estructura-espacial.qmd
+      - section: "Unidad IV — Patrones de puntos"
+        contents:
+          - 04-patrones-puntos.qmd
+          - 04-1-cluster-thomas.qmd
+          - 04-2-patrones-dos-variables.qmd
+      - section: "Unidad V — Estructura espacial: funciones"
+        contents:
+          - 05-estructura-funciones.qmd
+          - 05-1-autocorrelacion.qmd
+          - 05-2-variograma.qmd
+          - 05-3-mantel.qmd
+      - section: "Unidad VI — Interpolación y mapas"
+        contents:
+          - 06-interpolacion.qmd
+      - section: "Unidad VII — Partición del espacio"
+        contents:
+          - 07-particion-espacio.qmd
+      - section: "Ejercicio final"
+        contents:
+          - ejercicio-final.qmd
+      - section: "Lecturas recomendadas"
+        contents:
+          - referencias.qmd
+
+format:
+  html:
+    theme: [flatly, styles.scss]
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    page-navigation: true
+    lang: es
+    code-fold: false
+    highlight-style: github
+    df-print: paged
+    page-layout: full
+
+execute:
+  freeze: auto
+  enabled: false

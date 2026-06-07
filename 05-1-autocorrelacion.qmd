@@ -1,0 +1,220 @@
+---
+title: "Práctica 5.1 — Cálculo de Moran's I y Geary's c en R"
+subtitle: "Unidad V — Estructura espacial"
+editor: visual
+---
+
+```{r message=FALSE, warning=FALSE}
+# Cargamos librerías necesarias
+library(gstat)
+library(spdep)
+library(sf)
+library(ggplot2)
+library(viridis)
+
+# Paso 1: Creamos una cuadrícula espacial de 20 x 20 puntos
+set.seed(123)
+coords <- expand.grid(x = 1:20, y = 1:20)
+cuadricula <- coords
+
+
+# Paso 2: Definimos un modelo de simulación con autocorrelación espacial
+g.dummy <- gstat(
+  formula = z ~ 1,           # Simulamos una variable 'z' sin covariables
+  locations = ~x + y,        # Coordenadas espaciales (x, y)
+  dummy = TRUE,              # Indicamos que vamos a simular, no usar datos reales
+  beta = 0,                  # Media centrada en cero
+  model = vgm(
+    psill = 1,               # Varianza estructurada (partial sill)
+    model = "Exp",           # Modelo exponencial: alta autocorrelación a corta distancia
+    range = 10,              # La autocorrelación desaparece aproximadamente después de 10 unidades
+    nugget = 0.5             # Variación local (ruido o error de medición)
+  ),
+  nmax = 20                  # Máximo de vecinos considerados para interpolar
+)
+
+# Paso 3: Simulamos los valores espaciales de la variable 'z'
+simulacion <- predict(g.dummy, newdata = cuadricula, nsim = 1)
+
+# Paso 4: Guardamos y reescalamos los valores al rango 0-100
+cuadricula$valor_raw <- simulacion$sim1
+
+cuadricula$valor <- (
+  (cuadricula$valor_raw - min(cuadricula$valor_raw)) /
+  (max(cuadricula$valor_raw) - min(cuadricula$valor_raw))
+) * 100
+
+# Paso 5: Visualizamos los valores simulados
+valor_df <- as.data.frame(cuadricula)
+
+ggplot(valor_df, aes(x = x, y = y, fill = valor)) +
+  geom_tile() +
+  scale_fill_viridis_c(option = "C") +
+  coord_equal() +
+  labs(title = "Abundancia simulada de sp1",
+       fill = "Valor simulado") +
+  theme_minimal(base_size = 12)
+```
+
+```{r}
+# Paso 6: Convertimos el data frame en objeto espacial sf
+sf_cuadricula <- st_as_sf(valor_df, coords = c("x", "y"), crs = 4326)
+
+# Extraemos las coordenadas en matriz (necesario para calcular vecinos)
+coords_matrix <- st_coordinates(sf_cuadricula)
+
+# Paso 7: Definimos la estructura de vecindad espacial
+# ---------------------------------------------
+# Una "estructura de vecindad" indica qué puntos consideramos vecinos
+# y cómo se conectan entre sí en el espacio.
+# En este caso usamos vecinos basados en distancia ("vecinos más cercanos")
+
+# Elegimos k = 1 → significa que cada punto será conectado a su vecino más cercano
+# Esto genera una red de relaciones espaciales entre los puntos (estructira de vecindad) en la que cada punto tiene 1 solo vecino más cercano
+vecinos <- knearneigh(coords_matrix, k = 1)
+```
+
+```{r}
+# Paso 8: Creamos una matriz de pesos espaciales a partir de los vecinos
+# --------------------------------------------------------------
+# Una vez que sabemos quién es vecino de quién, creamos una estructura
+# que nos dice cuánto pesa o influye cada vecino (matriz de pesos espaciales).
+
+# Primero convertimos la lista de vecinos en un objeto de tipo "nb" (neighbor list), que es el formato estándar en el paquete spdep.
+nb_obj <- knn2nb(vecinos)
+
+class(nb_obj)
+nb_obj[[1]]
+
+# Luego creamos una lista de pesos espaciales con 'nb2listw'
+# Es una función del paquete spdep que transforma una lista de vecinos (nb) en una estructura de pesos espaciales (listw), la cual es requerida para análisis como los índices de Moran y Geary. Es una "lista de pesos" que nos dice cuánto influye cada vecino en el valor del punto de interés. Es como una tabla de influencia.
+#Por ejemplo: Si el punto A tiene como vecinos a B y C, y usamos style = "W" (normalización por fila): A recibe un peso de 0.5 para B, y 0.5 para C. La suma de los pesos en cada fila es 1.0.
+# → es decir, si un punto tiene 1 vecino, su peso es 1;
+# si tiene 2, cada uno pesa 0.5, etc.
+pesos <- nb2listw(nb_obj, style = "W") #W, B, C, U
+
+# Esta estructura es esencial para aplicar los índices de autocorrelación
+# Porque los índices de autocorrelación como Moran’s I comparan un valor con un promedio ponderado de los vecinos, y para que ese promedio sea comparable entre puntos, necesitamos que las sumas de pesos sean iguales para todos.
+```
+
+```{r}
+# Paso 9: Calculamos el índice de autocorrelación espacial global de Moran
+
+# Esta función evalúa si los valores en sitios cercanos tienden a ser más parecidos entre sí
+# El índice I de Moran puede interpretarse como un coeficiente de correlación espacial
+
+# Valores cercanos a +1 indican agrupamiento espacial (alta autocorrelación)
+# Valores cercanos a 0 indican aleatoriedad espacial
+# Valores negativos indican dispersión espacial (los valores distintos están cerca unos de otros)
+
+moran_result <- moran.test(valor_df$valor, pesos)
+
+moran_result
+```
+
+```{r}
+# Paso 10: Calculamos el índice de autocorrelación espacial de Geary (C)
+
+# Este índice evalúa si los valores en sitios cercanos son muy distintos o muy parecidos.
+# A diferencia de Moran, Geary se basa en las diferencias absolutas entre vecinos.
+
+# Interpretación:
+# - C cercano a 1 → patrón aleatorio
+# - C < 1 → autocorrelación positiva (valores similares están cerca)
+# - C > 1 → autocorrelación negativa (valores distintos están cerca)
+
+geary_result <- geary.test(valor_df$valor, pesos)
+
+geary_result
+
+```
+
+Glosario de funciones y parámetros
+
+### Paquetes utilizados
+
+- **`gstat`**: Permite modelar y simular variables continuas con estructura espacial.
+- **`spdep`**: Calcula estadísticas de autocorrelación espacial como Moran’s I y Geary’s C.
+- **`sf`**: Manejo de datos espaciales en formato moderno (simple features).
+- **`ggplot2`** y **`viridis`**: Visualización de datos espaciales y uso de paletas de color perceptuales.
+
+### Funciones y argumentos principales
+
+#### `expand.grid(x = 1:20, y = 1:20)`
+
+- Crea una cuadrícula regular de puntos con todas las combinaciones de valores de `x` y `y`.
+
+#### `gstat()`
+
+- Define un modelo geoestadístico para simulación o interpolación espacial.
+- **`formula = z ~ 1`**: Simula la variable `z` sin depender de predictores.
+- **`locations = ~x + y`**: Define las coordenadas espaciales.
+- **`dummy = TRUE`**: Indica que se simulan datos en lugar de usar datos reales.
+- **`beta = 0`**: Media esperada de los valores simulados es cero.
+- **`model = vgm(...)`**: Especifica el modelo de variograma.
+- **`nmax = 20`**: Máximo número de vecinos para interpolar (no afecta simulación directa).
+
+#### `vgm(psill, model, range, nugget)`
+
+- Define la estructura de variación espacial de una variable.
+  - **`psill`**: "Partial sill", parte estructurada de la varianza total.
+  - **`model`**: Tipo de variograma (Ej: `"Exp"` = exponencial).
+  - **`range`**: Distancia a partir de la cual ya no hay autocorrelación.
+  - **`nugget`**: Ruido local o error de medición (discontinuidad en h ≈ 0).
+
+#### `predict(g.dummy, newdata = cuadricula, nsim = 1)`
+
+- Simula valores espaciales usando el modelo `g.dummy`.
+- **`newdata`**: Coordenadas donde se generarán los valores.
+- **`nsim`**: Número de simulaciones.
+
+#### `st_as_sf(data, coords = c("x", "y"), crs = 4326)`
+
+- Convierte un data frame a un objeto espacial `sf`.
+- **`coords`**: Nombres de las columnas que contienen las coordenadas.
+- **`crs = 4326`**: Sistema de coordenadas geográficas WGS84 (grados decimales).
+
+#### `st_coordinates()`
+
+- Extrae las coordenadas (x, y) en formato de matriz numérica desde un objeto `sf`.
+
+#### `knearneigh(coords, k = 1)`
+
+- Encuentra los `k` vecinos más cercanos para cada punto.
+- **`k = 1`**: Cada punto tendrá un solo vecino más cercano.
+
+#### `knn2nb()` y `nb2listw()`
+
+- **`knn2nb(knn)`**: Convierte la estructura de vecinos a lista de vecindad (`nb`).
+- **`nb2listw(nb, style = "W")`**: Crea una lista de pesos espaciales:
+  - **`style = "W"`**: Normaliza por filas (cada fila suma 1).
+
+#### Pesos espaciales
+
+- Representan qué tan fuerte influye un punto sobre sus vecinos.
+- En estilo `"W"`, los pesos son proporcionales e interpretables como promedios.
+
+### Estadísticas espaciales
+
+#### `moran.test(variable, listw)`
+
+- Calcula el índice de autocorrelación global de Moran (Moran’s I).
+- **Valores esperados:**
+  - **\> 0** → Agrupamiento (valores similares cerca).
+  - **≈ 0** → Aleatoriedad espacial.
+  - **\< 0** → Dispersión (valores disímiles cerca).
+
+#### `geary.test(variable, listw)`
+
+- Calcula el índice de Geary (Geary’s C), más sensible a diferencias locales.
+- **Valores esperados:**
+  - **\< 1** → Agrupamiento.
+  - **≈ 1** → Aleatoriedad.
+  - **\> 1** → Dispersión local.
+
+### Comparación rápida
+
+| Índice | Tipo de autocorrelación | Valores típicos | Interpretación |
+|----|----|----|----|
+| **Moran’s I** | Global | -1 a +1 | Agrupamiento (+), aleatorio (0), dispersión (-) |
+| **Geary’s C** | Local | 0 a 2 | Agrupamiento (\<1), aleatorio (=1), dispersión (\>1) |

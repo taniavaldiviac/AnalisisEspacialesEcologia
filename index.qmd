@@ -1,0 +1,61 @@
+---
+title: "Introducción al análisis espacial en ecología"
+author:
+  - "Dr. Pedro Peña Garcillán — Curso"
+  - "Dra. Tania Valdivia Carrillo — Ejercicios y página"
+format:
+  html:
+    toc: false
+---
+
+## Introducción
+
+El **espacio** es una dimensión fundamental de los sistemas biológicos a todos los niveles de organización (individuo, población, comunidad, ecosistema) y a sus diversas escalas (local, regional, continental). Los sistemas biológicos están estructurados espacialmente, y el análisis de esa estructura es clave en el conocimiento ecológico, porque la mayoría de los fenómenos investigados en ecología se hacen mediante muestreo del espacio.
+
+Este curso ofrece una **primera introducción al análisis espacial en ecología**. Su finalidad es preparar al estudiante conceptual y analíticamente para:
+
+1. Entender el carácter funcional del espacio en los sistemas biológicos.
+2. Comprender y manejar herramientas analíticas básicas que le permitan identificar y analizar la dimensión espacial de los sistemas biológicos.
+
+## Descripción del curso
+
+El curso se compone de dos partes:
+
+- **Parte conceptual (Unidades I–III)** dirigida a la exploración de los conceptos básicos de la ecología espacial: importancia del espacio, patrones y procesos, heterogeneidad, escala, marcos conceptuales (dinámica de parches, ecología del paisaje, biogeografía de islas, metapoblaciones y metacomunidades) y estructura espacial.
+- **Parte analítica (Unidades IV–VII)** dirigida a la comprensión y uso de diferentes métodos de análisis: patrones de puntos, funciones de estructura, interpolación espacial y partición del espacio.
+
+Los ejercicios prácticos se realizan principalmente en **R**, con paquetes como `spatstat`, `sf`, `gstat`, `vegan` y `ade4`. Se hace también referencia al programa de libre acceso **PASSaGE** ([passagesoftware.net](https://www.passagesoftware.net/)).
+
+El curso no aborda la representación gráfica de datos espaciales (objeto de los sistemas de información geográfica), sino los conceptos y herramientas analíticas para identificar y describir la dimensión espacial de los sistemas biológicos.
+
+## A quién va dirigido
+
+A estudiantes de posgrado, investigadores y técnicos con interés en la ecología, biogeografía, biodiversidad o manejo de recursos naturales que requieran incorporar la dimensión espacial en sus análisis.
+
+## Objetivo general
+
+Al finalizar el curso, los participantes serán capaces de:
+
+- Reconocer el carácter funcional del espacio en los sistemas biológicos y sus diferentes escalas.
+- Distinguir entre patrones y procesos espaciales y formular preguntas ecológicas con dimensión espacial.
+- Aplicar herramientas analíticas básicas (patrones de puntos, autocorrelación, variogramas, interpolación) para describir la estructura espacial de datos ecológicos.
+- Interpretar los resultados de análisis espaciales en el contexto de procesos ecológicos.
+
+## Estructura del curso
+
+| Unidad | Tema | Horas |
+|--------|------|-------|
+| I      | Introducción | 6 |
+| II     | El espacio en algunos marcos conceptuales de la ecología | 8 |
+| III    | Estructura espacial | 8 |
+| IV     | Análisis de patrones de datos discretos (*Point pattern analysis*) | 10 |
+| V      | Identificación y descripción de la estructura espacial | 12 |
+| VI     | Interpretación de las funciones de estructura (mapas) | 8 |
+| VII    | Ausencia de estacionariedad: partición del espacio | 8 |
+
+**Total: 60 horas · 6 créditos**
+
+## Instructores
+
+- **Dr. Pedro Peña Garcillán** — Responsable de la asignatura (CIBNOR)
+- **Dra. Tania Valdivia Carrillo** — Ejercicios prácticos y página web del curso (CIBNOR)

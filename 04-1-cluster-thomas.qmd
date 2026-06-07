@@ -1,0 +1,172 @@
+---
+title: "Práctica 4.1 — Proceso de Clúster de Thomas"
+subtitle: "Unidad IV — Patrones de puntos"
+editor: visual
+---
+
+## Introducción teórica
+
+Un **proceso de clúster de Thomas** es un modelo de puntos espaciales que simula **agregación de eventos** en el espacio.
+Se usa comúnmente para representar patrones ecológicos donde los individuos (como plantas, animales o eventos) **no están distribuidos aleatoriamente, sino agrupados** en clústeres.
+
+### ¿Cómo funciona?
+
+1.  Se generan **puntos padres** siguiendo un proceso de Poisson homogéneo.\
+2.  Alrededor de cada padre, se generan varios **puntos hijos**:
+    - El número de hijos por padre sigue una distribución Poisson con media `μ`.
+    - Las posiciones de los hijos se determinan según una **distribución normal bivariada** centrada en el padre (con desviación `σ`).
+
+### Parámetros clave
+
+- `λ` (lambda o `kappa`): Intensidad de puntos padres (clústeres por unidad de área).
+- `μ` (mu): Número promedio de hijos por padre.
+- `σ` (sigma): Dispersión espacial de los hijos alrededor del padre (tamaño del clúster).
+
+```{r}
+library(spatstat.random)
+library(spatstat.geom)
+library(ggplot2)
+```
+
+```{r}
+set.seed(456)
+
+# Parámetros del proceso
+lambda <- 10 #padres
+mu <- 6 #hijos
+sigma <- 1 #dispersión espacial
+
+# Simulación
+agregado <- rThomas(kappa = lambda, mu = mu, scale = sigma, win = owin(c(0,1), c(0,1)))
+
+agregado_df <- as.data.frame(agregado)
+
+# Graficar con ggplot
+ggplot(agregado_df, aes(x = x, y = y)) +
+  geom_point(color = "darkorange", size = 2) +
+  coord_fixed() +
+  labs(title = "Proceso de Thomas",
+       x = "X", y = "Y") 
+
+```
+
+## Ejercicio 1: Patrón agregado vs. patrón aleatorio variando σ (sigma)
+
+En este ejercicio mantenemos constantes los parámetros:
+
+- **λ = 10** (puntos padres por unidad de área)
+- **μ = 6** (hijos por padre)
+
+Y solo modificamos **σ** (la dispersión de los hijos alrededor de los padres):
+
+- σ = 0.001 (agregado extremo)
+- σ = 0.02 (moderado)
+- σ = 0.5 (poco agrupado o casi aleatorio)
+
+```{r}
+# Funciones de simulación
+simula_sigma <- function(sigma, color = "black") {
+  set.seed(123)
+  p <- rThomas(kappa = 10, mu = 6, scale = sigma, win = owin(c(0,1), c(0,1)))
+  df <- as.data.frame(p)
+  ggplot(df, aes(x = x, y = y)) +
+    geom_point(color = color, size = 2) +
+    coord_fixed() +
+    labs(title = paste("\u03c3 =", sigma), x = "X", y = "Y") +
+    theme_bw()
+}
+```
+
+```{r}
+simula_sigma(0.001, color = "steelblue")
+```
+
+```{r}
+simula_sigma(0.02, color = "darkgreen")
+```
+
+```{r}
+simula_sigma(0.9, color = "darkorange")
+```
+
+A menor σ, los puntos hijos están más agrupados en torno a los padres; a mayor σ, se dispersan más.
+
+------------------------------------------------------------------------
+
+## Ejercicio 2: Variación del tamaño de la ventana
+
+El objetivo es observar el efecto del **tamaño del área de observación** sobre el patrón espacial, manteniendo constantes:
+
+- λ = 10 (padres por unidad de área)
+- μ = 6
+- σ = 0.05
+
+```{r}
+simula_ventana <- function(tamano) {
+  set.seed(tamano * 100)
+  win <- owin(c(0, tamano), c(0, tamano))
+  p <- rThomas(kappa = 10, mu = 6, scale = 0.01, win = win)
+  df <- as.data.frame(p)
+  ggplot(df, aes(x = x, y = y)) +
+    geom_point(color = "purple", size = 1.5) +
+    coord_fixed() +
+    labs(title = paste("Ventana de", tamano, "x", tamano), x = "X", y = "Y") +
+    theme_minimal()
+}
+```
+
+```{r}
+simula_ventana(1)
+```
+
+```{r}
+simula_ventana(2)
+```
+
+```{r}
+simula_ventana(10)
+```
+
+A medida que crece la ventana, también aumenta el número total de clústeres esperados, pues λ es por unidad de área.
+Se observan más puntos pero con similar densidad local.
+
+------------------------------------------------------------------------
+
+## Ejercicio: Simular padres e hijos por separado
+
+Como `rThomas()` **no devuelve los puntos padres**, los simulamos manualmente para ilustrar la **estructura jerárquica** del proceso: padres → hijos.
+
+```{r}
+# Parámetros
+lambda <- 10
+mu <- 6
+sigma <- 0.05
+win <- owin(c(0,1), c(0,1))
+
+# 1. Simular padres como proceso de Poisson
+set.seed(42)
+padres <- rpoispp(lambda, win = win)
+
+# 2. Generar hijos alrededor de cada padre
+hijos_coords <- do.call(rbind, lapply(1:padres$n, function(i) {
+  n_hijos <- rpois(1, mu)
+  if (n_hijos > 0) {
+    x_hijos <- rnorm(n_hijos, mean = padres$x[i], sd = sigma)
+    y_hijos <- rnorm(n_hijos, mean = padres$y[i], sd = sigma)
+    dentro <- x_hijos >= 0 & x_hijos <= 1 & y_hijos >= 0 & y_hijos <= 1
+    data.frame(x = x_hijos[dentro], y = y_hijos[dentro])
+  }
+}))
+
+# 3. Graficar padres e hijos
+padres_df <- as.data.frame(padres)
+
+ggplot() +
+  geom_point(data = hijos_coords, aes(x = x, y = y), color = "steelblue", size = 2, alpha = 0.7) +
+  geom_point(data = padres_df, aes(x = x, y = y), color = "red", shape = 4, size = 3, stroke = 1.2) +
+  coord_fixed() +
+  labs(title = "Proceso de Thomas: padres (rojo) e hijos (azul)", x = "X", y = "Y") +
+  theme_minimal()
+```
+
+Este método nos permite visualizar de forma explícita los puntos padres (en rojo, como centros de clúster), y sus hijos generados a partir de una distribución normal bivariada.

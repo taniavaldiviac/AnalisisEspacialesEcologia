@@ -1,0 +1,112 @@
+/*-- scss:defaults --*/
+
+// Paleta verde / tierra para ecología espacial
+$primary:    #4a6741;   // verde musgo
+$secondary:  #a0623a;   // terracota suave
+$success:    #6b8e4e;   // verde oliva
+$info:       #7a9a6f;   // verde sabia
+$warning:    #c89b3c;   // mostaza
+$danger:     #8b3a1f;   // tierra quemada
+$light:      #f5f1e8;   // crema
+$dark:       #2b3a2a;   // verde casi negro
+
+$body-bg:    #fbfaf5;   // pergamino suave
+$body-color: #2b3a2a;
+
+$link-color: #5b7a3c;
+$link-hover-color: #2b4a1a;
+
+$font-family-sans-serif: "Source Sans Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-family-monospace:  "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+$headings-font-weight: 600;
+$headings-color: $dark;
+
+/*-- scss:rules --*/
+
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+body, p, li, td, th { font-family: $font-family-sans-serif; }
+h1, h2, h3, h4, h5, h6 { font-family: $font-family-sans-serif; font-weight: $headings-font-weight; }
+h1 { font-size: 2rem; color: $primary; }
+h2 { font-size: 1.6rem; color: $primary; border-bottom: 1px solid #d8d2c1; padding-bottom: 0.3rem; }
+h3 { font-size: 1.3rem; color: $secondary; }
+h4 { font-size: 1.1rem; color: $dark; }
+
+/* Navbar */
+.navbar {
+  background-color: $primary !important;
+}
+.navbar-brand {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: $light !important;
+}
+
+/* Sidebar */
+.sidebar-title { color: $primary; font-weight: 600; }
+.sidebar nav[role=doc-toc] ul > li > a.active,
+.sidebar nav[role=doc-toc] ul > li > ul > li > a.active {
+  border-left-color: $secondary;
+  color: $secondary;
+}
+
+/* Código */
+pre.sourceCode {
+  background: #fdfcf7;
+  border-radius: 8px;
+  border: 1px solid #d8d2c1;
+  padding: 1rem 1.25rem;
+  font-size: 0.88rem;
+}
+code { font-size: 0.9em; color: $secondary; }
+
+/* Sintaxis Eclipse adaptada a paleta verde/tierra */
+pre.sourceCode span {
+  color: #2b3a2a;
+  &.kw { color: $secondary; font-weight: bold; }
+  &.cf { color: $secondary; font-weight: bold; }
+  &.dt { color: $secondary; font-weight: bold; }
+  &.st { color: #5b7a3c; }
+  &.vs { color: #5b7a3c; }
+  &.co { color: #7a8471; font-style: italic; }
+  &.an { color: #7a8471; font-style: italic; }
+  &.do { color: #7a8471; font-style: italic; }
+  &.dv { color: $primary; }
+  &.bn { color: $primary; }
+  &.fl { color: $primary; }
+  &.fu { color: #2b3a2a; }
+  &.bu { color: #2b3a2a; }
+  &.op { color: #2b3a2a; }
+  &.sc { color: #5b7a3c; }
+  &.at { color: $secondary; }
+  &.va { color: #2b3a2a; }
+  &.pp { color: $secondary; }
+}
+
+/* Tablas */
+thead th {
+  padding: 0.6rem 0.9rem;
+  text-align: left;
+  background-color: #ecead8;
+  color: $dark;
+}
+tbody td { padding: 0.55rem 0.9rem; }
+tbody tr:nth-child(even) { background-color: #f5f3e8; }
+
+/* Callouts */
+.callout { border-radius: 8px; }
+.callout-note   { border-left-color: $info; }
+.callout-tip    { border-left-color: $success; }
+.callout-important { border-left-color: $danger; }
+.callout-warning { border-left-color: $warning; }
+
+/* Scroll margin para anclas */
+h1, h2, h3 { scroll-margin-top: 80px; }
+
+/* Espaciado entre referencias bibliográficas */
+div.csl-entry { margin-bottom: 1rem; }
+
+/* Enlaces */
+a { text-decoration: none; }
+a:hover { text-decoration: underline; }

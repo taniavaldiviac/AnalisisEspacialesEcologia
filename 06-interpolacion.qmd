@@ -1,0 +1,84 @@
+---
+title: "Unidad VI — Interpretación de las funciones de estructura (mapas)"
+subtitle: "Interpolación espacial"
+format:
+  html:
+    toc: true
+---
+
+::: callout-note
+Esta unidad está en construcción. Por el momento contiene únicamente el guion teórico del temario.
+:::
+
+## Objetivo de la unidad
+
+Comprender los métodos básicos de **interpolación espacial** que permiten estimar valores de una variable en sitios no muestreados a partir de la estructura espacial observada en los datos.
+
+## 6.1. Interpolación espacial
+
+La interpolación espacial busca estimar el valor de una variable en cualquier punto del espacio a partir de un conjunto finito de observaciones. La elección del método depende de:
+
+- El **tipo de variable** (continua, categórica).
+- La **estructura espacial** de los datos (autocorrelación, anisotropía, tendencias).
+- El **objetivo del análisis** (predicción puntual, generación de mapas, cuantificación de incertidumbre).
+
+### 6.1.1. Polígonos próximos (Voronoi / Thiessen)
+
+- Cada punto de muestreo "posee" la región del espacio más cercana a él.
+- Se generan **polígonos de Voronoi (Thiessen)**: el valor en cualquier punto del polígono es el del punto de muestreo que lo origina.
+- Método **determinístico**, no incorpora autocorrelación; útil como referencia o cuando los datos son categóricos.
+
+### 6.1.2. Análisis de tendencia (*Trend surface analysis*)
+
+- Ajusta una **superficie polinómica** (lineal, cuadrática, cúbica) a los datos por mínimos cuadrados:
+  $$z(x, y) = \beta_0 + \beta_1 x + \beta_2 y + \beta_3 x^2 + \beta_4 xy + \beta_5 y^2 + \dots$$
+- Captura **patrones globales** (gradientes) pero no la variación local.
+- Útil para describir tendencias regionales y como paso previo (eliminar tendencia) en análisis geoestadísticos.
+
+**Lectura clave:** Gittins (1968).
+
+### 6.1.3. Distancia inversa ponderada (IDW)
+
+- El valor en un punto no muestreado se calcula como una **media ponderada** de los valores observados, con pesos inversamente proporcionales a la distancia elevada a un exponente $p$ (típicamente $p = 2$):
+  $$\hat{z}(x_0) = \frac{\sum_i z(x_i) / d_i^p}{\sum_i 1 / d_i^p}$$
+- Determinístico, simple, sin supuestos estadísticos.
+- Sensible al exponente y al número de vecinos considerados; no cuantifica incertidumbre.
+
+### 6.1.4. Kriging
+
+- Método **geoestadístico** que utiliza el **variograma** ajustado (Unidad V) para asignar pesos óptimos a las observaciones.
+- Es el **mejor estimador lineal insesgado (BLUE)**: minimiza la varianza del error de predicción.
+- Variantes principales:
+  - **Kriging ordinario:** media local desconocida pero constante.
+  - **Kriging universal:** incorpora una tendencia (combinable con *trend surface*).
+  - **Kriging con deriva externa:** integra una variable auxiliar.
+  - **Co-kriging:** múltiples variables correlacionadas.
+- Ventaja clave: proporciona **mapa de incertidumbre** (varianza de kriging).
+
+**Lectura clave:** Gallardo y Maestre (2008).
+
+## Comparación de métodos
+
+| Método | Supuestos | Local/Global | Incertidumbre | Costo computacional |
+|--------|-----------|--------------|---------------|---------------------|
+| Polígonos próximos | Ninguno | Local (discreto) | No | Bajo |
+| *Trend surface* | Tendencia polinómica | Global | Sí (regresión) | Bajo |
+| IDW | Suavidad espacial | Local | No | Bajo |
+| Kriging | Estacionariedad, variograma | Local | Sí | Medio–alto |
+
+## Software en R
+
+- `gstat` — IDW, variograma, kriging ordinario, universal y co-kriging.
+- `automap` — kriging automatizado.
+- `sf` y `terra` — manejo de datos vectoriales y raster.
+- `tmap` y `ggplot2` — visualización de mapas.
+
+## Lecturas obligatorias de la unidad
+
+Ver la sección [Lecturas recomendadas — VI. Interpretación de las funciones de estructura](referencias.qmd#vi-interpretación-de-las-funciones-de-estructura-mapas).
+
+## Actividades sugeridas
+
+1. Comparar IDW y kriging para un mismo conjunto de datos: ¿en qué se diferencian los mapas resultantes?
+2. Evaluar el supuesto de estacionariedad antes de aplicar kriging.
+3. Discutir cuándo una incertidumbre de predicción cuantificada es indispensable para tomar decisiones de manejo.

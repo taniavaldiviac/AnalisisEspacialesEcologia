@@ -1,0 +1,82 @@
+---
+title: "Programa detallado"
+subtitle: "Temas y subtemas por unidad"
+format:
+  html:
+    toc: true
+---
+
+## UNIDAD I — Introducción · 6 h
+
+1.1. La importancia del espacio / la geografía en ecología.
+1.2. Patrones y procesos en ecología.
+1.3. Heterogeneidad ecológica. Causas y tipos de heterogeneidad.
+1.4. Concepto(s) de escala y su significado en ecología.
+
+→ Ver [Unidad I](01-introduccion.qmd)
+
+## UNIDAD II — El espacio en algunos marcos conceptuales de la ecología · 8 h
+
+2.1. Patrones y procesos en el espacio
+&nbsp;&nbsp;&nbsp;&nbsp;2.1.1. Dinámica de parches.
+&nbsp;&nbsp;&nbsp;&nbsp;2.1.2. Ecología del paisaje.
+2.2. Patrones y procesos a través de escalas espaciales
+&nbsp;&nbsp;&nbsp;&nbsp;2.2.1. Teoría de biogeografía de islas.
+&nbsp;&nbsp;&nbsp;&nbsp;2.2.2. Metapoblaciones y metacomunidades.
+
+→ Ver [Unidad II](02-marcos-conceptuales.qmd)
+
+## UNIDAD III — Estructura espacial · 8 h
+
+3.1. Autocorrelación y dependencia espacial.
+3.2. El concepto de estacionariedad: homogeneidad e isotropía.
+3.3. Tipos de datos espaciales.
+3.4. Estructura espacial y muestreo de datos ecológicos.
+
+→ Ver [Unidad III](03-estructura-espacial.qmd)
+
+## UNIDAD IV — Análisis de patrones de datos discretos (*Point pattern analysis*) · 10 h
+
+4.1. Patrones de puntos de una variable.
+&nbsp;&nbsp;&nbsp;&nbsp;4.1.1. Distancia al vecino más cercano.
+&nbsp;&nbsp;&nbsp;&nbsp;4.1.2. Análisis de segundo orden.
+4.2. Patrones de puntos de dos variables.
+4.3. Patrones de puntos de múltiples variables.
+
+→ Ver [Unidad IV](04-patrones-puntos.qmd) · prácticas: [Cluster Thomas](04-1-cluster-thomas.qmd), [Dos variables](04-2-patrones-dos-variables.qmd)
+
+## UNIDAD V — Identificación y descripción de la estructura espacial · 12 h
+
+5.1. Estructura espacial y funciones de estructura.
+5.2. Funciones de estructura de una variable.
+&nbsp;&nbsp;&nbsp;&nbsp;5.2.1. Correlogramas (Moran's I, Geary's c).
+&nbsp;&nbsp;&nbsp;&nbsp;5.2.2. Variogramas.
+5.3. Funciones de estructura de múltiples variables.
+&nbsp;&nbsp;&nbsp;&nbsp;5.3.1. Correlograma de Mantel.
+
+→ Ver [Unidad V](05-estructura-funciones.qmd) · prácticas: [Autocorrelación](05-1-autocorrelacion.qmd), [Variograma](05-2-variograma.qmd), [Mantel](05-3-mantel.qmd)
+
+## UNIDAD VI — Interpretación de las funciones de estructura (mapas) · 8 h
+
+6.1. Interpolación espacial.
+&nbsp;&nbsp;&nbsp;&nbsp;6.1.1. Polígonos próximos.
+&nbsp;&nbsp;&nbsp;&nbsp;6.1.2. Análisis de tendencia (*Trend surface analysis*).
+&nbsp;&nbsp;&nbsp;&nbsp;6.1.3. Interpolación lineal por distancia inversa ponderada.
+&nbsp;&nbsp;&nbsp;&nbsp;6.1.4. Kriging.
+
+→ Ver [Unidad VI](06-interpolacion.qmd)
+
+## UNIDAD VII — Ausencia de estacionariedad: partición del espacio · 8 h
+
+7.1. Parches
+&nbsp;&nbsp;&nbsp;&nbsp;7.1.1. Propiedades de los parches.
+&nbsp;&nbsp;&nbsp;&nbsp;7.1.2. Métodos de clasificación y agrupamiento de parches.
+7.2. Fronteras
+&nbsp;&nbsp;&nbsp;&nbsp;7.2.1. Propiedades de las fronteras ecológicas.
+&nbsp;&nbsp;&nbsp;&nbsp;7.2.2. Detección de fronteras con base en una o más variables.
+
+→ Ver [Unidad VII](07-particion-espacio.qmd)
+
+## Ejercicio final
+
+→ Ver [Ejercicio final](ejercicio-final.qmd)

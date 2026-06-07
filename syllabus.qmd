@@ -1,0 +1,73 @@
+---
+title: "Syllabus"
+subtitle: "Introducción al análisis espacial en ecología"
+format:
+  html:
+    toc: true
+---
+
+## Datos generales
+
+| Campo | Detalle |
+|---|---|
+| Asignatura | Introducción al análisis espacial en ecología |
+| Clave | 9446 |
+| Programa | Maestría en Ciencias en el Uso, Manejo y Preservación de los Recursos Naturales |
+| Tipo | Optativa, teórica-práctica |
+| Horas | 60 |
+| Créditos | 6 |
+| Responsable | Dr. Pedro Peña Garcillán |
+| Ejercicios y página | Dra. Tania Valdivia Carrillo |
+
+## Objetivo general
+
+El espacio es una dimensión fundamental de los sistemas biológicos a todos los niveles de organización (individuo, población, comunidad, ecosistema) y a sus diversas escalas espaciales (local, regional, continental). Los sistemas biológicos están estructurados espacialmente. El análisis y comprensión de esta estructura espacial es clave en el conocimiento ecológico porque la mayoría de los fenómenos investigados en ecología se hacen mediante muestreo del espacio, y son por tanto estructurados por fuerzas que tienen componentes espaciales.
+
+## Objetivos particulares
+
+Introducir al alumno a los análisis espaciales y prepararlo conceptual y analíticamente para:
+
+1. Entender el carácter funcional del espacio en los sistemas biológicos.
+2. Comprender y manejar herramientas analíticas básicas que permitan identificar y analizar la dimensión espacial de los sistemas biológicos.
+
+## Estructura
+
+- **Parte conceptual (Unidades I–II):** exploración de los conceptos básicos de la ecología espacial.
+- **Parte analítica (Unidades III–VII):** comprensión y uso de diferentes métodos de análisis.
+
+Se realizan ejercicios prácticos en **R** (`spatstat`, `sf`, `gstat`, `vegan`, `ade4`) y se hace referencia al programa de libre acceso **PASSaGE**.
+
+El curso **no** se dirige a la manera en que se representan gráficamente los datos espaciales (objeto de los SIG), sino a los conceptos y herramientas analíticas para realizar análisis espaciales de la realidad ecológica.
+
+## Evaluación
+
+| Componente | Peso |
+|---|---|
+| Examen al final de la parte conceptual (Unidades I–III) | 25 % |
+| Presentación de artículo | 25 % |
+| Ejercicio de análisis práctico y discusión por escrito de un conjunto de datos ejemplo | 50 % |
+
+## Actividades de aprendizaje
+
+El aprendizaje se construye sobre tres procesos interrelacionados:
+
+1. **Exposición** de los temas en el aula.
+2. **Lectura y discusión** de libros y artículos científicos (ver [Lecturas recomendadas](referencias.qmd)).
+3. **Exploraciones prácticas** mediante equipo de cómputo y software especializado.
+
+**Unidades I–III (conceptuales):** el alumno identifica y comprende la dimensión funcional del espacio en los sistemas biológicos, cómo se genera la estructuración espacial y sus implicaciones ecológicas. Se trabaja con base en la consulta y discusión de literatura científica.
+
+**Unidades IV–VII (analíticas):** el alumno analiza y comprende las bases conceptuales de diversos métodos, y explora su significado y alcance analítico mediante ejercicios prácticos en R.
+
+## Software
+
+- **R** (≥ 4.2) y **RStudio** o **Positron**
+- Paquetes recomendados:
+  - `spatstat` — análisis de patrones de puntos
+  - `sf` — datos espaciales vectoriales
+  - `gstat` — geoestadística y variogramas
+  - `vegan` — autocorrelación, Mantel, ordenación
+  - `ade4` — análisis multivariado y espacial
+  - `ggplot2`, `tmap` — visualización
+
+También se utiliza el programa de libre acceso **PASSaGE** (Rosenberg y Anderson 2011) — [www.passagesoftware.net](https://www.passagesoftware.net/).

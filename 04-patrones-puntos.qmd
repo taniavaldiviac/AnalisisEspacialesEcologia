@@ -1,0 +1,609 @@
+---
+title: "Unidad IV — Patrones de puntos"
+subtitle: "Patrones de puntos de una variable"
+editor: visual
+---
+
+# Patrones de puntos de una variable
+
+## Introducción
+
+**Objetivo de la clase:** Entender por qué y cómo incorporamos el espacio en la ecología, y qué tipo de información nos aportan los patrones espaciales de puntos.
+
+El análisis espacial parte del reconocimiento de que la **ubicación** de los **eventos** ecológicos no es aleatoria.
+Los organismos interactúan con su ambiente físico y biológico en el **espacio**, y esas interacciones dejan **huellas espaciales** que podemos estudiar.
+
+![](images/clipboard-272661778.png){fig-align="center" width="326"}
+
+### ¿Qué es el espacio en ecología espacial?
+
+En este contexto, el **espacio** se refiere al área geográfica donde ocurren eventos ecológicos observables: desde parcelas pequeñas (metros cuadrados) hasta regiones enteras (decenas de kilómetros).
+No implica una variable en sí misma, sino un marco de referencia donde ocurren eventos.
+
+> **Importante**: en el análisis espacial de puntos, las coordenadas **x** y **y** no son variables ecológicas, sino **ubicaciones** en un sistema de referencia espacial.
+> Lo que analizamos no es su valor, sino **cómo están dispuestos los puntos en el espacio.**
+
+### ¿Qué son los procesos puntuales?
+
+Un **proceso puntual** es una representación matemática que describe la localización de eventos en el espacio.
+En ecología, estos eventos pueden ser:
+
+- Localización de individuos de una especie en una parcela (ej. árboles, madrigueras, nidos).
+
+- Registros de presencia de especies marinas o terrestres (coordenadas)
+
+- Sitios de muestreo de biodiversidad o de presencia de amenazas.
+
+La unidad básica de análisis es la **ubicación en el espacio** (x, y), y nuestro interés principal es entender **cómo se distribuyen esos puntos** y qué procesos podrían explicar esos patrones.
+
+![](images/clipboard-3451522458.png){fig-align="center" width="464"}
+
+### ¿Por qué necesitamos incorporar el espacio en la ecología?
+
+Porque muchos (todos?) los procesos ecológicos son inherentemente espaciales:
+
+- La **dispersión** de semillas, larvas o individuos suele ser limitada.
+
+- La **competencia**, facilitación y depredación ocurren localmente.
+
+- Los recursos, microhábitats y amenazas tienen distribuciones espaciales.
+
+  ![Doropoulos et al 2016](images/clipboard-822677837.png){fig-align="center" width="474"}
+
+Si no consideramos el espacio, podríamos:
+
+- Subestimar la varianza o cometer errores en inferencias estadísticas.
+
+- Pasar por alto relaciones ecológicas importantes (como nodrizas, barreras, gradientes).
+
+El análisis espacial nos permite hacer preguntas como:
+
+- ¿Los individuos están agrupados más allá de lo esperado por azar?
+
+- ¿Una especie ocurre más frecuentemente cerca de otra?
+
+- ¿Qué tan conectados están los parches de hábitat en el paisaje o el mar?
+
+### Ejemplos de patrones espaciales en ecología
+
+| Tipo de patrón | Ejemplos ecológicos terrestres | Ejemplos marinos |
+|----|----|----|
+| **Agregado** | Plántulas bajo árboles nodriza, nidos de aves coloniales | Colonias de coral, bancos de peces |
+| **Disperso** | Árboles adultos con inhibición por competencia | Esponjas bentónicas con liberación de metabolitos |
+| **Aleatorio** | Semillas dispersadas por viento en un campo abierto | Larvas planctónicas distribuidas sin retención local |
+
+Estos patrones pueden surgir por **procesos biológicos** (competencia, facilitación, reproducción), **físicos** (topografía, corrientes marinas) o combinaciones de ambos.
+Nuestro trabajo es detectarlos, analizarlos e interpretarlos.
+
+![](images/clipboard-1623056071.png){fig-align="center" width="423"}
+
+![](images/clipboard-696130583.png){fig-align="center" width="338"}
+
+## Ejemplo inicial: distribución aleatoria de individuos
+
+Antes de introducir patrones agregados o procesos más complejos, veamos cómo se vería un patrón **completamente aleatorio**.
+
+Este patrón lo simulamos con un **proceso de Poisson homogéneo**, donde cada punto tiene la misma probabilidad de ocurrir en cualquier lugar, y los puntos son **independientes** entre sí.
+
+Este tipo de patrón puede representar:
+
+- Semillas que caen aleatoriamente en un campo abierto.
+
+- Individuos que se distribuyen sin interacción (ni atracción ni repulsión).
+
+- Datos simulados para comparar contra patrones observados.
+
+```{r ch09-clear-workspace, include=FALSE}
+rm(list = ls())
+```
+
+```{r setup-paquetes, message=FALSE, warning=FALSE}
+# Lista de paquetes requeridos
+paquetes <- c("spatstat", "ggplot2", "ape", "ggplot2", "sf")
+
+# Instala los que falten
+paquetes_faltantes <- paquetes[!sapply(paquetes, requireNamespace, quietly = TRUE)]
+if(length(paquetes_faltantes) > 0){
+  install.packages(paquetes_faltantes)
+}
+
+# Cargar paquetes
+lapply(paquetes, library, character.only = TRUE)
+```
+
+```{r warning=FALSE, include=FALSE}
+# Cargamos paquetes para análisis espacial y visualización
+library(spatstat.geom)       # estructuras geométricas de patrones de puntos
+library(spatstat.explore)    # funciones para análisis exploratorio
+library(ggplot2)             # visualización moderna
+```
+
+```{r}
+set.seed(100)
+ventana <- owin(c(0, 50), c(0, 50))
+poisson_aleatorio <- rpoispp(lambda = 0.02, win = ventana)
+
+df_poisson <- as.data.frame(poisson_aleatorio)
+
+ggplot(df_poisson, aes(x = x, y = y)) +
+  geom_point(color = "gray20", size = 2) +
+  coord_fixed() +
+  labs(title = "Distribución aleatoria (Proceso de Poisson homogéneo)",
+       x = "x (m)", y = "y (m)") +
+  theme_minimal()
+```
+
+Este patrón sirve como **referencia nula** o base comparativa.
+Si observamos un patrón distinto en los datos reales (por ejemplo, más agrupamiento o más dispersión), podríamos inferir que hay procesos ecológicos no aleatorios en juego.
+
+------------------------------------------------------------------------
+
+> Ahora que entendemos cómo luce un patrón espacial completamente aleatorio, podemos comenzar a explorar patrones más estructurados y realistas en ecología.
+> Para ello, trabajaremos primero a **escala fina**, es decir, en parcelas o sitios pequeños (como 50 × 50 metros), donde es común observar **agregación** debido a procesos como dispersión limitada, facilitación por plantas nodrizas, o microhábitats favorables.
+
+A continuación, vamos a simular un patrón espacial agregado utilizando un proceso conocido como **proceso de clúster de Thomas**, y analizaremos su estructura mediante herramientas cuantitativas como la **distancia al vecino más cercano** y las funciones **K y L de Ripley**.
+
+**([proceso de clúster de Thomas]{.underline})**
+
+## Análisis a escala fina (x, y en metros)
+
+La escala fina se refiere al estudio de patrones espaciales dentro de una parcela pequeña o sitio local.
+Esta escala es ideal para:
+
+\- Estudiar **interacciones** entre individuos dentro de una comunidad.
+
+\- Detectar patrones de regeneración o competencia local.
+
+\- Evaluar el rol de nodrizas o dispersión limitada.
+
+En esta sección se trabaja con una parcela local (50×50 m) para estudiar patrones de puntos a escala fina, útiles para evaluar interacciones locales entre individuos de una población o comunidad.
+
+### **Ejemplo: distribución de plántulas en una parcela de estudio**
+
+Supongamos que estamos evaluando la distribución espacial de plántulas de *Ceiba aesculifolia* en una parcela experimental ubicada dentro de la Reserva de la Biosfera Tehuacán-Cuicatlán.
+Sospechamos que las plántulas tienden a agregarse en micrositios favorables.
+
+### Simulación y visualización del patrón espacial de puntos
+
+```{r}
+# Fijamos semilla para reproducibilidad
+set.seed(123)
+
+# Definimos una ventana de observación de 50x50 m
+ventana <- owin(c(0, 50), c(0, 50))
+
+# Simulamos un patrón agregado usando un proceso de clúster de Thomas
+# Este modelo genera grupos locales de puntos alrededor de centros de agregación
+# Ajustamos kappa (densidad de centros) y mu (puntos por centro)
+puntos_fina <- rThomas(kappa = 0.01, mu = 2, scale = 2, win = ventana) #spatstat.random
+
+# Convertimos a data frame para graficar con ggplot
+df_fina <- as.data.frame(puntos_fina)
+
+# Estilo gráfico
+tema_base <- theme_minimal(base_size = 14) +
+  theme(panel.grid = element_blank(), plot.title = element_text(face = "bold"))
+
+# Graficamos el patrón de puntos
+ggplot(df_fina, aes(x = x, y = y)) +
+  geom_point(color = "#33a02c", size = 2, alpha = 0.8) +
+  labs(title = "Distribución espacial a escala fina (patrón agregado)", x = "x (m)", y = "y (m)")
+```
+
+### Distancia al vecino más cercano
+
+Este análisis nos indica qué tan próximos están los puntos entre sí.
+Si las distancias son pequeñas en promedio, sugiere un patrón **agregado**; si son grandes, indica **dispersión**.
+
+```{r warning=FALSE}
+# Calculamos la distancia al vecino más cercano para cada punto
+dist_nnd_fina <- nndist(puntos_fina)  # función de spatstat.geom
+
+# Representamos las distancias en un histograma con eje x hasta 50 m
+ggplot(data.frame(dist = dist_nnd_fina), aes(x = dist)) +
+  geom_histogram(binwidth = 1, fill = "#33a02c", color = "white") +
+  scale_x_continuous(limits = c(0, 50)) +
+  labs(title = "Distancia al vecino más cercano (escala fina)",
+       x = "Distancia (m)", y = "Frecuencia") +
+  theme_minimal()
+
+```
+
+```{r warning=FALSE}
+# Calculamos la distancia al vecino más cercano para cada punto
+dist_nnd_fina <- nndist(puntos_fina)  # función de spatstat.geom
+
+# Representamos las distancias en un histograma con eje x hasta 50 m
+ggplot(data.frame(dist = dist_nnd_fina), aes(x = dist)) +
+  geom_histogram(binwidth = 1, fill = "#33a02c", color = "white") +
+  scale_x_continuous(limits = c(0, 15)) +
+  labs(title = "Distancia al vecino más cercano (escala fina)",
+       x = "Distancia (m)", y = "Frecuencia") +
+  theme_minimal()
+```
+
+### κ Función K de Ripley
+
+La función K de Ripley, denotada como **K(r)**, es una herramienta estadística que nos permite evaluar si un patrón espacial de puntos muestra **agregación**, **dispersión** o **aleatoriedad**, considerando múltiples escalas de distancia.
+
+Para cada distancia $r$, la función K estima el número promedio de vecinos que tiene un punto dentro de un círculo de radio **r**, **normalizado por la densidad del patrón**.
+Es decir:
+
+$$K(r) = \lambda^{-1} \cdot E[\text{número de puntos dentro de una distancia } r \text{ de un punto típico}]$$
+
+donde $\lambda$ es la **intensidad** o **densidad** del patrón (número de puntos por unidad de área), y $E$ representa el valor esperado.
+
+Luego, se compara este valor observado con el valor esperado bajo un patrón aleatorio completo (**CSR**: Complete Spatial Randomness).
+La interpretación es la siguiente:
+
+Luego, se compara este valor observado con el valor esperado bajo un patrón aleatorio (CSR, o distribución aleatoria completa):
+
+- Si **K(r) \> Kteo(r)** → posible **agregación**
+
+- Si **K(r) \< Kteo(r)** → posible **dispersión**
+
+- Si **K(r) ≈ Kteo(r)** → posible **aleatoriedad**
+
+Esta función es clave para entender si los puntos están más juntos o más separados de lo que esperaríamos por azar.
+
+```{r}
+# Calculamos la función K con corrección de borde
+k_fina <- Kest(puntos_fina, correction = "Ripley") #spatstat.explore
+
+# Preparamos el data frame para graficar
+# Usamos trans si está disponible, si no usamos iso
+df_k_fina <- data.frame(r = k_fina$r,
+                        K_obs = if (!is.null(k_fina$trans)) k_fina$trans else k_fina$iso,
+                        K_teo = k_fina$theo)
+
+# Graficamos la función K observada vs. teórica
+ggplot(df_k_fina, aes(x = r)) +
+  geom_line(aes(y = K_obs), color = "#ff7f00", size = 1.2) +
+  geom_line(aes(y = K_teo), color = "gray40", linetype = "dashed") +
+  labs(title = "Función K de Ripley (escala fina)",
+       x = "Distancia r (m)", y = "K(r)")
+```
+
+### Función L transformada
+
+La función \*\*L(r) = sqrt(K(r)/π)\*\* es una transformación de varianza estabilizada de K.
+Si graficamos \*\*L(r) - r\*\*, se interpreta como:
+
+\- \*\*L(r) - r \> 0\*\* → evidencia de \*\*agregación\*\*
+
+\- \*\*L(r) - r \< 0\*\* → evidencia de \*\*dispersión\*\*
+
+\- \*\*L(r) - r ≈ 0\*\* → \*\*aleatoriedad\*\*
+
+```{r}
+# Calculamos la función L con corrección de Ripley
+l_fina <- Lest(puntos_fina, correction = "Ripley")
+
+# Calculamos L(r) - r para facilitar interpretación
+df_l_fina <- data.frame(r = l_fina$r,
+                        L_obs = if (!is.null(l_fina$trans)) l_fina$trans - l_fina$r else l_fina$iso - l_fina$r)
+
+# Graficamos la función L transformada
+ggplot(df_l_fina, aes(x = r, y = L_obs)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "gray40") +
+  geom_line(color = "#e31a1c", size = 1.2) +
+  labs(title = "Función L transformada (escala fina)",
+       x = "Distancia r (m)", y = "L(r) - r") 
+```
+
+En este análisis a escala fina:
+
+- La distribución simulada muestra un patrón claramente **agregado**, como se observa en el histograma y en la función K.
+- La transformación L refuerza esta interpretación al mostrar valores positivos para L(r) - r.
+
+Este patrón es coherente con lo que esperaríamos en un entorno donde las plántulas de *Ceiba* encuentran micrositios favorables (como sombra o humedad) que promueven el establecimiento agrupado.
+
+## Análisis a escala geográfica (lat/lon)
+
+En esta sección trabajaremos con coordenadas geográficas (latitud y longitud) para ilustrar el análisis de patrones de puntos a **escala gruesa**.
+Esta escala es relevante cuando se estudian patrones regionales, por ejemplo:
+
+- La distribución de especies en una cuenca hidrológica.
+- La ubicación de sitios de muestreo a lo largo de un gradiente ambiental.
+- El patrón de ocurrencia de especies invasoras o enfermedades.
+
+### **Ejemplo: distribución regional de leguminosas arbóreas**
+
+En el Valle de Tehuacán-Cuicatlán, muchas especies de leguminosas arbóreas como *Prosopis laevigata* y *Acacia cochliacantha* presentan distribuciones influenciadas por gradientes de humedad, tipos de suelo, y uso de suelo (e.g., agricultura o pastoreo).
+A escala regional, el análisis espacial permite evaluar si su distribución es aleatoria, agregada o regular, y cómo podrían estar conectados los fragmentos de vegetación.
+
+```{r}
+#Si cuentas con un archivo CSV con coordenadas reales de muestreo:
+# Supón que el archivo se llama "coordenadas_tehuacan.csv" y tiene columnas 'lat' y 'lon'
+# Puedes cargarlo así:
+# library(readr)
+# datos <- read_csv("coordenadas_tehuacan.csv")
+# latitudes <- datos$lat
+# longitudes <- datos$lon
+# A partir de ahí puedes aplicar la transformación y continuar con el análisis
+
+```
+
+```{r}
+# Fijamos semilla
+set.seed(321)
+
+# Simulamos coordenadas geográficas
+latitudes <- runif(30, min = 18.2, max = 18.7)
+longitudes <- runif(30, min = -97.5, max = -97.0)
+
+# Convertimos a metros (transformación ficticia para análisis)
+x <- (longitudes + 97.5) * 111000 * cos(mean(latitudes) * pi / 180)
+y <- (latitudes - 18.2) * 111000
+
+# Creamos ventana espacial
+ventana_g <- owin(xrange = range(x), yrange = range(y)) #spatstat.geom, Creates an object of class "owin" representing an observation window in the two-dimensional plane
+
+
+puntos_gruesa <- ppp(x, y, window = ventana_g) #spatstat.geom, creates an object of class "ppp" representing a point pattern dataset in the two-dimensional plane.
+
+
+
+# Graficamos patrón de puntos
+puntos_df <- data.frame(x = x, y = y)
+
+ggplot(puntos_df, aes(x = x, y = y)) +
+  geom_point(color = "#6a3d9a", size = 2, alpha = 0.8) +
+  labs(title = "Distribución espacial a escala gruesa",
+       x = "x (m)", y = "y (m)")
+```
+
+### Distancia al vecino más cercano
+
+La distancia al vecino más cercano nos permite estimar cuán densamente están distribuidos los puntos.
+Distancias pequeñas indican agregación, mientras que distancias grandes sugieren dispersión.
+
+```{r}
+dist_nnd <- nndist(puntos_gruesa)
+
+ggplot(data.frame(dist = dist_nnd), aes(x = dist)) +
+  geom_histogram(binwidth = 1000, fill = "#6a3d9a", color = "white") +
+  labs(title = "Distancia al vecino más cercano (escala gruesa)",
+       x = "Distancia (m)", y = "Frecuencia")
+```
+
+### κ Función K de Ripley
+
+La función ( K(r) ) estima la cantidad esperada de vecinos dentro de una distancia ( r ) bajo aleatoriedad completa.
+Se utiliza para detectar agregación o dispersión.
+
+```{r}
+k_gruesa <- Kest(puntos_gruesa, correction = "Ripley")
+df_k <- data.frame(r = k_gruesa$r,
+                   Kobs = if (!is.null(k_gruesa$trans)) k_gruesa$trans else k_gruesa$iso,
+                   Kteo = k_gruesa$theo)
+
+ggplot(df_k, aes(x = r)) +
+  geom_line(aes(y = Kobs), color = "#ff7f00", size = 1.2) +
+  geom_line(aes(y = Kteo), linetype = "dashed", color = "gray30") +
+  labs(title = "Función K de Ripley (escala gruesa)",
+       x = "Distancia (m)", y = "K(r)")
+```
+
+### Función L transformada
+
+La función **L de Ripley** es una transformación de la función K que facilita su interpretación:
+
+- L(r) - r \> 0: evidencia de **agregación**.
+- L(r) - r \< 0: evidencia de **dispersión**.
+
+```{r}
+l_gruesa <- Lest(puntos_gruesa, correction = "Ripley")
+df_l <- data.frame(r = l_gruesa$r,
+                   Lobs = if (!is.null(l_gruesa$trans)) l_gruesa$trans - l_gruesa$r else l_gruesa$iso - l_gruesa$r)
+
+ggplot(df_l, aes(x = r, y = Lobs)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "gray40") +
+  geom_line(color = "#e31a1c", size = 1.2) +
+  labs(title = "Función L transformada (escala gruesa)",
+       x = "Distancia (m)", y = "L(r) - r")
+```
+
+El análisis a escala gruesa permite evaluar la distribución de especies a nivel regional, considerando procesos como:
+
+- Gradientes ambientales (precipitación, temperatura)
+- Topografía (altitud, pendiente)
+- Usos de suelo (agricultura, urbanización)
+
+En este ejemplo simulado: - La distancia al vecino más cercano es mayor que a escala fina → indica dispersión relativa.
+- La función ( K ) se aproxima a la línea teórica de aleatoriedad → patrón cercano a CSR.
+- La función ( L(r) - r ) cerca de cero → sin fuerte evidencia de agregación o dispersión.
+
+Este tipo de análisis es útil en: - Estudios de conectividad ecológica.
+- Planeación de áreas de conservación.
+- Evaluación de patrones de fragmentación del hábitat.
+
+La escala gruesa ofrece una perspectiva regional complementaria a la escala fina, enriqueciendo nuestra comprensión de la distribución espacial de la biodiversidad.
+
+# Patrones de puntos de dos variables
+
+En esta sección exploramos la relación espacial entre dos tipos de entidades ecológicas.
+El objetivo es detectar si existe dependencia espacial entre ambos tipos de puntos: si tienden a coexistir cercanamente (atracción) o a evitarse (repulsión).
+
+## **Ejemplo: relación entre árboles adultos y plántulas de *Bursera* spp.**
+
+Se ha observado que las plántulas de *Bursera* spp.
+pueden establecerse cerca de árboles adultos de la misma u otras especies.
+Este patrón puede estar mediado por sombra, nutrientes del mantillo, o dispersión por fauna asociada a los adultos.
+Analizar patrones de puntos de dos variables nos ayuda a evaluar la facilitación intraespecífica o interespecífica.
+
+### Simulación de dos tipos de puntos
+
+```{r}
+library(spatstat.geom)
+library(spatstat.explore)
+library(ggplot2)
+```
+
+```{r}
+# Simulamos adultos como proceso Poisson homogéneo
+adultos <- rpoispp(lambda = 0.005, win = owin(c(0, 100), c(0, 100)))
+
+# Simulamos plántulas de manera agrupada (clúster de Thomas)
+plantulas <- rThomas(kappa = 0.01, scale = 1, mu = 1, win = adultos$window)
+
+# Creamos data frames para graficar
+df_adultos <- data.frame(x = adultos$x, y = adultos$y, tipo = "adulto")
+df_plantulas <- data.frame(x = plantulas$x, y = plantulas$y, tipo = "plantula")
+df_todos <- rbind(df_adultos, df_plantulas)
+
+# Crear patrón multitypo con factor
+tipo_factor <- factor(df_todos$tipo, levels = c("adulto", "plantula"))
+puntos_bi <- ppp(x = df_todos$x, y = df_todos$y, window = adultos$window, marks = tipo_factor)
+
+# Gráfico
+ggplot(df_todos, aes(x = x, y = y, color = tipo)) +
+  geom_point(size = 1.5, alpha = 0.85) +
+  scale_color_manual(values = c("adulto" = "black", "plantula" = "magenta")) +
+  labs(title = "Distribución espacial de adultos y plántulas de Bursera spp.",
+       x = "x (m)", y = "y (m)", color = "Tipo")
+```
+
+### Función K cruzada (Kcross)
+
+La función K cruzada permite estimar la cantidad promedio de puntos de tipo *j* (plántulas) que se encuentran dentro de una distancia *r* de un punto de tipo *i* (adulto), comparada con lo esperado bajo un modelo de aleatoriedad espacial completa.
+
+Una desviación positiva respecto al modelo teórico indica una mayor densidad de plántulas cerca de adultos que la esperada por azar, lo que sugiere un patrón de atracción.
+Una desviación negativa indica repulsión o inhibición entre los tipos.
+
+```{r}
+k_cross <- Kcross(puntos_bi, i = "adulto", j = "plantula")
+k_df <- data.frame(r = k_cross$r, K = k_cross$iso, Kteo = k_cross$theo)
+
+# Mostramos los primeros valores de distancia y sus estimaciones
+head(k_df)  # Distancias r (m) y valores de K observados y teóricos
+# Cada fila de esta tabla muestra:
+# - 'r': la distancia evaluada (por ejemplo, 0.02 m, 0.04 m, etc.)
+# - 'K': el número acumulado de puntos tipo j (plántulas) dentro de esa distancia alrededor de puntos tipo i (adultos)
+# - 'Kteo': el valor esperado bajo un modelo de aleatoriedad espacial completa (CSR)
+
+ggplot(k_df, aes(x = r)) +
+  geom_line(aes(y = K), color = "#ff7f00", size = 1.2) +
+  geom_line(aes(y = Kteo), linetype = "dashed", color = "gray40") +
+  labs(title = "Función K cruzada: adultos vs. plántulas",
+       x = "Distancia r (m)", y = "K(r)") 
+```
+
+### Función L transformada cruzada
+
+La función L es una transformación varianza-reductora de la K de Ripley que ayuda a visualizar desviaciones del patrón de aleatoriedad espacial.
+Se calcula como:
+
+**L(r) = sqrt(K(r)/π)**, y la transformación que graficamos es **L(r) - r**.
+
+- **L(r) - r \> 0** indica **atracción** entre tipos de puntos (en este caso, plántulas alrededor de adultos).
+- **L(r) - r \< 0** indica **repulsión**.
+- **L(r) - r ≈ 0** sugiere independencia espacial entre tipos.
+
+Esta transformación facilita detectar visualmente los patrones espaciales en diferentes escalas.
+
+```{r}
+l_cross <- Lcross(puntos_bi, i = "adulto", j = "plantula")
+l_df <- data.frame(r = l_cross$r, Lr = l_cross$iso - l_cross$r)
+
+# Mostramos los primeros valores de distancia y desviación L(r) - r
+head(l_df)
+# En esta tabla:
+# - 'r' representa la distancia evaluada (radio del círculo)
+# - 'Lr' es la desviación de la transformación L(r) - r
+# Valores positivos sugieren atracción, negativos sugieren repulsión
+
+ggplot(l_df, aes(x = r, y = Lr)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "gray30") +
+  geom_line(color = "#e31a1c", size = 1.2) +
+  labs(title = "L(r) - r cruzada: atracción o repulsión",
+       x = "Distancia r (m)", y = "L(r) - r") 
+```
+
+La combinación de las funciones K y L cruzadas nos permite identificar si existe una relación espacial sistemática entre los tipos de puntos:
+
+- Si **L(r) - r \> 0**, hay indicios de **atracción espacial** entre plántulas y adultos, posiblemente debido a procesos de facilitación.
+- Si **L(r) - r \< 0**, se sugiere **repulsión**, tal vez por competencia o limitaciones en el establecimiento.
+- Si la curva oscila en torno a cero, podríamos asumir **independencia** entre tipos de puntos.
+
+Este análisis tiene aplicaciones prácticas en ecología para entender mecanismos de establecimiento, dispersión, facilitación y competencia, y puede apoyar decisiones de conservación y restauración de comunidades vegetales.
+
+# Patrones de puntos múltiples variables
+
+Cuando hay más de dos tipos de puntos (especies, clases etarias o condiciones ambientales), podemos analizar sus patrones espaciales para entender si alguno de ellos muestra dependencia o independencia con respecto a los demás.
+Estos patrones permiten evaluar interacciones comunitarias más complejas.
+
+## Ejemplo: distribución conjunta de tres especies vegetales
+
+Supongamos que en una ladera de la Reserva de la Biosfera Tehuacán-Cuicatlán se registran las ubicaciones de tres especies vegetales dominantes: una leguminosa arbustiva (*Acacia*), una cactácea columnar (*Pachycereus*), y una herbácea perenne (*Tagetes*).
+Queremos explorar si sus distribuciones espaciales muestran algún patrón de co-ocurrencia, atracción o repulsión.
+
+```{r}
+# Simulación de múltiples tipos de puntos
+set.seed(123)
+
+acacia <- rpoispp(lambda = 0.005, win = owin(c(0, 100), c(0, 100)))
+pachycereus <- rThomas(kappa = 0.01, scale = 2.5, mu = 1, win = owin(c(0, 100), c(0, 100)))
+tagetes <- rpoispp(lambda = 0.01, win = owin(c(0, 100), c(0, 100)))
+
+# Crear data frame con tipo marcado
+df_acacia <- data.frame(x = acacia$x, y = acacia$y, especie = "Acacia")
+df_pachy <- data.frame(x = pachycereus$x, y = pachycereus$y, especie = "Pachycereus")
+df_tagetes <- data.frame(x = tagetes$x, y = tagetes$y, especie = "Tagetes")
+
+puntos_multi <- rbind(df_acacia, df_pachy, df_tagetes)
+
+# Convertimos a patrón multitypo
+marcas <- factor(puntos_multi$especie)
+puntos_ppp <- ppp(x = puntos_multi$x, y = puntos_multi$y, marks = marcas, window = owin(c(0, 100), c(0, 100)))
+
+# Gráfico
+library(ggplot2)
+ggplot(puntos_multi, aes(x = x, y = y, color = especie)) +
+  geom_point(size = 1.5, alpha = 0.8) +
+  scale_color_manual(values = c("Acacia" = "#1b9e77", "Pachycereus" = "#d95f02", "Tagetes" = "#7570b3")) +
+  labs(title = "Distribución espacial de tres especies vegetales",
+       x = "x (m)", y = "y (m)", color = "Especie")
+```
+
+### Función K cruzada para múltiples variables
+
+Podemos evaluar las interacciones entre cada par de especies mediante `Kcross()`:
+
+```{r}
+# Ejemplo entre Acacia y Tagetes
+k_acacia_tagetes <- Kcross(puntos_ppp, i = "Acacia", j = "Tagetes")
+k_df <- data.frame(r = k_acacia_tagetes$r, K = k_acacia_tagetes$iso, Kteo = k_acacia_tagetes$theo)
+
+# Gráfica
+ggplot(k_df, aes(x = r)) +
+  geom_line(aes(y = K), color = "#e7298a", size = 1.1) +
+  geom_line(aes(y = Kteo), linetype = "dashed", color = "gray40") +
+  labs(title = "Función K cruzada: Acacia vs. Tagetes",
+       x = "Distancia r (m)", y = "K(r)")
+```
+
+### L transformada cruzada
+
+```{r}
+l_cross <- Lcross(puntos_ppp, i = "Acacia", j = "Tagetes")
+l_df <- data.frame(r = l_cross$r, Lr = l_cross$iso - l_cross$r)
+
+# Visualización
+ggplot(l_df, aes(x = r, y = Lr)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "gray40") +
+  geom_line(color = "#1f78b4", size = 1.2) +
+  labs(title = "Función L transformada: Acacia vs. Tagetes",
+       subtitle = "L(r) - r (positiva = atracción, negativa = repulsión)",
+       x = "Distancia r (m)", y = "L(r) - r")
+```
+
+La función K cruzada entre múltiples tipos de puntos permite evaluar interacciones específicas par a par.
+En estudios de ecología de comunidades, puede indicar si:
+
+- Algunas especies facilitan la presencia de otras (**atracción**) mediante microhábitats compartidos o nodriza.
+- Compiten por el espacio o recursos, resultando en **repulsión**.
+- Son espacialmente **independientes**, sin influencia directa observable.
+
+Este análisis permite avanzar del estudio de interacciones binarias a patrones más complejos que reflejan procesos comunitarios multiespecíficos.
+Puedes repetir el análisis para otras combinaciones, como *Acacia vs. Pachycereus* o *Pachycereus vs. Tagetes*, y construir una matriz de interacciones espaciales para toda la comunidad.

@@ -1,0 +1,64 @@
+---
+title: "Lecturas recomendadas"
+format:
+  html:
+    toc: true
+---
+
+## Bibliografía general
+
+- Fortin, M.-J., and Dale, M.R.T. 2005. *Spatial analysis. A guide for ecologists*. Cambridge University Press, New York.
+- Legendre, P. and Legendre, L. 1998. *Numerical Ecology*. 2ª ed. Elsevier Science B.V., Amsterdam (Cap. 13).
+- Rosenberg, M.S. and Anderson, C.D. 2011. PASSaGE: Pattern Analysis, Spatial Statistics and Geographic Exegesis. Version 2. *Methods in Ecology and Evolution* 2: 229–232. [www.passagesoftware.net](https://www.passagesoftware.net/)
+- Wagner, H.H. and Fortin, M.-J. 2005. Spatial analysis of landscapes: concepts and statistics. *Ecology* 86: 1975–1987.
+
+## I. Introducción
+
+- Levin, S.A. 1992. The problem of pattern and scale in ecology. *Ecology* 73: 1943–1967.
+- Li, H. and Reynolds, J.F. 1995. On definition and quantification of heterogeneity. *Oikos* 73: 280–284.
+- Wiens, J.A. 1989. Spatial scaling in ecology. *Functional Ecology* 3: 385–397.
+- Wu, J. and Li, H. 2006. Concepts of scale and scaling. En: Wu, J. et al. (eds.) *Scaling and uncertainty analysis in ecology: methods and applications*, pp. 3–15, Springer.
+- Dungan, J.L. et al. 2002. A balanced view of scale in spatial statistical analysis. *Ecography* 25: 626–640.
+- McIntire, E.J.B. and Fajardo, A. 2009. Beyond description: the active and effective way to infer processes from spatial patterns. *Ecology* 90(1): 46–56.
+- Kolasa, J. and Pickett, S.T.A. (eds.) 1991. *Ecological heterogeneity*. Springer-Verlag, New York (Cap. 1–5).
+- García, D. 2008. El concepto de escala y su importancia en el análisis espacial. En: Maestre, F.T., Escudero, A. y Bonet, A. (eds.) *Introducción al análisis espacial de datos en ecología y ciencias ambientales: Métodos y aplicaciones*, pp. 35–73. URJC-AEET-CAM, Madrid.
+
+## II. El espacio en algunos marcos conceptuales de la ecología
+
+- Turner, M.G. 1989. Landscape Ecology: The effect of pattern on processes. *Annual Review of Ecology and Systematics* 20: 171–197.
+- Gotelli, N. 2001. *A primer of ecology*. Cap. 4 (Metapoblaciones, pp. 81–98), Cap. 7 (Biogeografía de islas, pp. 155–177). Sinauer Associates.
+- Watt, A.S. 1947. Pattern and process in the plant community. *Journal of Ecology* 35: 1–22.
+- MacArthur, R.H. and Wilson, E.O. 1963. An equilibrium theory of insular zoogeography. *Evolution* 17(4): 373–387.
+- MacArthur, R.H. and Wilson, E.O. 1967. *The theory of island biogeography*. Princeton University Press, Princeton.
+
+## III. Estructura espacial
+
+- Diniz-Filho, J.A.F. et al. 2003. Spatial autocorrelation and red herrings in geographical ecology. *Global Ecology and Biogeography* 12: 53–64.
+- Dormann, C.F. et al. 2007. Methods to account for spatial autocorrelation in the analysis of species distributional data: a review. *Ecography* 30: 609–628.
+- McGill, B. 2013. *Autocorrelation: friend or foe?* [dynamicecology.wordpress.com](https://dynamicecology.wordpress.com/2013/10/02/autocorrelation-friend-or-foe/)
+- Legendre, P. 1993. Spatial autocorrelation: Trouble or new paradigm? *Ecology* 74: 1659–1673.
+- Jackson, H.B. and Fahrig, L. 2015. Are ecologists conducting research at the optimal scale? *Global Ecology and Biogeography* 24: 52–63.
+- Fortin, M.-J. et al. 1989. Spatial autocorrelation and sampling design in plant ecology. *Vegetatio* 83: 209–222.
+- Legendre, P. et al. 2002. The consequences of spatial structure for the design and analysis of ecological field surveys. *Ecography* 25: 601–615.
+
+## IV. Análisis de patrones de puntos
+
+- Perry, J.N. et al. 2006. A comparison of methods for the statistical analysis of spatial point patterns in plant ecology. *Plant Ecology* 187: 59–82.
+- Tirado, R. and Pugnaire, F.I. 2003. Shrub spatial aggregation and consequences for reproductive success. *Oecologia* 136: 296–301.
+- Feagin, R.A. and Wu, B. 2007. The spatial patterns of functional groups and successional direction in a coastal dune community. *Rangeland Ecology & Management* 60: 417–425.
+
+## V. Identificación y descripción de la estructura espacial
+
+- Amico, G.C. et al. 2008. Spatial structure and scale-dependent microhabitat use of endemic "tapaculos" (Rhinocryptidae) in a temperate forest of southern South America. *Ecología Austral* 18: 169–180.
+- Macchi, L. et al. 2011. Spatial analysis of sap consumption by birds in the Chaco dry forests from Argentina. *Emu* 111: 212–216.
+
+## VI. Interpretación de las funciones de estructura (mapas)
+
+- Gittins, R. 1968. Trend-surface analysis of ecological data. *Journal of Ecology* 56(3): 845–869.
+- Gallardo, A. y Maestre, F. 2008. Métodos geoestadísticos para el análisis de datos ecológicos espacialmente explícitos. En: Maestre, F. et al. (eds.) *Introducción al análisis espacial de datos en ecología y ciencias ambientales: Métodos y aplicaciones*, pp. 215–272. Ed. Dykinson, Madrid.
+
+## VII. Ausencia de estacionariedad: partición del espacio
+
+- Fagan, W.F. et al. 2003. Integrating edge detection and dynamic modeling in quantitative analyses of ecological boundaries. *BioScience* 53: 730–738.
+- Strayer, D.L. et al. 2003. A classification of ecological boundaries. *BioScience* 53: 723–729.
+- Hennenberg, K.J. et al. 2005. Border and ecotone detection by vegetation composition along forest-savanna transects in Ivory Coast. *Journal of Vegetation Science* 16: 301–310.

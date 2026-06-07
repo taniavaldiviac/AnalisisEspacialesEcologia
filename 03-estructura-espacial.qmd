@@ -1,0 +1,64 @@
+---
+title: "Unidad III — Estructura espacial"
+subtitle: "Autocorrelación, estacionariedad y tipos de datos espaciales"
+format:
+  html:
+    toc: true
+---
+
+::: callout-note
+Esta unidad está en construcción. Por el momento contiene únicamente el guion teórico del temario.
+:::
+
+## Objetivo de la unidad
+
+Comprender los conceptos fundamentales que sustentan la descripción y análisis de la estructura espacial: autocorrelación, estacionariedad, tipos de datos espaciales y sus implicaciones para el diseño de muestreo.
+
+## 3.1. Autocorrelación y dependencia espacial
+
+- **Autocorrelación espacial:** los valores de una variable en sitios cercanos son más (o menos) similares de lo esperado al azar.
+  - **Positiva:** sitios cercanos se parecen → patrones agregados o gradientes.
+  - **Negativa:** sitios cercanos difieren → patrones regulares o de tablero de ajedrez.
+- **Dependencia espacial:** los valores en un sitio dependen, estadística o causalmente, de los valores en otros sitios.
+- Consecuencias estadísticas:
+  - Inflación del error tipo I si se ignora.
+  - Reducción del **número efectivo de grados de libertad**.
+  - Necesidad de modelos que incorporen la estructura espacial (GLS, GAMs espaciales, modelos mixtos espaciales, autorregresivos).
+
+**Lecturas clave:** Legendre (1993); Diniz-Filho et al. (2003); Dormann et al. (2007).
+
+## 3.2. El concepto de estacionariedad: homogeneidad e isotropía
+
+- **Estacionariedad de primer orden:** la **media** del proceso es constante en el espacio.
+- **Estacionariedad de segundo orden:** la **covarianza** depende sólo de la distancia (no de la posición absoluta).
+- **Isotropía:** la covarianza depende sólo de la **distancia** y no de la **dirección**. Si no se cumple, hay **anisotropía**.
+- Muchos métodos (variogramas, kriging) asumen alguna forma de estacionariedad; su violación obliga a usar técnicas de partición del espacio (Unidad VII).
+
+## 3.3. Tipos de datos espaciales
+
+| Tipo | Descripción | Ejemplos |
+|------|-------------|----------|
+| **Puntos (point patterns)** | Localizaciones de eventos; lo que se analiza es la **distribución de las ubicaciones**. | Posición de árboles, nidos, registros de presencia. |
+| **Datos geoestadísticos** | Valores continuos medidos en puntos del espacio; se analiza cómo varía el **valor** con la distancia. | Concentración de un metal en el suelo, NDVI muestreado. |
+| **Datos areales (lattice)** | Valores asociados a polígonos (parcelas, municipios). | Riqueza de especies por cuadrante, casos por estado. |
+| **Trayectorias** | Secuencias espacio-temporales de posiciones. | Telemetría de fauna. |
+
+## 3.4. Estructura espacial y muestreo de datos ecológicos
+
+- El **diseño de muestreo** condiciona qué estructura espacial podemos detectar:
+  - El **grano** debe ser menor que la escala de variación de interés.
+  - La **extensión** debe ser mayor que la escala de los procesos relevantes.
+- Diseños con **distancia mínima entre muestras** mayor a la escala de autocorrelación tienden a producir muestras "independientes" — pero pueden perder información sobre la estructura espacial.
+- Diseños **anidados** o **multi-escala** permiten describir la estructura espacial a múltiples escalas simultáneamente.
+
+**Lecturas clave:** Fortin et al. (1989); Legendre et al. (2002).
+
+## Lecturas obligatorias de la unidad
+
+Ver la sección [Lecturas recomendadas — III. Estructura espacial](referencias.qmd#iii-estructura-espacial).
+
+## Actividades sugeridas
+
+1. Clasificar los datos espaciales propios según los cuatro tipos descritos.
+2. Discutir si el diseño de muestreo actual permite detectar la escala de los procesos de interés.
+3. Identificar posibles fuentes de no estacionariedad (gradientes, perturbaciones, barreras).
